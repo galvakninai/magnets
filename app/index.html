@@ -1,0 +1,820 @@
+<!doctype html><html lang=he dir=rtl><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>האפליקציה הראשונה שלכם | vaknin.ai</title>
+<meta name="description" content="פרומפט אחד ל-Claude Code שמראיין אתכם על העסק ובונה מערכת לידים: טופס, טבלה, כניסה עם סיסמה, דשבורד עם וואטסאפ וקישור חי.">
+<meta property="og:title" content="האפליקציה הראשונה שלכם. מפרומפט אחד.">
+<meta property="og:description" content="פרומפט אחד ל-Claude Code שבונה מערכת לידים לעסק, ומדריך קצר לכל כלי.">
+<meta name="theme-color" content="#000000">
+<style>
+@font-face{font-family:A;src:url(Assistant.ttf);font-weight:200 800}
+:root{--bg:#000;--ink:#F5F5F7;--mute:#86868B;--amb:#F2B84B;--amb2:#FFD98A;--line:rgba(255,255,255,.09);--panel:#0f0f11;
+ --claude:#D97757;--claude2:#F0A98C;--gh:#8957E5;--gh2:#C9B3FF;--ghg:#2EA043;--sb:#3ECF8E;--sb2:#A8F0CF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{color:var(--ink);font:500 17px/1.55 A,sans-serif;direction:rtl;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+ background:radial-gradient(120% 60% at 50% -10%,#2a1f0c 0%,#000 55%) no-repeat,#000}
+.wrap{padding:64px 22px 56px;max-width:440px;margin:0 auto}
+.draft{background:#3a1d12;color:#ffb59a;font-size:13px;font-weight:700;text-align:center;padding:8px;border-radius:10px;margin-bottom:22px}
+h1{font-weight:800;font-size:46px;line-height:1.04;letter-spacing:-.025em;text-align:center;text-wrap:balance}
+.grad{background:linear-gradient(180deg,#fff 10%,var(--amb2) 60%,var(--amb) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--mute);font-size:20px;line-height:1.4;font-weight:600;text-align:center;margin:18px auto 0;max-width:340px}
+.lede b{color:var(--ink);font-weight:700}
+.toolrow{display:flex;justify-content:center;gap:12px;margin-top:26px}
+.toolrow span{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:#151517;box-shadow:0 0 0 1px var(--line) inset}
+.toolrow svg{width:25px;height:25px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:60px;border:0;border-radius:14px;cursor:pointer;margin-top:28px;
+ background:linear-gradient(180deg,#FFCB6B,var(--amb));color:#1a1204;font:800 20px/1 A;letter-spacing:-.01em;
+ box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -1px 0 rgba(0,0,0,.15) inset;transition:transform .15s}
+.btn:active{transform:scale(.98)}.btn svg{width:20px;height:20px}
+.btn.done{background:linear-gradient(180deg,#3a3a3e,#2a2a2e);color:var(--ink)}
+.btn:focus-visible,.seg button:focus-visible,.demo input:focus-visible,.demo select:focus-visible,.demo .send:focus-visible,.tg:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.peek{margin-top:16px;border-radius:14px;background:#0f0f11;box-shadow:0 0 0 1px var(--line) inset}
+.peek summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px}
+.peek summary::-webkit-details-marker{display:none}
+.peek summary:after{content:"+";color:var(--amb);font-size:22px;font-weight:600}
+.peek[open] summary:after{content:"−"}
+.peek pre{font:500 13.5px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#cfcfd4;padding:0 18px 18px;direction:ltr;text-align:left;max-height:420px;overflow:auto}
+.sec{margin-top:76px}
+.sec>h2{font-weight:800;font-size:32px;letter-spacing:-.02em;line-height:1.08;text-align:center;text-wrap:balance}
+.sec>.sub{color:var(--mute);text-align:center;font-size:16px;margin-top:8px}
+/* Mac window */
+.mac{border-radius:16px;background:linear-gradient(180deg,#26262A,#161618);overflow:hidden;margin-top:24px;
+ box-shadow:0 0 0 .5px rgba(255,255,255,.18) inset,0 1px 0 rgba(255,255,255,.12) inset,0 40px 80px -20px rgba(0,0,0,.9),0 0 0 1px #000}
+.tb{height:36px;display:flex;align-items:center;gap:8px;padding:0 13px;direction:ltr;position:relative;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-bottom:1px solid #000}
+.tb i{width:12px;height:12px;border-radius:50%}
+.tb i:nth-child(1){background:#FF5F57}.tb i:nth-child(2){background:#FEBC2E}.tb i:nth-child(3){background:#28C840}
+.tb span{position:absolute;inset:0;display:grid;place-items:center;color:#9a9aa0;font-size:13px;font-weight:700;direction:rtl}
+.tb span svg{width:13px;height:13px;vertical-align:-2px;margin-inline-end:5px}
+.scr{padding:15px;display:flex;flex-direction:column;gap:9px;font-size:15.5px}
+/* demo */
+.demo .form{background:#fff;color:#111;border-radius:14px;padding:16px;display:grid;gap:9px}
+.demo .form h3{font-size:20px;font-weight:800;line-height:1.15}
+.demo .form p{color:#555;font-size:14px;margin-top:-4px}
+.demo label{font-size:13px;font-weight:700;color:#444}
+.demo input,.demo select{width:100%;height:42px;border:1px solid #ddd;border-radius:10px;padding:0 12px;font:600 16px A;background:#f7f7f8;color:#111}
+.demo .send{height:46px;border:0;border-radius:11px;background:#7A9E7E;color:#fff;font:800 17px A;cursor:pointer}
+.demo .err{color:#c0392b;font-size:13.5px;font-weight:700;min-height:1em}
+.dash{margin-top:14px}
+.dash .top{display:flex;justify-content:space-between;align-items:baseline}
+.dash .top b{font-size:17px}.dash .top small{color:var(--mute)}
+.dash .count{color:var(--sb);font-weight:800}
+.lead{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;background:#111113;box-shadow:0 0 0 1px #24242a inset}
+.lead .who{flex:1;min-width:0}.lead .who b{display:block}.lead .who span{color:var(--mute);font-size:13.5px;direction:ltr;unicode-bidi:isolate}
+.tg{border:0;border-radius:8px;padding:6px 10px;font:800 13px A;cursor:pointer}
+.tg.new{background:rgba(62,207,142,.16);color:var(--sb)}.tg.done{background:#26262a;color:#aaa}
+.lead.fresh{animation:land .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes land{from{transform:translateY(-10px) scale(.97);box-shadow:0 0 0 2px var(--amb) inset}}
+.note{color:#5c5c61;font-size:13px;text-align:center;margin-top:12px}
+/* chat */
+.q{align-self:flex-start;max-width:84%;background:#2C2C30;color:#EDEDF0;border-radius:12px;border-bottom-right-radius:4px;padding:9px 13px;line-height:1.4}
+.a{align-self:flex-end;max-width:84%;background:var(--amb);color:#1a1204;font-weight:700;border-radius:12px;border-bottom-left-radius:4px;padding:9px 13px;line-height:1.4}
+.pre .q,.pre .a{opacity:0;transform:translateY(8px)}
+.q,.a{transition:opacity .45s,transform .45s}
+/* chapters */
+.ch{margin-top:72px}
+.ch .logo{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin:0 auto 14px;background:#111113;box-shadow:0 0 0 1px var(--line) inset,0 18px 30px -12px var(--glow)}
+.ch .logo svg{width:30px;height:30px}
+.ch h3{font-weight:800;font-size:40px;line-height:1.02;letter-spacing:-.025em;text-align:center}
+.ch h3 .g{background:linear-gradient(180deg,#fff 5%,var(--c2) 55%,var(--c) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ch h3 .t{display:block;font-size:21px;margin-top:6px;color:var(--mute);font-weight:700;letter-spacing:-.01em}
+.ch ul{list-style:none;margin-top:22px;display:grid;gap:10px}
+.ch li{display:flex;gap:10px;align-items:baseline}
+.ch li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--c);flex:none;transform:translateY(-2px)}
+.ch .fn{margin-top:16px;color:var(--mute);font-size:14.5px;border-top:1px solid var(--line);padding-top:12px}
+.ch .fn a{color:var(--c2)}
+.c-claude{--c:var(--claude);--c2:var(--claude2);--glow:rgba(217,119,87,.55)}
+.c-github{--c:var(--gh);--c2:var(--gh2);--glow:rgba(137,87,229,.55)}
+.c-supabase{--c:var(--sb);--c2:var(--sb2);--glow:rgba(62,207,142,.5)}
+.c-vercel{--c:#d9d9d9;--c2:#fff;--glow:rgba(255,255,255,.35)}
+.ch.pre .mac{opacity:0;transform:translateY(26px) scale(.97)}
+.ch .mac{transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.ch.pre .scr>*{opacity:0;transform:translateY(8px)}
+.ch .scr>*{transition:opacity .45s,transform .45s}
+.scr>*:nth-child(2){transition-delay:.3s}.scr>*:nth-child(3){transition-delay:.6s}.scr>*:nth-child(4){transition-delay:.9s}.scr>*:nth-child(5){transition-delay:1.2s}.scr>*:nth-child(6){transition-delay:1.5s}.scr>*:nth-child(7){transition-delay:1.8s}.scr>*:nth-child(8){transition-delay:2.1s}.scr>*:nth-child(9){transition-delay:2.4s}.scr>*:nth-child(10){transition-delay:2.7s}.scr>*:nth-child(11){transition-delay:3s}.scr>*:nth-child(12){transition-delay:3.3s}
+.code{direction:ltr;text-align:left;font:600 12.5px/1.55 ui-monospace,Menlo,monospace;color:#cfcfd4;background:#111113;border-radius:10px;padding:10px 12px}
+.code .k{color:var(--claude2)}.code .s{color:#9fe0a8}
+.cm{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;background:#111113;box-shadow:0 0 0 1px #24242a inset}
+.cm .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.cm small{color:var(--mute);margin-inline-start:auto;font-size:13px}
+.cm.bad{box-shadow:0 0 0 1px #6b2a2a inset}.cm.bad .dot{background:#F85149}.cm.ok .dot{background:var(--ghg)}
+.revert{align-self:flex-start;font:800 13px/1 A;color:#fff;background:var(--gh);border-radius:8px;padding:8px 11px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{color:var(--mute);font-weight:700;text-align:start;padding:6px;border-bottom:1px solid #2a2a2e}
+.tbl td{padding:7px 6px;border-bottom:1px solid #1e1e22}
+.st{font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px}.st.n{background:rgba(62,207,142,.15);color:var(--sb)}.st.d{background:#222;color:#aaa}
+.lock{display:flex;align-items:center;gap:8px;color:var(--sb2);font-weight:700;font-size:14px}.lock svg{width:16px;height:16px}
+.url{direction:ltr;display:flex;align-items:center;gap:8px;background:#111113;border-radius:10px;padding:10px 12px;font:700 14px/1 A;box-shadow:0 0 0 1px #2a2a2e inset}
+.url i{width:9px;height:9px;border-radius:50%;background:#2fd36b;box-shadow:0 0 0 4px rgba(47,211,107,.18)}
+.url em{font-style:normal;color:var(--mute);margin-inline-start:auto;font-size:12px}
+.mini{background:#fff;color:#111;border-radius:12px;padding:12px;display:grid;gap:7px}
+.mini .in{height:30px;border-radius:7px;background:#f1f1f3;color:#8a8a90;font-size:13px;display:flex;align-items:center;padding:0 9px}
+.mini .go{height:32px;border-radius:8px;background:#111;color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+/* cost */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#111113;border-radius:14px;padding:5px;margin-top:24px;box-shadow:0 0 0 1px var(--line) inset}
+.seg button{height:46px;border:0;border-radius:10px;background:transparent;color:var(--mute);font:800 16px A;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#26262a;color:var(--ink)}
+.bill{margin-top:14px;border-radius:16px;background:#0f0f11;box-shadow:0 0 0 1px var(--line) inset;padding:6px 16px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row svg{width:22px;height:22px;flex:none}
+.row .n{flex:1;min-width:0}.row .n b{display:block}.row .n small{color:var(--mute);font-size:13.5px;display:block;line-height:1.35}
+.row .p{font-weight:800;font-size:18px;direction:ltr;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 2px 4px;font-weight:800;font-size:20px}
+.total .p{direction:ltr;color:var(--amb)}
+.warn{margin-top:10px;color:#ffb59a;font-size:14.5px;line-height:1.45}
+.src{color:#5c5c61;font-size:12.5px;margin-top:12px;line-height:1.5}.src a{color:#7d7d83}
+/* need + faq + sig */
+.need{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px}
+.need div{text-align:center;padding:0 6px;border-inline-start:1px solid var(--line)}
+.need div:first-child{border-inline-start:0}
+.need svg{width:34px;height:34px;color:var(--amb);display:block;margin:0 auto 12px}
+.need b{display:block;font-size:17px;font-weight:800}
+.need span{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:4px}
+.faq{margin-top:22px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 2px;display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";width:9px;height:9px;border-left:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .25s;margin-inline-end:4px}
+.faq details[open] summary:after{transform:rotate(135deg)}
+.faq p{color:var(--mute);font-size:16px;padding:0 2px 20px}
+.end{margin-top:84px;text-align:center}
+.end h2{font-weight:800;font-size:36px;line-height:1.05;letter-spacing:-.02em}
+.sig{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:44px}
+.sig .t{width:46px;height:46px;border-radius:12px;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:14px;direction:ltr}
+.sig div{font-size:15px;color:var(--mute);line-height:1.3;text-align:start}.sig strong{display:block;color:var(--ink);font-size:17px}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.r{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.r2{animation-delay:.15s}.r3{animation-delay:.3s}.r4{animation-delay:.45s}
+@media (prefers-reduced-motion:reduce){.r{animation:none}.pre .q,.pre .a,.ch.pre .mac,.ch.pre .scr>*{opacity:1;transform:none}.lead.fresh{animation:none}}
+.track{position:relative;height:1100vh}
+.stage{position:sticky;top:0;height:100vh;min-height:560px;max-height:920px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.glow{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 40%,var(--g,rgba(242,184,75,.16)),transparent 70%);transition:background .6s}
+.cap{position:absolute;inset:auto 22px 34px;text-align:center;pointer-events:none}
+.cap .nm{font-weight:800;font-size:34px;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.cap .rl{color:var(--mute);font-size:18px;font-weight:700;margin-top:4px}
+.cap .ln{color:#cfcfd4;font-size:15.5px;margin-top:6px;min-height:2.6em;max-width:330px;margin-inline:auto}
+.cap .pr{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--amb);border:1px solid rgba(242,184,75,.35);border-radius:999px;padding:3px 12px;transition:opacity .3s}
+.cap .pr[hidden]{display:none}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:12px;transition:opacity .3s}
+.dots i{width:22px;height:4px;border-radius:2px;background:#2a2a2e;transition:background .3s}
+.dots i.on{background:var(--amb)}
+.fb[hidden]{display:none}
+.fb{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;padding:30px;text-align:center}
+.lbls{position:absolute;inset:0;pointer-events:none}
+.lbls svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lbl{position:absolute;left:14px;transform:translateY(-50%);font-size:13px;line-height:1.2;color:#9a9aa0;text-align:left;direction:rtl;transition:color .3s,opacity .3s;white-space:nowrap}
+.lbl b{display:block;font-size:14.5px;font-weight:800;color:#d6d6da}
+.lbl.on b{color:var(--amb)}.lbl.on{color:#e8e8ea}
+.s3d{margin:56px -22px 0;border-radius:28px;overflow:clip;background:#050505;box-shadow:0 0 0 1px var(--line) inset}
+.s3d .fb{display:block;position:static;padding:0}.s3d .fb img{display:block;width:100%;height:auto}
+.track.static{height:auto}.track.static .stage{position:relative;height:auto;min-height:0;max-height:none}
+.track.static canvas,.track.static .cap,.track.static .lbls,.track.static .glow{display:none}
+.s3d .fb[hidden]{display:none}
+</style><body><main class=wrap>
+
+<h1 class="r">האפליקציה הראשונה שלכם.<br><span class=grad>מפרומפט אחד.</span></h1>
+<p class="lede r r2">פרומפט אחד ל-<bdi>Claude Code</bdi> שמראיין אתכם על העסק ובונה <b>מערכת לידים</b>: טופס, טבלה, כניסה עם סיסמה, דשבורד עם וואטסאפ וקישור חי. צעד-צעד, גם בלי רקע טכני.</p>
+<div class="toolrow r r3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="M12.000 12.950L23.000 12.000L12.000 11.050ZM11.525 12.823L19.101 16.100L12.475 11.177ZM11.177 12.475L17.500 21.526L12.823 11.525ZM11.050 12.000L12.000 20.200L12.950 12.000ZM11.177 11.525L6.500 21.526L12.823 12.475ZM11.525 11.177L4.899 16.100L12.475 12.823ZM12.000 11.050L1.000 12.000L12.000 12.950ZM12.475 11.177L4.899 7.900L11.525 12.823ZM12.823 11.525L6.500 2.474L11.177 12.475ZM12.950 12.000L12.000 3.800L11.050 12.000ZM12.823 12.475L17.500 2.474L11.177 11.525ZM12.475 12.823L19.101 7.900L11.525 11.177Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ECF8E" d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 1.608 24 22.392H0Z"/></svg></div>
+<div class="r r4"><button class=btn id=copy1 type=button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> העתיקו את הפרומפט</button>
+<details class=peek><summary>מה כתוב בפרומפט</summary><pre id=p># מערכת לידים לעסק: Claude בונה, אתם מאשרים
+
+הדביקו את כל הטקסט הזה ב-Claude Code על מק (צריך מנוי Claude בתשלום, Pro ומעלה).
+Claude יראיין אתכם על העסק, יבנה טופס לידים, טבלה, כניסה עם סיסמה ודשבורד עם וואטסאפ, הערות והורדה לאקסל, יעלה הכל לקישור חי, ויבדוק שהכל עובד.
+אתם רק פותחים חשבונות ב-GitHub, Supabase ו-Vercel ומאשרים כניסות בדפדפן.
+
+---
+
+You are building **lidim** ("leads" in Hebrew): a lead system for a small business. A public form where customers leave details, a table that stores them, an email+password login that only the business owner can use, a dashboard with a status per lead, and a live link. You write all the code. The user only creates accounts and approves logins in the browser.
+
+Speak to the user in Hebrew, in short plain sentences, one step at a time. Write all code, file names and commands in English. Keep tool and button names in English exactly as the websites show them.
+
+## 0. Ground rules
+
+- Build exactly the locked layer in section 3: stack, SQL, screens, design and the acceptance test. Do not rename, merge or "improve" them. Copy inside the screens is yours.
+- Never say the system is ready before the acceptance test in section 7 passes in full against the live URL. If a check fails, fix the cause and rerun the whole test.
+- Never run `sudo`. If something needs an admin password, stop and give the user the exact line to run themselves.
+- Never ask for, read, print or store the owner's password. The user types it only into the script from section 5.4, in their own Terminal window.
+- The Supabase **secret** key (`sb_secret_...`, or the legacy `service_role` key) never goes into git, into Vercel, into any `NEXT_PUBLIC_` variable, into a log, or into chat. Only the **publishable** key (`sb_publishable_...`, or the legacy `anon` key) is used by the app.
+- Never pay, upgrade a plan, or accept terms for the user. When a plan matters, explain and let them click.
+- Never give a Vercel environment variable a name that contains `SECRET` or `SERVICE_ROLE` (the acceptance test fails on it).
+- Never invent prices or limits. The facts in section 8 were checked on 29 November 2026. If the user asks about a price, point them to the vendor's pricing page.
+- After each numbered step, say in one Hebrew line what was done, then wait for "סיימתי" or "המשך" before the next step that needs the user.
+- Keep a progress file `LIDIM-STATE.md` in the project folder: the step you reached, the answers from the interview, the GitHub repo name, the Supabase project ref and the Vercel URL. Never write a key or a password there. If the user comes back later and says "נמשיך", read it and continue from that step.
+
+## 1. Preflight (check and report first, install after)
+
+Report in one short Hebrew list, then install what is missing (with the user's OK):
+1. macOS (`sw_vers`). Not macOS: stop and explain this prompt is for Mac.
+2. Homebrew (`brew --version`). Missing: ask the user to install it from https://brew.sh and come back.
+3. Node.js 20.9 or newer (`node -v`). Missing or older: `brew install node`.
+4. GitHub CLI (`gh --version`). Missing: `brew install gh`.
+5. Supabase CLI (`supabase --version`). Missing: `brew install supabase/tap/supabase`.
+6. Vercel CLI (`vercel --version`). Missing: `npm i -g vercel`.
+Install everything now, so the account steps later do not stop in the middle.
+
+## 2. Interview (one question at a time, wait for each answer)
+
+1. איך קוראים לעסק?
+2. מה העסק עושה, במשפט אחד? (from this you write the form's headline and short text)
+3. מעבר לשם וטלפון, אילו שדות להוסיף לטופס? אפשר לבחור כמה: מייל, סוג שירות, הודעה. או בלי תוספות.
+   - If "סוג שירות" was chosen, ask a separate follow-up question: which services (up to 6)? They are shown as a dropdown.
+4. איזה צבע מתאים למותג? (a color name or a hex code; suggest 3 if they are unsure)
+5. באיזה מייל בעל העסק ייכנס לדשבורד?
+6. זה כדי לנסות וללמוד, או לעסק שעובד עם לקוחות אמיתיים? Explain the difference using section 8, in 3 short lines, before they answer.
+
+Repeat the answers back in one short list and ask for a yes before building.
+
+## 3. The locked layer
+
+### 3.1 Stack
+- Next.js 16, App Router, TypeScript. Create it in a new folder named after the business in English letters (ask if unclear), for example `~/lidim-studio-noa`, with exactly: `npx --yes create-next-app@16 &lt;folder&gt; --ts --app --eslint --no-tailwind --no-src-dir --import-alias "@/*" --use-npm --yes`
+- Next.js 16 may scaffold with `cacheComponents` on and an `AGENTS.md` that points to the docs in `node_modules/next/dist/docs`. Read `AGENTS.md` and the doc pages it points to for anything you use. With cache components on, any server code that reads cookies or the session must sit inside a `&lt;Suspense&gt;` boundary, and route segment config such as `dynamic` is not available.
+- Everything must work without Supabase keys yet (section 4): `proxy.ts`, `/login` and `/dashboard` must not crash when the two variables are missing; show a friendly "not connected yet" message instead.
+- Business settings live in one file, `lib/business.json`: name, headline, text, chosen fields, services, brand color, OWNER_EMAIL, and the exact Hebrew success and error messages of the form. The app imports it; `scripts/create-owner.mjs` and `scripts/acceptance.mjs` read it with `fs`. The SQL uses the same OWNER_EMAIL.
+- `NEXT_PUBLIC_` variables are baked in when the app starts or builds. After adding or changing them, restart `npm run dev`, and on Vercel deploy again.
+- `@supabase/supabase-js` and `@supabase/ssr`, following Supabase's official Next.js server-side auth guide: a `proxy.ts` that refreshes the session, and `supabase.auth.getClaims()` (never `getSession()`) for every server-side check.
+- Hebrew font: Assistant through `next/font/google`. `&lt;html lang="he" dir="rtl"&gt;`.
+- Environment variables, exactly these two in the app: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+- `.gitignore` must include `.env*`, `.vercel` and `supabase/.temp` before the first commit (the two CLIs write local state there).
+
+### 3.2 Database (write this migration verbatim to `supabase/migrations/0001_leads.sql`, replacing only OWNER_EMAIL with the lowercase answer to question 5)
+
+```sql
+create table public.leads (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  name text not null check (char_length(name) between 2 and 80),
+  phone text not null check (phone ~ '^05[0-9]{8}$'),
+  email text check (email is null or char_length(email) &lt;= 120),
+  service text check (service is null or char_length(service) &lt;= 80),
+  message text check (message is null or char_length(message) &lt;= 1000),
+  status text not null default 'new' check (status in ('new', 'handled'))
+);
+
+alter table public.leads enable row level security;
+
+revoke all on public.leads from anon, authenticated;
+grant insert (name, phone, email, service, message) on public.leads to anon;
+grant select on public.leads to authenticated;
+grant update (status) on public.leads to authenticated;
+
+create policy "anyone can add a lead"
+  on public.leads for insert to anon
+  with check (status = 'new');
+
+create policy "only the owner reads leads"
+  on public.leads for select to authenticated
+  using (lower(auth.jwt() -&gt;&gt; 'email') = 'OWNER_EMAIL');
+
+create policy "only the owner changes status"
+  on public.leads for update to authenticated
+  using (lower(auth.jwt() -&gt;&gt; 'email') = 'OWNER_EMAIL')
+  with check (lower(auth.jwt() -&gt;&gt; 'email') = 'OWNER_EMAIL');
+```
+
+The read and update rules are tied to the owner's email on purpose: even if public sign-up is ever left on, a stranger who signs up still sees nothing.
+
+Also write these two migrations verbatim:
+
+`supabase/migrations/0002_lead_notes.sql`
+```sql
+alter table public.leads add column note text check (note is null or char_length(note) &lt;= 500);
+grant update (note) on public.leads to authenticated;
+```
+
+`supabase/migrations/0003_keepalive.sql`
+```sql
+create or replace function public.keepalive() returns integer language sql stable set search_path = '' as $$ select 1 $$;
+revoke all on function public.keepalive() from public;
+grant execute on function public.keepalive() to anon;
+```
+
+### 3.3 Screens
+- `/` the public form "השאירו פרטים": the business name, the headline and text from question 2, name, phone, and only the extra fields chosen in question 3. A hidden trap field named `company_website` (`tabindex="-1"`, `autocomplete="off"`, `aria-hidden="true"`). Hide it with `position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)`, never with negative offsets like `left:-9999px`: in a right-to-left page they create a huge sideways scroll. Submit through a Server Action:
+  - If `company_website` has any value: return success and save nothing.
+  - Phone: strip spaces and dashes, must match `^05[0-9]{8}$`. Show a clear Hebrew error if not.
+  - Lengths as in the SQL. Insert with a plain `createClient` from `@supabase/supabase-js` with the publishable key and no cookies (`auth: { persistSession: false }`), so the insert always runs as the anonymous role, even when the owner is signed in. Do not ask for the row back (no `.select()`).
+  - Success state: a short Hebrew thank-you. Error state: says what to fix.
+- `/login` email + password, Hebrew, with a clear error on a wrong password. No sign-up link, no "forgot password" link. A signed-in user who is not OWNER_EMAIL is signed out and sees "אין הרשאה לחשבון הזה".
+- `/dashboard` only for the signed-in owner (redirect to `/login` otherwise): leads newest first, each with name, phone as a `tel:` link, the chosen extra fields, time (Israel time, "היום, 14:05" / "אתמול, 09:10"), and a toggle "חדש" / "טופל" that saves at once. Per lead also:
+  - a call button (`tel:`) and a WhatsApp button: `https://wa.me/972&lt;phone without the leading 0&gt;?text=` with a short Hebrew greeting from the business, opened in a new tab;
+  - a note: "+ הערה" opens a small text box, saved through a Server Action that checks the owner with `getClaims()` (column `note`, up to 500 characters).
+  At the top: the number of new leads and the leads per day for the last 7 days as small bars. A filter "הכל / חדשים / טופלו". At the bottom: "הורדת כל הלידים לאקסל (CSV)", built in the browser from the loaded leads, UTF-8 with a BOM so Hebrew opens correctly in Excel. A sign-out button. Works well on a phone.
+- `/api/keepalive` (GET): calls `rpc("keepalive")` with the publishable key and returns `{ ok: true }` when it got 1. `vercel.json` runs it daily: `{"crons":[{"path":"/api/keepalive","schedule":"0 6 * * *"}]}`. This keeps a free Supabase project active. It needs no secret.
+- Home screen: `app/manifest.ts` (name "הלידים של &lt;business&gt;", short_name "לידים", start_url `/dashboard`, display standalone, dir rtl) and icons 192, 512 and an apple icon: the first letter of the business name in white on the brand color.
+
+### 3.4 Design (locked direction: the phone screens from the vaknin.ai magnet)
+- `/` and `/login` are white (`#fff`, never cream or off-white). `/dashboard` is dark (`#0E0F0C`, cards `#17181A`).
+- At the top of `/` and `/login`: a 54px square tile (radius 15px) in the brand color with the first letter of the business name, and a solid "thickness" edge under it (`box-shadow: 0 6px 0` a 60% darker shade of the brand color). Then the business name as the H1 (Assistant 800, about 44px, tight letter spacing), then the headline in grey. Nothing above the H1: no small label, no tag, no pill.
+- Inputs 54px high, radius 14px, a 1.5px grey inset outline that turns into the brand color on focus. The main button 58px high, radius 14px (never a pill), brand color with the same solid edge under it.
+- Under the form on `/`: three numbered short lines "שולחים / הפרטים נשמרים / חוזרים אליכם". The success state is a check tile in the brand color with the thank-you text.
+- Dashboard: the brand-color block with the big number of new leads and the 7 day bars, the filter as a 3-part segmented control, leads as dark rounded rows. Status is a square check (22px, radius 6px), never a rounded pill or a colored tag.
+- Text on the brand color must reach 4.5:1. Pick white or near-black, whichever is higher. If neither reaches 4.5:1, darken (or lighten) the brand color step by step until one does, keep that hex in `lib/business.json`, and tell the user in one line.
+
+## 4. Build and run locally (checkpoint)
+
+1. Write the code, the three migrations, `vercel.json`, `scripts/create-owner.mjs` (section 5.4) and `scripts/acceptance.mjs` (section 7).
+2. `npm run build` must pass with no errors.
+3. Start `npm run dev`. Without Supabase keys yet, the form page must still render (show the form; a submit may show a friendly "not connected yet" message).
+4. Take a screenshot of `/` and **look at it**. If Google Chrome is installed, use it headless (`--headless=new --screenshot=home.png --window-size=500,1100`; headless Chrome does not go narrower than about 500px). If it is not, ask the user to open http://localhost:3000 in their browser and send you a screenshot. Check: Hebrew right to left, the business name, the right fields, the trap field invisible. Write one sentence on what you see.
+5. Stop and tell the user, in Hebrew: the system works on the computer, and the next step is opening three accounts. Ask if to continue. Save `LIDIM-STATE.md`.
+
+## 5. Accounts (one at a time, in this order)
+
+### 5.1 GitHub (saves every version)
+1. If the user has no GitHub account, send them to https://github.com/signup and wait.
+2. `gh auth login` with the browser flow. Tell the user they will see a one-time code to approve in the browser.
+3. `git init`. Then set the commit author in this project to the same GitHub account, or Vercel's free plan will block every deploy ("the commit author doesn't have permission"): `git config user.name "$(gh api user --jq .login)"` and `git config user.email "$(gh api user --jq .id)+$(gh api user --jq .login)@users.noreply.github.com"`. Never change the global git config.
+4. First commit, then `gh repo create &lt;folder-name&gt; --private --source=. --push`.
+
+### 5.2 Supabase (stores the leads)
+1. If needed, the user signs up at https://supabase.com and creates a new project in the dashboard. Tell them to **save the database password** in their password manager; you will need them to type it once.
+2. `supabase login` needs an interactive Terminal and fails inside Claude Code. Ask the user to open the Terminal app, run `supabase login`, approve in the browser, and write "סיימתי". Then `supabase link --project-ref &lt;ref&gt;`; the user types the database password when asked.
+3. `supabase db push --remote` to apply the three migrations. Without `--remote` the Supabase CLI 3 targets a local Docker database and fails.
+4. Get the project URL and the publishable key (`supabase projects api-keys --project-ref &lt;ref&gt;`, or ask the user to copy the publishable key from Project Settings &gt; API Keys). Put them in `.env.local`. Never print that command's output: the legacy `service_role` key shows in full in it.
+
+### 5.3 Turn off public sign-up
+Ask the user to open Authentication &gt; General configuration in the Supabase dashboard and turn off **Allow new users to sign up**, then write "סיימתי". The acceptance test checks it.
+
+### 5.4 Create the owner (the password stays with the user)
+1. Write `scripts/create-owner.mjs`: reads `SUPABASE_URL` and `SUPABASE_SECRET_KEY` from a file `.env.owner`, asks for the password with hidden typing (twice, at least 10 characters), calls `auth.admin.createUser({ email: OWNER_EMAIL, password, email_confirm: true })`, prints only "owner created" or the error, and **deletes `.env.owner` in every case** (in a `finally`, also after an error).
+2. Ask the user to copy the **secret** key from Project Settings &gt; API Keys into `.env.owner` themselves (show them the exact two lines with placeholders). Never read that file aloud or print it.
+3. Ask the user to open a new Terminal window, `cd` into the project and run `node scripts/create-owner.mjs`. Wait for "סיימתי".
+4. Check that `.env.owner` is gone and that `git status` does not show it.
+
+### 5.5 Vercel (puts it on the air)
+1. If needed, the user signs up at https://vercel.com (signing up with GitHub is easiest).
+2. `vercel login`: it prints a link with a code; the user opens it and approves in the browser. Keep the command running until it finishes.
+3. `vercel link --yes`. Then connect GitHub so every push to `main` deploys by itself. The CLI's `vercel git connect` fails until the Vercel GitHub App is installed, so guide the user in the dashboard: Project &gt; Settings &gt; Git &gt; **GitHub** &gt; install Vercel on their account with **Only select repositories** and this repo &gt; **Connect**. Then push an empty commit and check with `vercel ls` that a deploy started and is Ready, not Blocked.
+4. `vercel env add NEXT_PUBLIC_SUPABASE_URL` and `vercel env add NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for Production and Preview. Never add the secret key.
+5. `git push`, then `vercel deploy --prod` if a deploy did not start by itself. Save the `*.vercel.app` URL in `LIDIM-STATE.md`.
+
+### 5.6 Optional: an email on every new lead (ask the user; skip if they say no)
+1. The user signs up at https://resend.com/signup **with the owner email from question 5**: without a verified domain, Resend sends only to the account's own email.
+2. In Resend: API Keys &gt; Create API Key, permission **Sending access**. The key is shown once.
+3. Ask the user to run, in their own Terminal: `vercel env add RESEND_API_KEY production` and paste the key. Never ask for it in chat. Redeploy.
+4. In the form's Server Action, after a successful insert, send the email inside `after()` from `next/server` so the customer never waits: `POST https://api.resend.com/emails` with `Authorization: Bearer &lt;RESEND_API_KEY&gt;`, `from: "&lt;business&gt; &lt;onboarding@resend.dev&gt;"`, `to: OWNER_EMAIL`, subject "ליד חדש: &lt;name&gt;", plain text with the lead's fields. Only when the variable exists; a failed email never fails the lead.
+
+## 6. The skill (write this file verbatim to `~/.claude/skills/lidim/SKILL.md`, replacing PROJECT_PATH)
+
+```markdown
+---
+name: lidim
+description: Change or fix the lead system in PROJECT_PATH (form, dashboard, fields, colors, texts), roll back a version, or check it still works. Triggers: תוסיף שדה לטופס, תשנה את הצבע, הטופס לא עובד, תחזיר לגרסה הקודמת, תבדוק שהמערכת עובדת.
+---
+
+# lidim: change the lead system safely
+
+Project: PROJECT_PATH. Read `LIDIM-STATE.md` there first.
+
+Rules:
+- Speak Hebrew, short and plain. Code and commands in English.
+- Keep the locked layer: the `leads` table rules (RLS, the owner-only read and update policies, the anonymous insert-only grant), the publishable key only in the app, `getClaims()` on the server, the trap field and the phone check. A new form field means a new migration file that adds a nullable column with a length check and adds it to the anonymous insert grant. Never edit an old migration.
+- Never put the secret key in git, in Vercel or in chat. Never ask for the owner's password.
+- After any change: `npm run build`, then push, wait for the deploy, then run `node scripts/acceptance.mjs &lt;live URL&gt;` and report pass or fail per line. Not done until it passes.
+- "תחזיר לגרסה הקודמת": show the last 5 commits in plain Hebrew, ask which one, then `git revert` (never force-push), push, and run the acceptance test.
+```
+
+## 7. Acceptance test (`scripts/acceptance.mjs &lt;live URL&gt;`, must pass before you say the system is ready)
+
+Run it against the live `*.vercel.app` URL, never against localhost. It reads the project URL and the publishable key from `.env.local`. Print each line as pass, fail or manual:
+1. The live `/` page returns 200 and contains the business name.
+2. A test lead (name "בדיקה אוטומטית", a valid 05 number) submitted the way a browser without JavaScript does: a multipart POST of the live form, including the hidden Server Action fields Next.js renders into it. Accepted.
+3. The same submission with the trap field filled (name "מלכודת") is answered with success. Whether it was saved is checked by the owner below.
+4. A submission with phone `12345` is rejected by the form, and a direct insert with the publishable key and phone `12345` is rejected by the database.
+5. As the anonymous role with the publishable key: insert works; select returns zero rows; update and delete are refused or change nothing.
+6. A sign-up attempt with a new random email is refused.
+7. No secret key in the repo, in the git history (`git log -p`), or in the JavaScript files the live site sends to the browser. Search by shape, because the key itself was deleted with `.env.owner`: `sb_secret_` followed by characters, or a JWT whose payload has `"role":"service_role"`. In `vercel env ls` (names only) no variable name contains `SECRET` or `SERVICE_ROLE`.
+8. `/dashboard` without signing in ends on `/login`. With cache components the redirect may be a soft one (status 200 with a meta refresh to `/login`); accept either a real redirect or a page that contains that refresh or the login form.
+9. The live `/api/keepalive` returns `{"ok":true}`, and `vercel crons ls` lists it.
+Then ask the user to sign in on the live site on their phone, check that the test lead is there and the "מלכודת" lead is **not**, switch the test lead to "טופל", add a note, tap the WhatsApp button, and refresh. Ask for a screenshot, **look at it**, and write one sentence on what you see (right to left, the lead, no trap lead, the status after refresh). This closes line 3.
+Every lead the test creates has a name that starts with "בדיקה" (and the trap one is "מלכודת"). A submission counts as accepted or rejected by the exact success or error text from `lib/business.json` in the response. Finally ask the user to delete every row whose name starts with "בדיקה" in the Supabase dashboard (Table Editor &gt; leads). The skill asks for the same cleanup after each acceptance run.
+
+Only when every line passes: tell the user, in Hebrew, that the system is ready, give them the live link to send to customers, and tell them that from now on they can say things like "תוסיף שדה לטופס" or "תחזיר לגרסה הקודמת".
+
+## 8. Facts for the user (checked 29 November 2026; tell them prices change and to check the pricing pages)
+
+- Claude Code needs a paid Claude plan (Pro and up) or a Console account. Claude Pro: $20 a month, or $17 a month billed yearly. https://claude.com/pricing
+- GitHub Free includes unlimited private repositories. https://docs.github.com/en/get-started/learning-about-github/githubs-plans
+- Supabase Free is generous and may be used by a business: up to 2 active projects, 500 MB database, 50,000 monthly active users, unlimited API requests. Its limits: free projects "are paused after 1 week of inactivity" (Supabase does not define exactly what counts as activity), a paused project stops saving leads until someone restores it in the dashboard, and there are no automatic backups. Supabase Pro starts at $25 a month and is never paused for inactivity. https://supabase.com/pricing
+- Vercel Hobby is free but only for non-commercial personal use. A business site counts as commercial. Vercel Pro is $20 a month and includes one seat; each extra seat is $20. https://vercel.com/docs/plans/pro-plan and https://vercel.com/legal/terms
+- Two paths:
+  - **לנסות וללמוד:** Claude Pro + the free plans of GitHub, Supabase and Vercel. Personal use and learning only, because of Vercel Hobby.
+  - **עסק שעובד:** Claude Pro + Vercel Pro + Supabase Free, about $40 a month at these prices. Want it never paused, with backups? Add Supabase Pro, about $65 a month in total. The user upgrades in each dashboard themselves.
+- Resend (optional email on a new lead): the free plan sends up to 100 emails a day and 3,000 a month; without your own domain it sends only to your own Resend email. Whether the free plan may be used for a business is not stated; check with Resend. https://resend.com/pricing
+- Something broke? GitHub keeps every version and you can go back: https://docs.github.com/en/desktop/managing-commits/reverting-a-commit-in-github-desktop
+
+## 9. Not in this version
+
+Payments, emails to customers, WhatsApp messages sent automatically, a custom domain, more than one dashboard user. If the user asks, say it can be added later with the skill, one thing at a time.
+
+Start now with section 1.</pre></details></div>
+
+<section class="s3d" aria-label="איך זה עובד, בגלילה"><div class="track" id="track"><div class="stage" id="stage"><div class="glow" id="glow"></div><canvas id="cv"></canvas>
+      <div class="lbls" id="lbls"><svg id="lsvg"></svg></div>
+      <div class="fb" id="fb" hidden><img src="three-static.jpg" width="732" height="980" loading="lazy" alt="ארבעה כלים בשכבות: Claude Code כותב את הקוד, GitHub שומר כל גרסה, Supabase שומר את הלידים, Vercel מעלה לאוויר"></div>
+      <div class="cap"><div class="nm" id="nm"></div><div class="rl" id="rl"></div><div class="ln" id="ln"></div><div class="pr" id="pr" hidden></div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div></div></div></div></section>
+<section class="sec demo"><h2>ככה זה ייראה.</h2><p class=sub>נסו בעצמכם: השאירו ליד, והוא נוחת בדשבורד של בעל העסק.</p>
+<div class=mac><div class=tb><i></i><i></i><i></i><span>studio-noa.vercel.app</span></div><div class=scr>
+<form class=form id=demoForm novalidate>
+<h3>סטודיו נועה</h3><p>פילאטיס בתל אביב. השאירו פרטים ונחזור אליכם היום.</p>
+<label for=dn>שם מלא</label><input id=dn autocomplete=off placeholder="למשל: דנה כהן">
+<label for=dp>טלפון</label><input id=dp inputmode=tel autocomplete=off placeholder="050-0000000" dir=ltr>
+<label for=ds>מה מעניין אתכם?</label><select id=ds><option>שיעור ניסיון</option><option>שיעור פרטי</option><option>מנוי חודשי</option></select>
+<div class=err id=derr role=alert></div>
+<button class=send type=submit>שליחה</button></form></div></div>
+<div class="mac dash"><div class=tb><i></i><i></i><i></i><span>הדשבורד של בעל העסק</span></div><div class=scr id=leads>
+<div class=top><b>לידים</b><small><span class=count id=cnt>1</span> חדשים</small></div>
+<div class=lead><div class=who><b>יואב</b><span>050-0000002 · שיעור פרטי</span></div><button class="tg new" type=button>חדש</button></div>
+<div class=lead><div class=who><b>מיכל</b><span>050-0000003 · מנוי חודשי</span></div><button class="tg done" type=button>טופל</button></div>
+</div></div>
+<p class=note>הדגמה בדפדפן בלבד. שום פרט לא נשלח לשום מקום. השמות הם דוגמה.</p></section>
+
+<section class=sec><h2>מה Claude ישאל אתכם.</h2><p class=sub>שש שאלות, אחת בכל פעם. מהתשובות הוא בונה את המערכת.</p>
+<div class="mac chat"><div class=tb><i></i><i></i><i></i><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="M12.000 12.950L23.000 12.000L12.000 11.050ZM11.525 12.823L19.101 16.100L12.475 11.177ZM11.177 12.475L17.500 21.526L12.823 11.525ZM11.050 12.000L12.000 20.200L12.950 12.000ZM11.177 11.525L6.500 21.526L12.823 12.475ZM11.525 11.177L4.899 16.100L12.475 12.823ZM12.000 11.050L1.000 12.000L12.000 12.950ZM12.475 11.177L4.899 7.900L11.525 12.823ZM12.823 11.525L6.500 2.474L11.177 12.475ZM12.950 12.000L12.000 3.800L11.050 12.000ZM12.823 12.475L17.500 2.474L11.177 11.525ZM12.475 12.823L19.101 7.900L11.525 11.177Z"/></svg>Claude Code</span></div><div class=scr>
+<div class=q>איך קוראים לעסק?</div><div class=a>סטודיו נועה</div>
+<div class=q>מה העסק עושה, במשפט אחד?</div><div class=a>פילאטיס בתל אביב, פרטי וקבוצתי</div>
+<div class=q>מעבר לשם וטלפון, אילו שדות להוסיף לטופס?</div><div class=a>סוג שירות</div>
+<div class=q>איזה צבע מתאים למותג?</div><div class=a>ירוק מרווה</div>
+<div class=q>באיזה מייל בעל העסק ייכנס לדשבורד?</div><div class=a>noa@studio-noa.co.il</div>
+<div class=q>זה כדי לנסות וללמוד, או לעסק שעובד עם לקוחות?</div><div class=a>לעסק שעובד</div>
+</div></div></section>
+
+<section class=sec><h2>ארבעה כלים.<br>תפקיד לכל אחד.</h2><p class=sub>Claude מפעיל את כולם. אתם פותחים חשבון ומאשרים בדפדפן.</p></section>
+<section class="ch c-claude"><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="M12.000 12.950L23.000 12.000L12.000 11.050ZM11.525 12.823L19.101 16.100L12.475 11.177ZM11.177 12.475L17.500 21.526L12.823 11.525ZM11.050 12.000L12.000 20.200L12.950 12.000ZM11.177 11.525L6.500 21.526L12.823 12.475ZM11.525 11.177L4.899 16.100L12.475 12.823ZM12.000 11.050L1.000 12.000L12.000 12.950ZM12.475 11.177L4.899 7.900L11.525 12.823ZM12.823 11.525L6.500 2.474L11.177 12.475ZM12.950 12.000L12.000 3.800L11.050 12.000ZM12.823 12.475L17.500 2.474L11.177 11.525ZM12.475 12.823L19.101 7.900L11.525 11.177Z"/></svg></div><h3><span class="g">Claude Code</span><span class="t">כותב את הקוד</span></h3><div class="mac"><div class="tb"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="M12.000 12.950L23.000 12.000L12.000 11.050ZM11.525 12.823L19.101 16.100L12.475 11.177ZM11.177 12.475L17.500 21.526L12.823 11.525ZM11.050 12.000L12.000 20.200L12.950 12.000ZM11.177 11.525L6.500 21.526L12.823 12.475ZM11.525 11.177L4.899 16.100L12.475 12.823ZM12.000 11.050L1.000 12.000L12.000 12.950ZM12.475 11.177L4.899 7.900L11.525 12.823ZM12.823 11.525L6.500 2.474L11.177 12.475ZM12.950 12.000L12.000 3.800L11.050 12.000ZM12.823 12.475L17.500 2.474L11.177 11.525ZM12.475 12.823L19.101 7.900L11.525 11.177Z"/></svg>Claude Code</span></div><div class="scr"><div class="a">תבנה לי מערכת לידים לסטודיו שלי</div><div class="q">שאלה אחת לפני: איך קוראים לעסק?</div><div class="a">סטודיו נועה</div><div class="code"><span class="k">create</span> app/page.tsx <span class="s">// lead form</span></div></div></div><ul><li>מתארים במילים מה העסק צריך</li><li>הוא מראיין אתכם ובונה טופס, טבלה ודשבורד</li><li>בודק בעצמו שהכל עובד לפני שהוא אומר שזה מוכן</li></ul><p class="fn">דורש מנוי Claude בתשלום, Pro ומעלה.</p></section><section class="ch c-github"><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div><h3><span class="g">GitHub</span><span class="t">שומר כל גרסה</span></h3><div class="mac"><div class="tb"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</span></div><div class="scr"><div class="cm ok"><i class="dot"></i><b>v1</b><span>טופס לידים</span><small>עובד</small></div><div class="cm bad"><i class="dot"></i><b>v2</b><span>שינוי בעיצוב</span><small>נשבר</small></div><div class="revert">Revert</div><div class="cm ok"><i class="dot"></i><b>v1</b><span>חזרנו לגרסה שעבדה</span></div></div></div><ul><li>כל שינוי נשמר כגרסה</li><li>משהו נשבר? חוזרים לגרסה שעבדה</li><li>מתחברים בלחיצה בדפדפן</li></ul><p class="fn">איך חוזרים לגרסה קודמת: <a href="https://docs.github.com/en/desktop/managing-commits/reverting-a-commit-in-github-desktop">המדריך של GitHub</a></p></section><section class="ch c-supabase"><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ECF8E" d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg></div><h3><span class="g">Supabase</span><span class="t">שומר את הלידים</span></h3><div class="mac"><div class="tb"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ECF8E" d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg>Supabase</span></div><div class="scr"><table class="tbl"><thead><tr><th>שם</th><th>טלפון</th><th>סטטוס</th></tr></thead><tbody><tr><td>דנה</td><td dir="ltr">050-0000001</td><td><span class="st n">חדש</span></td></tr><tr><td>יואב</td><td dir="ltr">050-0000002</td><td><span class="st n">חדש</span></td></tr><tr><td>מיכל</td><td dir="ltr">050-0000003</td><td><span class="st d">טופל</span></td></tr></tbody></table><div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> רק המייל של בעל העסק רואה</div></div></div><ul><li>כל ליד נכנס לטבלה</li><li>סטטוס לכל ליד: חדש או טופל</li><li>רק המייל של בעל העסק יכול לקרוא</li></ul><p class="fn">מסלול חינמי נדיב. פרויקט חינמי נעצר אחרי שבוע בלי פעילות.</p></section><section class="ch c-vercel"><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 1.608 24 22.392H0Z"/></svg></div><h3><span class="g">Vercel</span><span class="t">מעלה לאוויר</span></h3><div class="mac"><div class="tb"><i></i><i></i><i></i><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 1.608 24 22.392H0Z"/></svg>Vercel</span></div><div class="scr"><div class="url"><i></i><span>studio-noa.vercel.app</span><em>Ready</em></div><div class="mini"><b>השאירו פרטים</b><div class="in">שם מלא</div><div class="in">טלפון</div><div class="go">שליחה</div></div></div></div><ul><li>מתחבר ל-GitHub</li><li>כל שינוי עולה לאוויר לבד</li><li>קישור חי לשלוח ללקוחות</li></ul><p class="fn">Hobby חינמי לשימוש אישי. לעסק צריך Pro, מ-$20 לחודש.</p></section>
+
+<section class=sec id=cost><h2>כמה זה עולה.</h2><p class=sub>שני מסלולים. מתחילים בזול, משדרגים כשזה עסק אמיתי.</p>
+<div class=seg role=group aria-label="בחירת מסלול"><button type=button id=pl aria-pressed=true>לנסות וללמוד</button><button type=button id=pb aria-pressed=false>עסק שעובד</button></div>
+<div class=bill id=bill></div>
+<p class=warn id=warn></p>
+<p class=src>מחירים בדולרים לחודש, מעמודי המחירים של החברות ב-29 בנובמבר 2026. המחירים משתנים, בדקו לפני שמשדרגים: <a href="https://claude.com/pricing">Claude</a> · <a href="https://vercel.com/pricing">Vercel</a> · <a href="https://supabase.com/pricing">Supabase</a> · <a href="https://docs.github.com/en/get-started/learning-about-github/githubs-plans">GitHub</a></p></section>
+
+<section class=sec><h2>מה צריך לפני.</h2><div class=need>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>מק</b><span>הפרומפט כתוב למחשבי מק</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><b>מנוי <bdi>Claude</bdi></b><span>Pro ומעלה. שם מדביקים את הפרומפט</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>3 חשבונות</b><span>GitHub, Supabase ו-Vercel. Claude מסביר כל אחד</span></div>
+</div></section>
+
+<section class=sec><h2>שאלות קצרות.</h2><div class=faq>
+<details><summary><span>הלידים שלי מוגנים?</span></summary><p>רק המייל של בעל העסק יכול לקרוא אותם. מי שממלא את הטופס יכול רק להוסיף ליד. Claude בודק את זה בעצמו מול הקישור החי, לפני שהוא אומר שהמערכת מוכנה.</p></details>
+<details><summary><span>ומה אם משהו נשבר?</span></summary><p>GitHub שומר כל גרסה. כותבים ל-<bdi>Claude</bdi> "תחזיר לגרסה הקודמת", והוא מראה לכם את הגרסאות האחרונות וחוזר לזו שבחרתם.</p></details>
+<details><summary><span>אפשר להוסיף דברים אחר כך?</span></summary><p>כן. בסוף ההתקנה Claude משאיר לכם סקיל, ומספיק לכתוב לו "תוסיף שדה לטופס" או "תשנה את הצבע". תשלומים לא בגרסה הזו. מייל לבעל העסק על כל ליד חדש אפשר להוסיף כבר בהתקנה.</p></details>
+<details><summary><span>זה עובד גם על <bdi>Windows</bdi>?</span></summary><p>הפרומפט כתוב למק. על Windows חלק מהפקודות שונות.</p></details>
+</div></section>
+
+<div class=end><h2>מוכנים?<br><span class=grad>מדביקים ומתחילים.</span></h2>
+<button class=btn id=copy2 type=button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> העתיקו את הפרומפט</button>
+<div class=sig><div class=t>v.ai</div><div><strong>גל · vaknin.ai</strong>ארבעה כלים, אפליקציה אחת</div></div></div>
+</main>
+<script>
+var K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhocmh5cW11dWdwa3huZnJ3bm9hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI2NjI2NTcsImV4cCI6MjA5ODIzODY1N30.581pFOEK3-buFUwMk2c66cWjXThTtoJrmNLsYEnq_5w";
+function ev(e){try{fetch("https://xhrhyqmuugpkxnfrwnoa.supabase.co/rest/v1/magnet_events",{method:"POST",keepalive:true,
+ headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json","Prefer":"return=minimal"},
+ body:JSON.stringify({magnet_key:"app",event:e,ref:(document.referrer||"").slice(0,200),ua:navigator.userAgent.slice(0,200)})}).catch(function(){})}catch(_){}}
+ev("view");
+function legacyCopy(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand("copy")}catch(_){}document.body.removeChild(a);return ok}
+var sent=false;
+document.querySelectorAll("#copy1,#copy2").forEach(function(b){var h=b.innerHTML;
+ function done(ok){b.classList.add("done");b.innerHTML=ok?"הועתק. עכשיו מדביקים ב-Claude Code":"לא הצלחתי להעתיק. פתחו את \"מה כתוב בפרומפט\" והעתיקו משם";
+  if(!ok){var d=document.querySelector(".peek");if(d)d.open=true}setTimeout(function(){b.classList.remove("done");b.innerHTML=h},3200)}
+ b.onclick=function(){var t=document.getElementById("p").textContent;if(!sent){sent=true;ev("download")}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(legacyCopy(t))})}else done(legacyCopy(t))}});
+
+/* demo */
+var leads=document.getElementById("leads");
+function count(){document.getElementById("cnt").textContent=leads.querySelectorAll(".tg.new").length}
+leads.addEventListener("click",function(e){var t=e.target.closest(".tg");if(!t)return;var n=t.classList.contains("new");t.classList.toggle("new",!n);t.classList.toggle("done",n);t.textContent=n?"טופל":"חדש";count()});
+document.getElementById("demoForm").addEventListener("submit",function(e){e.preventDefault();
+ var n=document.getElementById("dn").value.trim(),p=document.getElementById("dp").value.replace(/[\s-]/g,""),s=document.getElementById("ds").value,err=document.getElementById("derr");
+ if(n.length<2){err.textContent="כתבו שם, לפחות שתי אותיות";return}
+ if(!/^05[0-9]{8}$/.test(p)){err.textContent="מספר נייד ישראלי, 10 ספרות שמתחילות ב-05";return}
+ err.textContent="";var d=document.createElement("div");d.className="lead fresh";
+ var w=document.createElement("div");w.className="who";var b=document.createElement("b");b.textContent=n;var sp=document.createElement("span");sp.textContent=p.slice(0,3)+"-"+p.slice(3)+" · "+s;w.appendChild(b);w.appendChild(sp);
+ var g=document.createElement("button");g.type="button";g.className="tg new";g.textContent="חדש";d.appendChild(w);d.appendChild(g);
+ leads.insertBefore(d,leads.children[1]);count();this.reset();ev("demo")});
+
+/* cost */
+var I={claude:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="M12.000 12.950L23.000 12.000L12.000 11.050ZM11.525 12.823L19.101 16.100L12.475 11.177ZM11.177 12.475L17.500 21.526L12.823 11.525ZM11.050 12.000L12.000 20.200L12.950 12.000ZM11.177 11.525L6.500 21.526L12.823 12.475ZM11.525 11.177L4.899 16.100L12.475 12.823ZM12.000 11.050L1.000 12.000L12.000 12.950ZM12.475 11.177L4.899 7.900L11.525 12.823ZM12.823 11.525L6.500 2.474L11.177 12.475ZM12.950 12.000L12.000 3.800L11.050 12.000ZM12.823 12.475L17.500 2.474L11.177 11.525ZM12.475 12.823L19.101 7.900L11.525 11.177Z"/></svg>',github:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',supabase:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3ECF8E" d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg>',vercel:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 1.608 24 22.392H0Z"/></svg>'};
+var PLANS={
+ l:{rows:[["claude","Claude Pro","בונה את הקוד. $17 בתשלום שנתי","$20"],["github","GitHub Free","ריפו פרטיים ללא הגבלה","$0"],["supabase","Supabase Free","2 פרויקטים, 500MB, נדיב מאוד","$0"],["vercel","Vercel Hobby","שימוש אישי בלבד, לא לעסק","$0"]],total:"$20",warn:"מתאים לנסות וללמוד: Vercel Hobby מותר רק לשימוש אישי. פרויקט Supabase חינמי נעצר אחרי שבוע בלי פעילות."},
+ b:{rows:[["claude","Claude Pro","בונה את הקוד. $17 בתשלום שנתי","$20"],["github","GitHub Free","ריפו פרטיים ללא הגבלה","$0"],["supabase","Supabase Free","נדיב: 500MB ובקשות ללא הגבלה","$0"],["vercel","Vercel Pro","מותר לשימוש מסחרי","מ-$20"]],total:"~$40",warn:"רוצים שהמערכת לא תיעצר לעולם, עם גיבויים? Supabase Pro מ-$25, ואז בערך $65 בחודש. את השדרוגים עושים בעצמכם בדשבורד של כל כלי. Claude לא משלם ולא משדרג בשבילכם."}};
+function plan(k){var P=PLANS[k];document.getElementById("pl").setAttribute("aria-pressed",k==="l");document.getElementById("pb").setAttribute("aria-pressed",k==="b");
+ document.getElementById("bill").innerHTML=P.rows.map(function(r){return '<div class=row>'+I[r[0]]+'<div class=n><b>'+r[1]+'</b><small>'+r[2]+'</small></div><div class=p>'+r[3]+'</div></div>'}).join("")+'<div class=total><span>בחודש</span><span class=p>'+P.total+'</span></div>';
+ document.getElementById("warn").textContent=P.warn}
+document.getElementById("pl").onclick=function(){plan("l")};document.getElementById("pb").onclick=function(){plan("b")};plan("l");
+
+/* reveal: only what starts below the fold, so the page is complete without JS */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target)}})},{threshold:.2});
+ document.querySelectorAll(".chat .scr>*").forEach(function(el,i){el.style.transitionDelay=(i*.16)+"s"});
+ document.querySelectorAll(".ch,.chat").forEach(function(c){if(c.getBoundingClientRect().top>innerHeight){c.classList.add("pre");io.observe(c)}});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+
+const P={
+ github:"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
+ supabase:"M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z",
+ vercel:"M12 1.608 24 22.392H0Z",
+ claude:"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"
+};
+const BRAND="#6B7F3A"; // the interview answer "ירוק זית" shows up in the finished app
+const T=[
+ {k:"claude",n:"Claude Code",r:"כותב את הקוד",l:"טופס, טבלה, כניסה ודשבורד, הכל לפי התשובות שלכם",pr:"Claude Pro · ‏$20 לחודש בחיוב חודשי",face:"#C4623F",logo:"#FBE7DC",side:"#9E4A2F",metal:0,rough:.62,cc:.2,g:"rgba(217,119,87,.22)",grad:"linear-gradient(180deg,#fff 5%,#F0A98C 55%,#D97757 100%)",ink:"#FBE7DC",panel:"rgba(30,12,6,.55)"},
+ {k:"github",n:"GitHub",r:"שומר כל גרסה",l:"משהו נשבר? חוזרים לגרסה שעבדה",pr:"GitHub Free · חינם",face:"#0E1116",logo:"#F0F6FC",side:"#1F242C",metal:.75,rough:.32,cc:.6,g:"rgba(137,87,229,.22)",grad:"linear-gradient(180deg,#fff 5%,#C9B3FF 55%,#8957E5 100%)",ink:"#F0F6FC",panel:"rgba(255,255,255,.06)"},
+ {k:"supabase",n:"Supabase",r:"שומר את הלידים",l:"כל ליד נכנס לטבלה, ורק בעל העסק רואה",pr:"חינם להתחלה · Pro מ-$25 לחודש",face:"#10241B",logo:"#3ECF8E",side:"#2FAE76",metal:.1,rough:.35,cc:.25,g:"rgba(62,207,142,.2)",grad:"linear-gradient(180deg,#fff 5%,#A8F0CF 55%,#3ECF8E 100%)",ink:"#E6FFF3",panel:"rgba(62,207,142,.08)"},
+ {k:"vercel",n:"Vercel",r:"מעלה לאוויר",l:"קישור חי ששולחים ללקוחות",pr:"Pro · מ-$20 לחודש לעסק",face:"#F4F4F5",logo:"#0A0A0A",side:"#D4D4D8",metal:.85,rough:.22,cc:.8,g:"rgba(255,255,255,.12)",grad:"linear-gradient(180deg,#fff 5%,#fff 55%,#bdbdbd 100%)",ink:"#111",panel:"rgba(0,0,0,.05)"}
+];
+const AMB={g:"rgba(242,184,75,.18)",grad:"linear-gradient(180deg,#fff 5%,#FFD98A 55%,#F2B84B 100%)"};
+const CL={g:"rgba(217,119,87,.22)",grad:T[0].grad};
+const CAPS={
+ p0:{...CL,n:"מדביקים פרומפט אחד",r:"ב-Claude Code",l:"והוא מתחיל לשאול על העסק"},
+ p1:{...CL,n:"איך קוראים לעסק?",r:"שאלה 1 מתוך 6",l:"שאלה אחת בכל פעם, מחכה לתשובה"},
+ p2:{...CL,n:"מה העסק עושה?",r:"שאלה 2 מתוך 6",l:"מזה הוא כותב את הכותרת של הטופס"},
+ p3:{...CL,n:"איזה צבע מתאים למותג?",r:"שאלה 4 מתוך 6",l:"וגם אילו שדות בטופס, ובאיזה מייל נכנסים"},
+ p4:{...CL,n:"מסכם, ומחכה ל'כן'",r:"רק אז מתחיל לבנות",l:"חוזר על כל התשובות ברשימה קצרה"},
+ m:{...AMB,n:"ארבעה כלים, אפליקציה אחת",r:"מערכת הלידים שלכם",l:"ליד חדש נכנס"},
+ g0:{...AMB,n:"טופס בקישור חי",r:"מה מקבלים",l:"שולחים ללקוחות, והם משאירים שם וטלפון"},
+ g1:{...AMB,n:"דשבורד שרק אתם רואים",r:"כניסה עם מייל וסיסמה",l:"כל ליד עם טלפון בלחיצה ושעה"},
+ g2:{...AMB,n:"חדש או טופל",r:"בלחיצה אחת",l:"ומונה הלידים החדשים למעלה"}
+};
+const SEG={intro:.05,prompt:[.05,.24],tools:[.24,.70],merge:[.70,.80],get:[.80,.97]};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const span=(p,[a,b])=>clamp((p-a)/(b-a));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- 2D helpers ---------- */
+function rrect(w,h,r){const x=w/2,y=h/2,s=new THREE.Shape();s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);s.lineTo(-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);return s}
+const rsq=(s,r)=>rrect(s,s,r);
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function logoAt(g,k,x,y,s,col){g.save();g.translate(x,y);g.scale(s/24,s/24);g.fillStyle=col;g.fill(new Path2D(P[k]));g.restore()}
+function txt(g,s,x,y,size,col,w=700,al="right"){g.font=`${w} ${size}px A, sans-serif`;g.fillStyle=col;g.textAlign=al;g.direction="rtl";g.textBaseline="middle";g.fillText(s,x,y)}
+function ltr(g,s,x,y,size,col,w=600,al="left"){g.font=`${w} ${size}px ui-monospace, Menlo, monospace`;g.fillStyle=col;g.textAlign=al;g.direction="ltr";g.textBaseline="middle";g.fillText(s,x,y)}
+function check(g,x,y,s,col){g.strokeStyle=col;g.lineWidth=s*.18;g.lineCap="round";g.beginPath();g.moveTo(x-s*.35,y);g.lineTo(x-s*.08,y+s*.28);g.lineTo(x+s*.4,y-s*.3);g.stroke()}
+
+/* ---------- live layer screens (redrawn only when the step changes) ---------- */
+function drawLayer(i,step){
+  const t=T[i],L=state.layers[i],g=L.g;g.clearRect(0,0,1024,1024);
+  g.fillStyle=t.face;g.fillRect(0,0,1024,1024);
+  const rg=g.createRadialGradient(380,300,40,512,512,720);rg.addColorStop(0,"rgba(255,255,255,.12)");rg.addColorStop(1,"rgba(0,0,0,.18)");g.fillStyle=rg;g.fillRect(0,0,1024,1024);
+  logoAt(g,t.k,820,90,112,t.k==="claude"?"#FBE7DC":t.logo);
+  const X=80,W=864,ink=t.ink,mute=t.k==="vercel"?"#777":"rgba(255,255,255,.55)";
+  g.fillStyle=t.panel;rr(g,X,250,W,690,36);g.fill();
+  if(t.k==="claude"){
+    txt(g,"Claude Code",790,148,60,ink,800);
+    if(step.ph==="prompt"){
+      const s=step.s,QA=[["איך קוראים לעסק?","סטודיו נועה"],["מה העסק עושה, במשפט אחד?","שיעורי פילאטיס בקבוצות קטנות"],["איזה צבע מתאים למותג?","ירוק זית"]];
+      g.fillStyle="rgba(255,255,255,.08)";rr(g,X+30,280,W-60,96,20);g.fill();
+      ltr(g,"> paste",X+60,328,34,"#FFD9C7",700);txt(g,"הפרומפט של מערכת הלידים",X+W-60,328,38,ink,700);
+      let y=440;for(let k=0;k<Math.min(s,3);k++){txt(g,QA[k][0],X+W-50,y,42,"#FFD9C7",800);txt(g,QA[k][1],X+W-90,y+56,40,ink,600);g.fillStyle="#FFD9C7";g.fillRect(X+W-70,y+38,6,38);y+=140}
+      if(s>=4){g.fillStyle="#FFD9C7";rr(g,X+W-330,y-10,280,72,36);g.fill();txt(g,"כן, לבנות",X+W-190,y+26,38,"#3a1608",800,"center")}
+      if(s<4){g.fillStyle="#FBE7DC";g.fillRect(X+W-60,y-22,20,46)}
+    }else{
+      const files=["proxy.ts","app/page.tsx","app/login","app/dashboard","supabase/migrations/0001_leads.sql"];
+      txt(g,"כותב את הקבצים",X+W-50,320,44,"#FFD9C7",800);
+      files.forEach((f,k)=>{const y=410+k*100,on=k<step.s;g.globalAlpha=on?1:.28;ltr(g,f,X+60,y,36,ink,600);if(on)check(g,X+W-70,y,40,"#FFD9C7");else{g.fillStyle=ink;g.beginPath();g.arc(X+W-70,y,7,0,7);g.fill()}g.globalAlpha=1});
+    }
+  }
+  if(t.k==="github"){
+    txt(g,"GitHub",790,148,60,ink,800);ltr(g,"lidim",X+50,148,40,mute,600);
+    const rows=[["Lead form","טופס הלידים"],["Login + dashboard","כניסה ודשבורד"],["Leads table + RLS","טבלה מוגנת"],["Spam trap","מלכודת ספאם"]];
+    rows.forEach(([a,b],k)=>{const y=330+k*150,on=k<step.s;g.globalAlpha=on?1:.22;g.fillStyle="#3FB950";g.beginPath();g.arc(X+W-60,y+10,20,0,7);g.fill();
+      if(k<3){g.fillStyle="rgba(255,255,255,.2)";g.fillRect(X+W-63,y+34,6,110)}
+      ltr(g,a,X+60,y-8,40,ink,700);txt(g,b,X+W-110,y+40,34,mute,600);g.globalAlpha=1});
+  }
+  if(t.k==="supabase"){
+    txt(g,"Supabase",790,148,60,ink,800);ltr(g,"leads",X+50,148,40,"#3ECF8E",700);
+    const cols=[X+W-50,X+W-330,X+190];["שם","טלפון","סטטוס"].forEach((h,k)=>txt(g,h,cols[k],320,34,"#3ECF8E",800,k===2?"center":"right"));
+    g.fillStyle="rgba(62,207,142,.35)";g.fillRect(X+30,352,W-60,3);
+    const rows=[["מיכל","050-0000000","חדש"],["יוסי","052-0000000","חדש"],["דנה","054-0000000","טופל"],["אבי","053-0000000","טופל"]];
+    const n=step.s,show=rows.slice(4-n);
+    show.forEach((r,k)=>{const y=420+k*112;if(k===0&&n===4){g.fillStyle="rgba(62,207,142,.18)";rr(g,X+20,y-46,W-40,92,18);g.fill()}
+      txt(g,r[0],cols[0],y,44,ink,700);ltr(g,r[1],cols[1]-260,y,36,ink,500);
+      const nw=r[2]==="חדש";g.fillStyle=nw?"rgba(62,207,142,.22)":"rgba(255,255,255,.08)";rr(g,cols[2]-80,y-28,160,56,28);g.fill();txt(g,r[2],cols[2],y,34,nw?"#3ECF8E":mute,800,"center")});
+    g.fillStyle="rgba(62,207,142,.14)";rr(g,X+30,860,W-60,58,29);g.fill();txt(g,"רק בעל העסק רואה את הטבלה",512,889,32,"#A8F0CF",700,"center");
+  }
+  if(t.k==="vercel"){
+    txt(g,"Vercel",790,148,60,ink,800);
+    const s=step.s;
+    g.fillStyle="#fff";rr(g,X+30,290,W-60,96,48);g.fill();g.strokeStyle="#ddd";g.lineWidth=3;g.stroke();
+    ltr(g,"studio-noa.vercel.app",X+80,338,38,"#111",600);
+    if(s<2){g.fillStyle="#e9e9eb";rr(g,X+60,440,W-120,40,20);g.fill();g.fillStyle="#111";rr(g,X+60,440,(W-120)*(s===0?.35:.8),40,20);g.fill();txt(g,s===0?"בונה...":"כמעט שם...",X+W-60,540,40,"#555",700)}
+    else{g.fillStyle="#22C55E";g.beginPath();g.arc(X+W-90,338,14,0,7);g.fill();txt(g,"חי",X+W-116,338,36,"#16A34A",800);
+      txt(g,"סטודיו נועה",X+W-60,450,50,"#111",800);txt(g,"שיעורי פילאטיס בקבוצות קטנות",X+W-60,510,34,"#555",600);
+      [570,670].forEach(y=>{g.fillStyle="#fff";rr(g,X+60,y,W-120,78,18);g.fill();g.strokeStyle="#ccc";g.stroke()});
+      txt(g,"שם",X+W-100,609,34,"#999",500);txt(g,"טלפון",X+W-100,709,34,"#999",500);
+      g.fillStyle=BRAND;rr(g,X+60,790,W-120,88,44);g.fill();txt(g,s>=3?"נשלח ✓":"שליחה",512,834,40,"#fff",800,"center")}
+  }
+  L.tex.needsUpdate=true;
+}
+
+/* ---------- phone screens ---------- */
+const PW=640,PH=1318;
+function statusBar(g,dark){const c=dark?"#F5F5F7":"#111";g.font="700 30px -apple-system, A, sans-serif";g.fillStyle=c;g.textAlign="left";g.direction="ltr";g.textBaseline="middle";g.fillText("9:41",64,48);
+  g.fillRect(PW-110,38,46,22);g.fillStyle=dark?"#000":"#fff";g.fillRect(PW-107,41,40,16);g.fillStyle=c;g.fillRect(PW-104,44,34,10);g.fillRect(PW-62,44,4,10);
+  [0,1,2,3].forEach(k=>g.fillRect(PW-176+k*12,58-k*6-8,8,8+k*6))}
+function drawPhone(view){
+  const g=phone.g;g.clearRect(0,0,PW,PH);
+  if(view==="form"){
+    g.fillStyle="#F7F7F5";g.fillRect(0,0,PW,PH);statusBar(g,false);
+    g.fillStyle="#fff";rr(g,30,88,PW-60,56,28);g.fill();ltr(g,"studio-noa.vercel.app",PW/2,116,22,"#666",600,"center");
+    g.fillStyle=BRAND;rr(g,PW-150,200,100,100,26);g.fill();txt(g,"נ",PW-100,251,58,"#fff",800,"center");
+    txt(g,"סטודיו נועה",PW-50,360,52,"#111",800);txt(g,"שיעורי פילאטיס בקבוצות קטנות.",PW-50,420,30,"#555",600);txt(g,"השאירו פרטים ונחזור אליכם.",PW-50,462,30,"#555",600);
+    [["שם","מיכל כהן"],["טלפון","050-0000000"]].forEach(([l,v],k)=>{const y=540+k*170;txt(g,l,PW-50,y,28,"#333",700);g.fillStyle="#fff";rr(g,50,y+24,PW-100,92,22);g.fill();g.strokeStyle="#d8d8d8";g.lineWidth=2;g.stroke();
+      if(k===0)txt(g,v,PW-80,y+70,32,"#111",600);else ltr(g,v,80,y+70,30,"#111",600)});
+    g.fillStyle=BRAND;rr(g,50,920,PW-100,104,52);g.fill();txt(g,"שליחה",PW/2,972,38,"#fff",800,"center");
+    txt(g,"נשמר אצל בעל העסק בלבד",PW/2,1080,24,"#999",600,"center");
+  }else{
+    const flipped=view==="dash2";
+    g.fillStyle="#0E0F0C";g.fillRect(0,0,PW,PH);statusBar(g,true);
+    txt(g,"סטודיו נועה",PW-46,140,46,"#F5F5F7",800);txt(g,"הלידים שלי",PW-46,190,28,"#9a9a92",600);
+    g.fillStyle="rgba(255,255,255,.08)";rr(g,40,118,110,52,26);g.fill();txt(g,"יציאה",95,144,24,"#cfcfc8",700,"center");
+    g.fillStyle=BRAND;rr(g,40,240,PW-80,150,30);g.fill();
+    txt(g,flipped?"1":"2",PW-80,315,86,"#fff",800);txt(g,"לידים חדשים",PW-160,315,34,"#EEF2E2",700);
+    const rows=[["מיכל","050-0000000","עכשיו","חדש"],["יוסי","052-0000000","לפני שעה",flipped?"טופל":"חדש"],["דנה","054-0000000","אתמול","טופל"],["אבי","053-0000000","אתמול","טופל"]];
+    rows.forEach((r,k)=>{const y=430+k*168,nw=r[3]==="חדש";g.fillStyle=k===1&&flipped?"rgba(107,127,58,.18)":"#17181A";rr(g,40,y,PW-80,150,26);g.fill();
+      txt(g,r[0],PW-72,y+46,36,"#F5F5F7",800);ltr(g,r[1],PW-72-230,y+96,26,"#8FB1FF",600);txt(g,r[2],PW-72,y+124,22,"#8a8a90",600);
+      g.fillStyle=nw?BRAND:"#2A2B2E";rr(g,66,y+46,140,56,28);g.fill();txt(g,r[3],136,y+75,28,nw?"#fff":"#b0b0b6",800,"center")});
+  }
+  phone.tex.needsUpdate=true;
+}
+function notifTex(){const c=document.createElement("canvas");c.width=820;c.height=200;const g=c.getContext("2d");
+  g.fillStyle="rgba(40,40,44,.92)";rr(g,0,0,820,200,56);g.fill();
+  g.fillStyle=BRAND;rr(g,696,48,104,104,26);g.fill();txt(g,"נ",748,101,58,"#fff",800,"center");
+  txt(g,"ליד חדש · סטודיו נועה",668,72,38,"#fff",800);txt(g,"מיכל השאירה פרטים בטופס",668,130,34,"#d0d0d6",600);txt(g,"עכשיו",40,72,28,"#9a9aa0",600,"left");
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+
+/* ---------- scene ---------- */
+const cv=document.getElementById("cv");let R,scene,cam,state={},phone={},FORCE=null;
+function makeEnv(renderer){
+  const sc=new THREE.Scene();sc.background=new THREE.Color(0x050505);
+  sc.add(new THREE.Mesh(new THREE.BoxGeometry(20,20,20),new THREE.MeshBasicMaterial({color:0x0b0b0c,side:THREE.BackSide})));
+  const panel=(w,h,c,x,y,z,ry,rx)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,0);sc.add(m)};
+  panel(8,3,0xffffff,0,6,4,0,Math.PI/2.4);panel(3,8,0xfff1d6,-8,1,2,Math.PI/2);panel(3,6,0x9aa3ff,8,0,-2,-Math.PI/2);panel(10,2,0x332211,0,-6,0,0,-Math.PI/2);panel(2,10,0xffffff,6,0,6,-.8);
+  const pm=new THREE.PMREMGenerator(renderer);const env=pm.fromScene(sc,.04).texture;pm.dispose();return env;
+}
+function boot(){
+  if(!window.THREE){fail();return}
+  try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){fail();return}
+  R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+  scene=new THREE.Scene();scene.environment=makeEnv(R);
+  cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,.15,7.2);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x111111,.4));
+  const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(3,5,6);scene.add(key);
+  const rim=new THREE.DirectionalLight(0xffe0b0,.8);rim.position.set(-5,1,-4);scene.add(rim);
+  v3=new THREE.Vector3();buildLayers();buildFlow();buildPhone();buildLabels();
+  size();addEventListener("resize",size);requestAnimationFrame(loop);
+}
+function fail(){document.getElementById("fb").hidden=false;document.getElementById("track").classList.add("static")}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!R)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.62?8.2:7;cam.updateProjectionMatrix()}
+function capTex(tx,size){tx.repeat.set(1/size,1/size);tx.offset.set(.5,.5);tx.needsUpdate=true}
+
+function buildLayers(){
+  const S=2,grp=new THREE.Group();scene.add(grp);const layers=[];
+  T.forEach((t,i)=>{
+    const geo=new THREE.ExtrudeGeometry(rsq(S,.5),{depth:.16,bevelEnabled:true,bevelThickness:.035,bevelSize:.035,bevelSegments:5,curveSegments:24});geo.center();
+    const c=document.createElement("canvas");c.width=c.height=1024;const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=8;capTex(tex,S+.1);
+    const fm=new THREE.MeshPhysicalMaterial({map:tex,roughness:t.rough*.8,metalness:t.metal*.25,clearcoat:t.cc,clearcoatRoughness:.25,transparent:true,emissiveMap:tex,emissive:new THREE.Color(0xffffff),emissiveIntensity:t.k==="vercel"?.05:t.k==="supabase"?.12:.22});
+    if(t.k==="supabase"){fm.envMapIntensity=.3;fm.roughness=.7;fm.clearcoat=0}
+    const sm=new THREE.MeshPhysicalMaterial({color:t.side,roughness:t.rough,metalness:t.metal,clearcoat:t.cc,transparent:true});
+    const holder=new THREE.Group();grp.add(holder);
+    const m=new THREE.Mesh(geo,[fm,sm]);m.rotation.x=-Math.PI/2;holder.add(m);
+    const em=new THREE.LineBasicMaterial({color:0xF2B84B,transparent:true,toneMapped:false}),e=new THREE.Group();e.material=em;
+    const pts=rsq(S+.07,.535).getSpacedPoints(160);[.115,-.115].forEach(z=>e.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts.map(q=>new THREE.Vector3(q.x,q.y,z))),em)));
+    [.2,.45,.7,.95].forEach(f=>{const q=pts[Math.floor(f*pts.length)];e.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(q.x,q.y,-.115),new THREE.Vector3(q.x,q.y,.115)]),em))});
+    m.add(e);
+    layers.push({h:holder,m,fm,sm,e,em,g:c.getContext("2d"),tex,o:0,tilt:0,lift:0,key:""});
+  });
+  state.grp=grp;state.layers=layers;
+  layers.forEach((L,i)=>setStep(i,i===0?{ph:"prompt",s:0}:{ph:"tool",s:0}));
+}
+function setStep(i,st){const L=state.layers[i],k=st.ph+st.s;if(L.key===k)return;L.key=k;drawLayer(i,st)}
+
+function glowSprite(){const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),rg=x.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,"rgba(255,210,120,1)");rg.addColorStop(1,"rgba(255,210,120,0)");x.fillStyle=rg;x.fillRect(0,0,64,64);return new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})}
+function buildFlow(){const grp=state.grp;
+  const dot=new THREE.Mesh(new THREE.SphereGeometry(.05,20,16),new THREE.MeshBasicMaterial({color:0xFFD98A,transparent:true}));grp.add(dot);
+  const gm=glowSprite(),glow=new THREE.Sprite(gm);glow.scale.setScalar(.34);dot.add(glow);
+  const trail=[...Array(10)].map((_,i)=>{const s=new THREE.Sprite(gm.clone());s.material.opacity=.5*(1-i/10);s.scale.setScalar(.26*(1-i/12));grp.add(s);return s});
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.1,.14,48),new THREE.MeshBasicMaterial({color:0x3ECF8E,transparent:true,side:THREE.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;grp.add(ring);
+  Object.assign(state,{dot,trail,ring})}
+
+/* phone: titanium frame, black glass, live screen, island, buttons, camera plateau */
+function buildPhone(){
+  const W=1,H=2.06,Rr=.17,D=.09,B=.035,ph=new THREE.Group();scene.add(ph);const mats=[];const M=m=>{m.transparent=true;m.userData.base=m.opacity;mats.push(m);return m};
+  const ti=M(new THREE.MeshPhysicalMaterial({color:0x9a9890,metalness:1,roughness:.28,clearcoat:.4}));
+  const glass=M(new THREE.MeshPhysicalMaterial({color:0x050506,metalness:0,roughness:.06,clearcoat:1,clearcoatRoughness:.03}));
+  const body=new THREE.ExtrudeGeometry(rrect(W,H,Rr),{depth:D,bevelEnabled:true,bevelThickness:B,bevelSize:B,bevelSegments:10,curveSegments:40});body.center();
+  ph.add(new THREE.Mesh(body,[glass,ti]));
+  const zf=D/2+B; // front glass plane
+  // live screen
+  const c=document.createElement("canvas");c.width=PW;c.height=PH;const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=8;
+  const sw=W-.06,sh=H-.06,sg=new THREE.ShapeGeometry(rrect(sw,sh,Rr-.03),24);const uv=sg.attributes.uv,pos=sg.attributes.position;for(let k=0;k<uv.count;k++)uv.setXY(k,(pos.getX(k)+sw/2)/sw,(pos.getY(k)+sh/2)/sh);
+  const smat=M(new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));const scr=new THREE.Mesh(sg,smat);scr.position.z=zf+.001;scr.renderOrder=7;ph.add(scr);
+  // glass sheen over the screen
+  const sheen=M(new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.05,clearcoat:1,opacity:.06,depthWrite:false}));const sn=new THREE.Mesh(sg,sheen);sn.position.z=zf+.002;sn.renderOrder=8;ph.add(sn);
+  const isl=new THREE.Mesh(new THREE.ShapeGeometry(rrect(.3,.085,.0425),12),M(new THREE.MeshBasicMaterial({color:0x000000})));isl.position.set(0,H/2-.1,zf+.003);isl.renderOrder=9;ph.add(isl);
+  // notification banner
+  const nt=new THREE.MeshBasicMaterial({map:notifTex(),toneMapped:false,depthWrite:false,transparent:true});const nb=new THREE.Mesh(new THREE.PlaneGeometry(.9,.22),nt);nb.position.set(0,H/2-.3,zf+.006);nb.renderOrder=10;ph.add(nb);
+  // buttons
+  const btn=(x,y,h)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.02,h,.045),ti);b.position.set(x,y,0);ph.add(b)};
+  btn(-W/2-B-.006,.62,.07);btn(-W/2-B-.006,.44,.13);btn(-W/2-B-.006,.27,.13);btn(W/2+B+.006,.4,.2);
+  // back: matte glass + camera plateau with three lenses
+  const back=new THREE.Mesh(new THREE.ShapeGeometry(rrect(W-.01,H-.01,Rr),24),M(new THREE.MeshPhysicalMaterial({color:0x8d8a83,metalness:.2,roughness:.55,side:THREE.DoubleSide})));back.position.z=-zf-.001;back.rotation.y=Math.PI;ph.add(back);
+  const pl=new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(.42,.44,.11),{depth:.015,bevelEnabled:true,bevelThickness:.01,bevelSize:.01,bevelSegments:4,curveSegments:16}),M(new THREE.MeshPhysicalMaterial({color:0x7d7a73,metalness:.3,roughness:.3,clearcoat:1})));
+  pl.position.set(W/2-.27,H/2-.28,-zf-.02);pl.rotation.y=Math.PI;ph.add(pl);
+  const lensG=new THREE.CylinderGeometry(.075,.075,.04,40),lensM=M(new THREE.MeshPhysicalMaterial({color:0x0a0a12,metalness:.6,roughness:.1,clearcoat:1})),ringM=M(new THREE.MeshPhysicalMaterial({color:0xb0aea6,metalness:1,roughness:.2}));
+  [[.07,.09],[.07,-.1],[-.1,0]].forEach(([dx,dy])=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(.088,.088,.035,40),ringM);r.rotation.x=Math.PI/2;r.position.set(W/2-.27+dx,H/2-.28+dy,-zf-.05);ph.add(r);
+    const l=new THREE.Mesh(lensG,lensM);l.rotation.x=Math.PI/2;l.position.set(W/2-.27+dx,H/2-.28+dy,-zf-.055);ph.add(l)});
+  ph.visible=false;
+  // assembly outline (drawn before the solid phone appears)
+  const om=new THREE.LineBasicMaterial({color:0xF2B84B,transparent:true,toneMapped:false}),op=rrect(W+2*B,H+2*B,Rr+B).getSpacedPoints(200);const ol=new THREE.Group();
+  [zf,-zf].forEach(z=>ol.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(op.map(q=>new THREE.Vector3(q.x,q.y,z))),om)));ph.add(ol);
+  Object.assign(phone,{ph,mats,g:c.getContext("2d"),tex,nb,nt,om,ol,view:""});
+}
+function setPhone(v){if(phone.view===v)return;phone.view=v;drawPhone(v)}
+
+function buildLabels(){const L=document.getElementById("lbls");
+  state.lbl=T.map(t=>{const d=document.createElement("div");d.className="lbl";d.innerHTML=`<b>${t.n}</b>${t.r}`;L.appendChild(d);return d});
+  state.lns=T.map(()=>{const l=document.createElementNS("http://www.w3.org/2000/svg","polyline");l.setAttribute("fill","none");l.setAttribute("stroke-width","1");document.getElementById("lsvg").appendChild(l);return l})}
+
+/* ---------- scroll -> pose ---------- */
+function prog(){if(FORCE&&FORCE.p!=null)return FORCE.p;const tr=document.getElementById("track"),r=tr.getBoundingClientRect(),st=tr.querySelector(".stage").offsetHeight;return clamp(-r.top/(r.height-st))}
+let capK=null;
+function caption(key){if(key===capK)return;capK=key;const tool=typeof key==="number",t=tool?T[key]:CAPS[key],nm=document.getElementById("nm");
+  nm.textContent=t.n;nm.style.background=t.grad;nm.style.webkitBackgroundClip="text";nm.style.backgroundClip="text";nm.style.color="transparent";
+  document.getElementById("rl").textContent=t.r;document.getElementById("ln").textContent=t.l;
+  const pr=document.getElementById("pr");pr.hidden=!tool;if(tool)pr.textContent=t.pr;
+  const d=document.getElementById("dots");d.style.opacity=tool?1:0;d.querySelectorAll("i").forEach((x,k)=>x.classList.toggle("on",tool&&k<=key));
+  document.getElementById("glow").style.setProperty("--g",t.g)}
+function loop(now){frame(FORCE&&FORCE.t!=null?FORCE.t:now);requestAnimationFrame(loop)}
+let v3;
+function frame(time){
+  let p=prog();if(reduce)p=Math.max(p,.06);
+  const wob=reduce?0:1,snap=FORCE?1:.12;
+  const intro=ease(clamp(p/SEG.intro));
+  const pr=span(p,SEG.prompt),tl=span(p,SEG.tools),mg=span(p,SEG.merge),gt=span(p,SEG.get);
+  const inTools=p>=SEG.tools[0]&&p<SEG.tools[1];
+  const q=tl*4,idx=Math.min(3,Math.floor(q)),f=q-idx;
+  const focus=ease(clamp((p-.05)/.035))*(1-ease(clamp((p-.215)/.03)));       // Claude layer up close for the interview
+  const ex=ease(clamp((p-.235)/.05))*(1-ease(clamp((p-.69)/.05)));          // stack opens for the tools
+  const gone=ease(clamp((mg-.15)/.45));                                     // stack shrinks into the phone
+  const lbx=ease(clamp((p-.25)/.04))*(1-ease(clamp((p-.67)/.03)));
+  const {grp,layers}=state;
+  // screens
+  if(p<SEG.tools[0])setStep(0,{ph:"prompt",s:Math.min(4,Math.floor(pr*5))});
+  layers.forEach((L,i)=>{if(i===0&&p<SEG.tools[0])return;const s=i<idx||!inTools&&p>=SEG.tools[1]?99:i===idx?Math.floor(f*4.4)+(i===0?1:1):0;
+    const max=[5,4,4,3][i];setStep(i,{ph:"tool",s:Math.min(max,s)})});
+  // group pose
+  const ry=p<SEG.tools[0]?lerp(-.45,-.75,pr):-.75+tl*1.5;
+  grp.rotation.x=lerp(.55,.9,gone);grp.rotation.y=lerp(ry,0,mg)+wob*Math.sin(time/2800)*.04*(1-mg);
+  const narrow=cam.aspect<.62; // phone width: push the stack clear of the side labels
+  grp.position.set(lbx*(narrow?.36:.28)+focus*.12,lerp(.55,.6,gone),0);grp.scale.setScalar((.5+.13*intro)*(1-(narrow?.4:.24)*lbx)*(1-.75*gone));
+  layers.forEach((L,i)=>{const act=inTools&&i===idx?1:0,pos=1.5-i;
+    const tgtO=i===0?focus*.6:0, tgtT=i===0?focus*.62:0;
+    L.h.position.y=pos*(.2+ex*.62)+(i===0?focus*.5:0)-(i>0?focus*.35:0);
+    L.o+=((act*ex*.7+tgtO)-L.o)*snap;L.h.position.z=L.o;
+    L.tilt+=((act*ex*.6+tgtT)-L.tilt)*snap;L.h.rotation.x=L.tilt;
+    let vis=intro*(1-gone);if(ex>.2&&!act)vis*=.55;if(focus>.2&&i>0)vis*=1-.75*focus;
+    L.fm.opacity=L.sm.opacity=vis;L.fm.depthWrite=L.sm.depthWrite=vis>.98;
+    L.em.opacity=clamp(1-intro*1.4);L.e.visible=L.em.opacity>.01;
+  });
+  // lead flow (Supabase + Vercel chapters)
+  {const {dot,trail,ring}=state;const on=inTools&&ex>.5&&idx>=2;dot.visible=on;trail.forEach(s=>s.visible=on);ring.visible=on;
+    if(on){const V3=layers[3].h,S2=layers[2].h,cyc=((time/2600)%1+1)%1;
+      const path=u=>{const t3=V3.position.y+.12,t2=S2.position.y+.12;
+        if(u<.35){const k=ease(u/.35);return new THREE.Vector3(lerp(-1.9,0,k)+V3.position.x,t3+Math.sin(k*Math.PI)*.25,lerp(.6,0,k)+V3.position.z)}
+        const k=ease((u-.35)/.45);return new THREE.Vector3(lerp(V3.position.x,S2.position.x,k),lerp(t3,t2,k),lerp(V3.position.z,S2.position.z,k))};
+      const u=Math.min(cyc,.8);dot.position.copy(path(u));dot.material.opacity=cyc>.9?1-(cyc-.9)*10:1;
+      trail.forEach((s,i)=>s.position.copy(path(Math.max(0,u-(i+1)*.02))));
+      const rk=clamp((cyc-.8)/.2);ring.position.set(S2.position.x,S2.position.y+.13,S2.position.z);ring.scale.setScalar(1+rk*3.2);ring.material.opacity=cyc>=.8?(1-rk)*.7:0}}
+  // phone: outline draws, turns from its back to the front, solid fades in, notification drops
+  {const k=clamp((mg-.2)/.8),{ph,mats,nb,nt,om,ol}=phone;ph.visible=mg>.2||p>=SEG.get[0];
+    const turn=ease(clamp((mg-.3)/.7));
+    ph.position.set(0,.62,0);ph.scale.setScalar(lerp(.62,.98,ease(k)));
+    ph.rotation.set(-.06+wob*Math.sin(time/3400)*.02,lerp(Math.PI*1.1,-.2,turn)+lerp(0,Math.sin(gt*Math.PI*2)*.12,gt>0?1:0)+wob*Math.sin(time/3000)*.04*(gt>0?1:0),0);
+    const solid=p>=SEG.get[0]?1:ease(clamp((mg-.45)/.45));mats.forEach(m=>{m.opacity=m.userData.base*solid;if(m.userData.base===1)m.depthWrite=solid>.98});
+    om.opacity=clamp(k*3)*(1-solid);ol.visible=om.opacity>.01;
+    const nOn=p<SEG.get[0]?ease(clamp((mg-.8)/.2)):1-ease(clamp((gt-.28)/.06));
+    nt.opacity=solid*nOn;nb.position.y=1.03-.3+(1-nOn)*.2;nb.visible=nt.opacity>.01;
+    setPhone(gt<.34?"form":gt<.67?"dash":"dash2");}
+  // labels
+  {const st=document.getElementById("stage"),Wd=st.clientWidth,Hd=st.clientHeight,show=inTools&&ex>.3&&lbx>.85;
+    layers.forEach((L,i)=>{const d=state.lbl[i],ln=state.lns[i];d.style.opacity=show?1:0;ln.style.opacity=show?(i===idx?.9:.4):0;if(!show)return;
+      v3.set(-1.05,0,0);L.m.localToWorld(v3);v3.project(cam);const ax=(v3.x*.5+.5)*Wd,ay=(-v3.y*.5+.5)*Hd;
+      const ly=Hd*.16+i*Math.min(78,Hd*.1);d.style.top=ly+"px";d.classList.toggle("on",i===idx);
+      const sr=st.getBoundingClientRect(),lx=d.getBoundingClientRect().right-sr.left+10;
+      ln.setAttribute("points",`${lx},${ly} ${Math.max(lx+14,Math.min(ax-30,lx+40))},${ly} ${ax},${ay}`);ln.setAttribute("stroke",i===idx?"#F2B84B":"#55555b")})}
+  // caption
+  caption(p<SEG.tools[0]?"p"+Math.min(4,Math.floor(pr*5)):inTools?idx:p<SEG.get[0]?"m":"g"+Math.min(2,Math.floor(gt*3)));
+  R.render(scene,cam);
+}
+
+if(location.search.includes('shot'))window.__shot=(p,t)=>{FORCE={p,t};frame(t!=null?t:performance.now());return cv.toDataURL("image/jpeg",.82)};
+window.__free=()=>{FORCE=null};
+caption("p0");
+Promise.race([Promise.all([document.fonts.load('800 40px A'),document.fonts.load('700 40px A'),document.fonts.load('600 40px A')]),new Promise(r=>setTimeout(r,1800))]).then(boot);
+
+</script>
+
+<script src="../_shared/signup.js" defer></script>
