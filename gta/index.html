@@ -1,0 +1,384 @@
+<!doctype html><html lang=he dir=rtl><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מעקב GTA 6 | vaknin.ai</title>
+<meta name="description" content="מעקב ל-100% ב-GTA 6: כל 35 הסעיפים להשלמת המשחק ו-91 משימות הסיפור. נפתח בדפדפן של הטלפון, בלי הורדה ובלי הרשמה.">
+<meta property="og:title" content="מעקב GTA 6 | vaknin.ai">
+<meta property="og:description" content="כל 35 הסעיפים ל-100% ו-91 משימות הסיפור במקום אחד, בלי ספוילרים. ומתחת, הפרומפט שאיתו בניתי אותו.">
+<meta property="og:image" content="https://galvakninai.github.io/magnets/gta/og.jpg">
+<meta property="og:url" content="https://galvakninai.github.io/magnets/gta/">
+<meta property="og:type" content="website">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="לוגו GTA 6 ליד המסך הראשי של המעקב">
+<meta property="og:locale" content="he_IL"><meta property="og:site_name" content="vaknin.ai"><meta name="twitter:card" content="summary_large_image">
+<link rel=canonical href="https://galvakninai.github.io/magnets/gta/">
+<meta name="theme-color" content="#160b2b">
+<link rel=icon href="icon.png">
+<link rel=apple-touch-icon href="icon.png">
+<!-- vaknin.ai web magnet: GTA 6 tracker, GTA night/sunset skin (Gal 29/11). BUILT FILE - edit the source:
+     vaknin.ai/VIDEO-QUEUE/gta-tracker/magnet/page.html, then run magnet/build.py. Light version beside it: page.light.html.
+     Only the game logo here, never Rockstar art. Every palm, skyline and sun is drawn here in SVG/CSS. -->
+<style>
+@font-face{font-family:A;src:url(Assistant.ttf);font-weight:200 800;font-display:swap}
+:root{--night:#160b2b;--plum:#241140;--card:#2a1748;--card2:#331c57;--ink:#fff6ec;--mut:#cbb8e6;--hair:rgba(255,255,255,.12);
+ --sun:#ffc24b;--orange:#ff8a3d;--pink:#ff3d8b;--hot:#e0246f;--violet:#8a3ffc;--cyan:#3ee6ff;--teal:#19d3c5;--teal2:#0b8f9c;--ok:#38e08a;
+ --sunset:linear-gradient(90deg,var(--sun),var(--orange) 35%,var(--pink) 70%,var(--violet));
+ --sh:0 1px 0 rgba(255,255,255,.06) inset,0 18px 40px -18px rgba(0,0,0,.7)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);scroll-behavior:smooth}
+body{color:var(--ink);font:500 17px/1.6 A,sans-serif;direction:rtl;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+ background:radial-gradient(900px 600px at 100% 30%,rgba(255,61,139,.16),transparent 70%),radial-gradient(800px 700px at 0% 65%,rgba(25,211,197,.13),transparent 70%),
+ radial-gradient(700px 500px at 100% 92%,rgba(255,138,61,.14),transparent 70%),linear-gradient(180deg,var(--night) 0,#1b0d35 40%,#241140 100%)}
+a{color:inherit}
+bdi{unicode-bidi:isolate}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border:0;border-radius:16px;cursor:pointer;text-decoration:none;
+ background:linear-gradient(100deg,#c93a12,#b5124f);color:#fff;font:800 19px/1.1 A;text-shadow:0 1px 2px rgba(80,0,30,.45);
+ box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 12px 28px -10px rgba(255,61,139,.75);transition:transform .12s,filter .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--ink);text-shadow:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.btn:active,.nbtn:active,.cp:active{transform:scale(.97)}
+.gnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px;padding:0 max(14px,env(safe-area-inset-right),calc((100% - 1080px)/2)) 0 max(14px,env(safe-area-inset-left),calc((100% - 1080px)/2));
+ background:rgba(22,11,43,.78);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 var(--hair)}
+.gnav b{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0}
+.gnav b img{height:30px;width:auto;flex:none}
+.nbtn{flex:none;height:44px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;background:linear-gradient(100deg,#c93a12,#b5124f);color:#fff;font-weight:800;font-size:15px;text-decoration:none;transition:transform .12s}
+.igbar{display:none;align-items:center;gap:10px;padding:10px 12px 10px 16px;background:var(--sun);color:#2a1400;font-weight:800;font-size:15.5px;line-height:1.4}
+.igbar.on{display:flex}
+.igbar span{flex:1}
+.igbar button{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:rgba(42,20,0,.12);color:#2a1400;font:800 22px/1 A;cursor:pointer}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border-radius:22px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.card.top:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--sunset)}
+.card.top:nth-child(even):before{background:linear-gradient(90deg,var(--teal),var(--cyan) 40%,var(--violet) 80%,var(--pink))}
+.card{border:1px solid rgba(255,255,255,.06)}
+.sec{padding:88px 0}
+.h2{font-weight:800;font-size:clamp(34px,5vw,58px);letter-spacing:-.03em;line-height:1.05;text-align:center;text-wrap:balance;color:#fff;
+ text-shadow:3px 3px 0 var(--pink),6px 6px 0 rgba(25,211,197,.55),0 14px 34px rgba(0,0,0,.45)}
+.eye{display:block;width:max-content;max-width:100%;margin:0 auto 16px;padding:6px 14px;border-radius:8px;background:var(--teal);color:#05232a;font-weight:800;font-size:14.5px;line-height:1.3;
+ box-shadow:3px 3px 0 var(--pink)}
+.eye.p{background:var(--pink);color:#2a0016;box-shadow:3px 3px 0 var(--sun)}
+.eye.o{background:var(--sun);color:#2a1400;box-shadow:3px 3px 0 var(--teal)}
+.sub{color:var(--mut);text-align:center;font-size:19px;margin:12px auto 0;max-width:620px;text-wrap:balance}
+.sunset-t{background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #4a0f36)}
+/* HERO: sunset sky, sun, skyline, palms, sea. All drawn here. */
+.hero{position:relative;text-align:center;overflow:hidden;background:var(--night)}
+.sky{padding-top:34px;background:radial-gradient(1.5px 1.5px at 12% 18%,#fff8,transparent),radial-gradient(1.5px 1.5px at 78% 10%,#fff9,transparent),radial-gradient(1px 1px at 40% 26%,#fff7,transparent),
+ radial-gradient(1.5px 1.5px at 88% 34%,#fff6,transparent),radial-gradient(1px 1px at 22% 44%,#fff6,transparent),radial-gradient(1px 1px at 63% 6%,#fff8,transparent),
+ linear-gradient(180deg,#120826 0%,#2b0f4d 30%,#5a1a66 62%,#9a2a72 100%)}
+.horizon{position:relative;height:330px;overflow:hidden;
+ background:linear-gradient(180deg,#9a2a72 0%,#d8457a 40%,#ff8a4d 78%,#ffc46b 100%)}
+.sky-sun{position:absolute;left:50%;bottom:70px;width:250px;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+ background:linear-gradient(180deg,#fff1a8,#ffc24b 45%,#ff7a3d);
+ --m:linear-gradient(180deg,#000 0 42%,transparent 42% 45%,#000 45% 53%,transparent 53% 56.5%,#000 56.5% 63%,transparent 63% 67.5%,#000 67.5% 100%);
+ -webkit-mask-image:var(--m);mask-image:var(--m)}
+.horizon .scene{position:absolute;inset:auto 0 0;height:100%;pointer-events:none}
+.horizon .scene svg{position:absolute;bottom:0;width:100%;height:100%}
+.horizon .sea{position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(180deg,var(--teal2),#16405e 45%,#160b2b)}
+.horizon .sea:before{content:"";position:absolute;left:50%;top:6px;width:200px;height:4px;transform:translateX(-50%);border-radius:4px;background:#ffc24b;opacity:.55;box-shadow:0 12px 0 -1px rgba(255,194,75,.35),0 24px 0 -2px rgba(255,194,75,.2)}
+.hero .inner{position:relative;z-index:2}
+.hero .logo{display:block;width:168px;height:auto;margin:0 auto 16px;filter:drop-shadow(0 10px 24px rgba(40,0,40,.55))}
+.hero h1{font-weight:800;font-size:clamp(50px,10.5vw,116px);line-height:.98;letter-spacing:-.04em;text-wrap:balance;color:#fff;
+ text-shadow:4px 4px 0 var(--pink),8px 8px 0 rgba(25,211,197,.7),0 18px 40px rgba(20,0,30,.6)}
+.hero h1 .n{display:inline-block;color:var(--sun);text-shadow:4px 4px 0 #c2185b,8px 8px 0 rgba(25,211,197,.7),0 0 50px rgba(255,194,75,.5)}
+.sticker{display:table;margin:0 auto 14px;padding:7px 14px;border-radius:999px;background:var(--teal);color:#05232a;font-weight:800;font-size:15px;box-shadow:0 0 0 3px #120826,0 0 0 5px var(--teal),0 10px 24px -6px rgba(25,211,197,.6)}
+.lede{color:#fff;font-size:clamp(19px,2.2vw,24px);line-height:1.45;font-weight:600;margin:18px auto 0;max-width:620px;text-wrap:balance;text-shadow:0 2px 12px rgba(40,0,40,.6)}
+.lede b{color:var(--sun)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.tested{color:#ffe9f3;font-size:15.5px;margin-top:14px;text-shadow:0 1px 8px rgba(40,0,40,.7)}
+.p3{position:relative;z-index:3;display:block;width:min(262px,68vw);margin:-170px auto 0;perspective:1100px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.iph{--rx:6deg;--ry:-16deg;--rz:2deg;position:relative;width:100%;aspect-ratio:71.6/147.6;transform-style:preserve-3d;
+ transform:rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));transition:transform .25s ease-out}
+.iph .l{position:absolute;inset:0;border-radius:16%/7.8%;background:linear-gradient(90deg,#2a2140,#9b86c2 18%,#4b3d6e 50%,#9b86c2 82%,#2a2140);transform:translateZ(calc(var(--i) * -1.8px))}
+.iph .l:last-of-type{box-shadow:0 0 0 1px #1a1229}
+.iph .k{position:absolute;width:3.2%;border-radius:2px;background:linear-gradient(90deg,#3b2f57,#b6a2d8);transform:translateZ(-5px)}
+.iph .k1{left:-2.2%;top:17%;height:4.5%}.iph .k2{left:-2.2%;top:25%;height:8%}.iph .k3{left:-2.2%;top:35%;height:8%}.iph .k4{right:-2.2%;top:27%;height:12%}
+.iph .face{position:absolute;inset:0;border-radius:16%/7.8%;background:#07040d;padding:3.4%;transform:translateZ(.5px);
+ box-shadow:inset 0 0 0 1.6px #8e7ab3,inset 0 0 0 3px #07040d,inset 0 0 0 4px rgba(255,255,255,.05)}
+.iph .scr{position:relative;width:100%;height:100%;border-radius:12.8%/6%;overflow:hidden;background:#ffe6d6}
+.iph .scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.iph .isl{position:absolute;top:4.6%;left:50%;width:31%;height:3.7%;transform:translateX(-50%);border-radius:99px;background:#000;box-shadow:inset 0 0 0 1px #1c1c1c}
+.iph .isl:after{content:"";position:absolute;right:16%;top:28%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3a66,#05070d 60%)}
+.iph .gl{position:absolute;inset:0;border-radius:16%/7.8%;pointer-events:none;transform:translateZ(1px);
+ background:linear-gradient(calc(115deg + var(--gx,0deg)),rgba(255,255,255,.26) 0%,rgba(255,255,255,.07) 28%,transparent 42%,transparent 70%,rgba(255,61,139,.10) 100%)}
+.p3 .floor{position:absolute;left:8%;right:8%;bottom:-26px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);filter:blur(6px);z-index:-1}
+.p3 .glow{position:absolute;inset:10% -14% 6%;border-radius:40%;background:radial-gradient(closest-side,rgba(255,61,139,.45),rgba(25,211,197,.18) 60%,transparent);filter:blur(28px);z-index:-1}
+.p3 .tag{position:absolute;bottom:-20px;inset-inline:0;margin:auto;width:max-content;padding:9px 16px;border-radius:999px;background:var(--sun);color:#2a1400;font-size:15px;font-weight:800;
+ box-shadow:3px 3px 0 var(--pink),0 10px 24px -8px rgba(0,0,0,.6);transform:translateZ(40px)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.p3 .iph{animation:bob 6s ease-in-out infinite}
+.hero .ground{height:60px;background:var(--night)}
+.horizon+.inner{display:flow-root}
+.sky .inner{padding-bottom:34px}
+/* stats */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:900px;margin:0 auto;text-align:center}
+.nums .n{display:block;font-size:clamp(60px,15vw,150px);font-weight:800;line-height:.95;letter-spacing:-.05em;font-variant-numeric:tabular-nums;
+ background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #4a0f36)}
+.nums div:nth-child(1) .n{background:linear-gradient(180deg,#ffe08a,var(--orange));-webkit-background-clip:text;background-clip:text}
+.nums div:nth-child(2) .n{background:linear-gradient(180deg,#ff8ac0,var(--pink));-webkit-background-clip:text;background-clip:text}
+.nums div:nth-child(3) .n{background:linear-gradient(180deg,#8ff5ea,var(--teal));-webkit-background-clip:text;background-clip:text}
+.nums span{color:var(--mut);font-size:clamp(15px,1.8vw,19px);font-weight:700;line-height:1.3}
+/* features as postcards */
+.inside{max-width:900px;margin:36px auto 0;display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.inside{grid-template-columns:1fr 1fr}}
+.ins{padding:24px 22px 22px}
+.ins h3{font-size:20.5px;font-weight:800;line-height:1.3;color:#fff}
+.ins p{color:var(--mut);font-size:16.5px;margin-top:6px}
+.ins .stamp{position:absolute;top:14px;left:14px;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-size:24px;
+ background:rgba(255,255,255,.06);outline:2px dashed rgba(25,211,197,.55);outline-offset:-5px}
+.ins h3,.ins p{padding-left:56px}
+/* warnings */
+.read{display:grid;grid-template-columns:1fr;gap:14px;max-width:900px;margin:36px auto 0}
+@media(min-width:760px){.read{grid-template-columns:repeat(3,1fr)}}
+.rc{padding:22px}
+.rc b{display:block;font-size:20px;font-weight:800;margin-bottom:6px;line-height:1.3;color:#fff}
+.rc p{color:var(--mut);font-size:16.5px}
+.rc.hot{background:linear-gradient(180deg,#4a1640,#331237);box-shadow:var(--sh),inset 0 0 0 2px var(--pink)}
+.rc.hot b{color:var(--sun)}
+/* prompt */
+.grid3{display:grid;grid-template-columns:1fr;gap:14px;margin:40px auto 0;max-width:900px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.req{text-align:center;padding:26px 20px}
+.req .big{font-size:23px;font-weight:800;line-height:1.2;color:#fff}
+.req p{color:var(--mut);font-size:16px;margin-top:8px}
+.inst{max-width:780px;margin:30px auto 0;display:grid;gap:12px}
+.st{padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.st .k{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--sunset);box-shadow:3px 3px 0 var(--teal);color:#2a1400;font-weight:800;font-size:17px}
+.st h3{font-size:20px;font-weight:800;line-height:1.3;color:#fff}
+.st p{color:var(--mut);font-size:16.5px;margin-top:2px}
+.pbox{scroll-margin-top:72px;max-width:780px;margin:22px auto 0;border-radius:20px;background:#0f0720;overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,61,139,.35),0 30px 70px -30px rgba(0,0,0,.8)}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px;background:#1d0f36;color:var(--mut);font-weight:700;font-size:15px}
+.cp{border:0;cursor:pointer;min-height:44px;padding:0 20px;border-radius:12px;background:var(--sun);color:#2a1400;font:800 16px A;transition:transform .12s}
+.cp.ok{background:var(--ok);color:#06240f}
+.cp.bad,.btn.bad{background:#ffd0d8;color:#7a0020}
+.pfail{margin:0;padding:12px 16px;background:#ffd0d8;color:#5a0018;font-weight:700;font-size:15.5px}
+.qrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.pbox pre{margin:0;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font:600 15.5px/1.7 A,sans-serif;color:#f5eefc;direction:rtl;text-align:right;max-height:300px;overflow:hidden;position:relative}
+.pwrap{position:relative}
+.pwrap:after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,#0f0720);pointer-events:none}
+.pbox.open .pwrap:after{display:none}
+.pbox.open pre{max-height:none}
+.pbox .more{display:block;width:100%;min-height:50px;border:0;cursor:pointer;background:#1d0f36;color:var(--cyan);font:800 16px A}
+.note{color:var(--mut);font-size:15.5px;text-align:center;margin:14px auto 0;max-width:640px}
+/* faq */
+.faq{max-width:780px;margin:36px auto 0;display:grid;gap:10px}
+.faq details{background:linear-gradient(180deg,var(--card2),var(--card));border-radius:18px;box-shadow:var(--sh)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800;font-size:18px;min-height:56px;color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--sun);font-size:28px;line-height:1;transition:transform .25s;flex:none}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details>div{padding:0 20px 18px;color:var(--mut);font-size:16.5px}
+/* signup strip: page-local recolor + GTA portrait (shared files untouched) */
+.vk-su .vk-in{background:linear-gradient(100deg,#2a0b3a,#6a1650 55%,#8f2a3c)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 60px -30px rgba(255,61,139,.6)}
+.vk-su .vk-bg::after{background:radial-gradient(closest-side,rgba(255,194,75,.35),transparent)!important}
+.vk-su .vk-go{background:var(--sun)!important;color:#2a1400!important}
+.vk-su .vk-ok a{min-height:24px;display:inline-block}
+/* end */
+.end{position:relative;text-align:center;padding:90px 0 0;overflow:hidden}
+.end .h2{font-size:clamp(46px,8vw,92px)}
+.end .city{display:block;width:100%;height:150px;margin-top:40px}
+.sign{color:var(--mut);margin-top:30px;font-size:16px;line-height:1.9}
+.sign a{color:var(--sun);font-weight:800;text-decoration:none;display:inline-block;min-height:44px;line-height:44px}
+.legal{color:#9f8cbf;font-size:13.5px;margin:8px 0 0;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(max-width:380px){.gnav b span{display:none}.btn{padding:0 22px;font-size:18px}.ins h3,.ins p{padding-left:50px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.iph{--ry:-14deg}.rv{opacity:1!important;transform:none!important}}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+
+<nav class=gnav aria-label="ראשי"><b><img src="logo.png" alt=""><span>מעקב <bdi>GTA 6</bdi></span></b><a class=nbtn href="app/">לפתוח את המעקב</a></nav>
+<div class=igbar id=igbar role=status><span>פתחתם מאינסטגרם או מטיקטוק? לחצו על התפריט למעלה ובחרו לפתוח בדפדפן, כדי שההתקדמות תישמר.</span><button id=igx aria-label="סגירה">×</button></div>
+
+<main>
+<header class=hero>
+ <div class=sky><div class="wrap inner">
+  <img class=logo src="logo.png" alt="Grand Theft Auto VI">
+  <span class=sticker>חינם ובלי ספוילרים</span>
+  <h1>הדרך שלכם <span class=n>ל-100%</span></h1>
+  <p class=lede>מעקב לכל <b>35 הסעיפים</b> להשלמת <bdi>GTA 6</bdi> ו-<b>91 משימות הסיפור</b>. נפתח ישר בדפדפן של הטלפון, בלי הורדה ובלי הרשמה.</p>
+  <div class=cta><a class=btn href="app/">לפתוח את המעקב 🎮</a><a class="btn ghost" href="#prompt">רוצים גם את הפרומפט?</a></div>
+  <p class=tested>חינם. המספרים מבוססים על מדריכי השלמה של המשחק, ואפשר לערוך כל אחד מהם.</p>
+ </div>
+ </div>
+ <div class=horizon aria-hidden=true>
+ <div class=sky-sun></div>
+ <div class=scene>
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
+   <g fill="#2a1342" opacity=".85">
+    <rect x="80" y="150" width="46" height="150"/><rect x="132" y="110" width="38" height="190"/><rect x="176" y="170" width="54" height="130"/>
+    <rect x="860" y="130" width="40" height="170"/><rect x="906" y="90" width="34" height="210"/><rect x="946" y="160" width="60" height="140"/><rect x="1012" y="120" width="30" height="180"/>
+    <rect x="470" y="200" width="70" height="100"/><rect x="650" y="190" width="80" height="110"/>
+   </g>
+   <g fill="#1d0b33">
+    <g transform="translate(200 0)">
+    <path d="M300 300 C302 230 308 170 322 110 L328 112 C316 170 312 230 312 300Z"/>
+    <path d="M325 112 c-30-18-70-14-96 8 c30-8 58-6 92 0Z M325 112 c-10-30-40-50-76-50 c26 12 48 30 70 54Z M325 112 c20-28 56-38 90-30 c-30 4-60 16-84 34Z M325 112 c32-6 66 8 86 32 c-28-14-56-20-84-26Z M325 112 c4-30 22-58 48-72 c-14 22-26 46-42 74Z"/>
+    </g>
+    <g transform="translate(-215 0)">
+    <path d="M940 300 C938 240 930 190 914 140 L920 138 C936 190 946 240 950 300Z"/>
+    <path d="M917 140 c-30-16-66-12-90 8 c28-6 54-4 86-2Z M917 140 c-12-28-40-44-72-42 c24 10 44 26 66 46Z M917 140 c22-26 56-32 86-22 c-28 2-56 12-80 26Z M917 140 c30-2 60 14 76 38 c-26-14-50-22-74-34Z"/>
+    </g>
+   </g>
+  </svg>
+ </div>
+  <div class=sea></div>
+ </div>
+ <div class="wrap inner">
+  <a class=p3 href="app/"><span class=glow></span><div class=iph id=iph><i class=l style="--i:1"></i><i class=l style="--i:2"></i><i class=l style="--i:3"></i><i class=l style="--i:4"></i><i class=l style="--i:5"></i><i class=l style="--i:6"></i><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i><div class=face><div class=scr><img src="shot.jpg" alt="המסך הראשי של המעקב: הדרך ל-100%, דרגה, ולשוניות 100%, סיפור ושלי" width=390 height=844></div><span class=isl></span></div><span class=gl></span></div><span class=floor></span><span class=tag>ככה זה נראה בטלפון</span></a>
+  
+ </div>
+ <div class=ground></div>
+</header>
+
+<section class=sec style="padding-top:50px"><div class=wrap>
+ <div class=nums>
+  <div><b class=n data-to=35 aria-label="35">35</b><span>סעיפים ל-100%</span></div>
+  <div><b class=n data-to=91 aria-label="91">91</b><span>משימות סיפור</span></div>
+  <div><b class=n data-to=5 aria-label="5">5</b><span>פרקים</span></div>
+ </div>
+</div></section>
+
+<section class=sec style="padding-top:0"><div class=wrap>
+ <span class="eye rv">המעקב</span>
+ <h2 class="h2 rv">מה יש במעקב</h2>
+ <div class=inside>
+  <div class="card top ins rv"><span class=stamp aria-hidden=true>📋</span><h3>כל ה-100% ברשימה אחת</h3><p>35 הסעיפים בשלוש קבוצות, עם מונה לכל אחד. מוסיפים, מורידים או מקלידים מספר, והסעיף נסגר כשמגיעים ליעד. שמות הסעיפים באנגלית, כמו במדריכי ההשלמה.</p></div>
+  <div class="card top ins rv"><span class=stamp aria-hidden=true>🙈</span><h3>משימות הסיפור, בלי ספוילרים</h3><p>91 משימות בחמישה פרקים. השמות מוסתרים עד שאתם לוחצים עליהם, וגם שם הפרק נשאר מוסתר עד שמגיעים אליו.</p></div>
+  <div class="card top ins rv"><span class=stamp aria-hidden=true>📊</span><h3>רואים בדיוק כמה נשאר</h3><p>פס "הדרך ל-100%" בראש המסך מראה כמה סעיפים נסגרו, ו-100% מופיע רק כשכל ה-35 באמת סגורים.</p></div>
+  <div class="card top ins rv"><span class=stamp aria-hidden=true>🏆</span><h3>דרגות וגלויות</h3><p>דרגה שעולה ככל שמתקדמים, מתייר ועד אגדה, וגלויות שנפתחות לאורך הדרך.</p></div>
+  <div class="card top ins rv"><span class=stamp aria-hidden=true>✍️</span><h3>רשימה משלכם</h3><p>בלשונית "שלי" מוסיפים משימות וקטגוריות משלכם, עם הערה קצרה לכל משימה.</p></div>
+  <div class="card top ins rv"><span class=stamp aria-hidden=true>📱</span><h3>נשמר בטלפון</h3><p>בלי חשבון ובלי הרשמה. ההתקדמות נשמרת בדפדפן, ואפשר לשמור קובץ גיבוי ולשחזר ממנו.</p></div>
+ </div>
+</div></section>
+
+<section class=sec style="padding-top:10px"><div class=wrap>
+ <span class="eye p rv">חשוב</span>
+ <h2 class="h2 rv">רגע לפני שמתחילים</h2>
+ <div class=read>
+  <div class="card rc hot rv"><b>פתחתם מאינסטגרם? עברו לדפדפן</b><p>לחצו על שלוש הנקודות למעלה ובחרו לפתוח בדפדפן. כך ההתקדמות נשמרת בספארי או בכרום, ולא בתוך אינסטגרם.</p></div>
+  <div class="card rc rv"><b>ההתקדמות נשמרת בדפדפן</b><p>אם תמחקו את נתוני הדפדפן, היא תימחק איתם. בשביל זה יש במעקב כפתור גיבוי. שמרו קובץ מדי פעם 💾</p></div>
+  <div class="card rc rv"><b>מספר לא תואם למשחק?</b><p>הרשימה נבנתה ממדריכי השלמה, ואין לה מקור רשמי. כל יעד אפשר לערוך בעצמכם.</p></div>
+ </div>
+</div></section>
+
+<section class=sec id=prompt style="padding-top:10px"><div class=wrap>
+ <span class="eye o rv">הפרומפט</span>
+ <h2 class="h2 rv">רוצים לבנות <span class=sunset-t>גרסה משלכם?</span></h2>
+ <p class="sub rv">זה הפרומפט שאיתו בניתי את המעקב. מדביקים אותו ב-<bdi>Claude Code</bdi>, והוא בונה לכם קובץ אחד שעובד בדפדפן. משם אפשר לשנות בו מה שרוצים.</p>
+ <p class="sub rv" style="font-size:17px">הבנייה עצמה נעשית במחשב. גולשים מהטלפון? שלחו לעצמכם את הקישור.</p>
+ <div class="qrow rv"><button class=btn id=qcopy>להעתיק את הפרומפט</button><button class="btn ghost" id=sendlink>לשלוח לעצמי למחשב 💻</button></div>
+ <div class=grid3>
+  <div class="card top req rv"><div class=big><bdi>Claude Code</bdi></div><p>מותקן על המחשב שלכם.</p></div>
+  <div class="card top req rv"><div class=big>מנוי <bdi>Claude Pro</bdi> ומעלה</div><p>הבנייה נכללת במנוי, בכפוף למגבלות שלו.</p></div>
+  <div class="card top req rv"><div class=big>חשבון <bdi>Netlify</bdi> חינמי</div><p>רק אם רוצים את הגרסה שלכם בטלפון.</p></div>
+ </div>
+ <div class=inst>
+  <div class="card st rv"><span class=k>1</span><div><h3>פותחים תיקייה ריקה</h3><p>ומפעילים בתוכה את <bdi>Claude Code</bdi>.</p></div></div>
+  <div class="card st rv"><span class=k>2</span><div><h3>מדביקים את הפרומפט</h3><p>מעתיקים אותו בכפתור למעלה או מהתיבה למטה, בלי לשנות כלום.</p></div></div>
+  <div class="card st rv"><span class=k>3</span><div><h3>מחכים לקובץ</h3><p><bdi>Claude Code</bdi> מוריד את רשימת המשימות מהדף הזה, בונה קובץ <bdi>index.html</bdi> ופותח אותו בדפדפן.</p></div></div>
+  <div class="card st rv"><span class=k>4</span><div><h3>מעבירים לטלפון</h3><p>גוררים את התיקייה ל-<bdi>app.netlify.com/drop</bdi>, לוחצים <bdi>Claim</bdi> ופותחים חשבון חינמי. בלי <bdi>Claim</bdi> האתר נמחק אחרי זמן קצר, וההתקדמות איתו.</p></div></div>
+ </div>
+ <div class="pbox rv" id=pbox>
+  <div class=pbar><span>הפרומפט המלא</span><button class=cp id=pcopy aria-live=polite>העתקה</button></div>
+  <p class=pfail id=pfail hidden>ההעתקה לא עבדה בדפדפן הזה. הפרומפט מסומן: לחצו עליו לחיצה ארוכה ובחרו "העתק", או פתחו את הדף בדפדפן רגיל.</p>
+  <div class=pwrap><pre id=ptext>חיפשתי מעקב משימות ל-GTA 6 ולא מצאתי אחד שאהבתי, אז בניתי בעצמי. תבנה לי אותו גם, כקובץ index.html אחד בתיקייה הזאת. אל תשאל שאלות, תבנה ישר.
+
+--- הפרטים ---
+
+הנתונים:
+- תוריד את https://galvakninai.github.io/magnets/gta/gta6-data.json ותשבץ את התוכן שלו בתוך index.html, כדי שהקובץ יעבוד גם בלי אינטרנט.
+- יש בו 35 דרישות ל-100% בשלוש קבוצות (groups) ו-91 משימות סיפור בחמישה פרקים (chapters).
+- בדרישה: target = היעד, pool = כמה יש במשחק, unit הוא count (מונה), money (סכום בדולרים) או story (נסגרת כשכל משימות הסיפור סומנו).
+- אל תוסיף, תמחק או תשנה שום נתון מהזיכרון שלך. אם ההורדה נכשלת, תעצור ותגיד לי.
+
+שלוש לשוניות:
+1. "100%": כרטיס לכל קבוצה עם הדרישות שלה. לדרישה עם מספר יש מונה X/Y עם פלוס, מינוס והקלדה, והיעד ניתן לעריכה. דרישה נסגרת כשהמונה מגיע ליעד.
+2. "סיפור": 91 המשימות לפי פרקים, עם וי לכל משימה ומונה לכל פרק. השמות מוסתרים בהתחלה נגד ספוילרים, וגם שם של פרק מוסתר עד שמגיעים אליו, ונחשפים בלחיצה או במתג "הצג שמות". משימה בלי שם מופיעה כ-"Mission N", ואפשר לתת לה שם.
+3. "שלי": משימות וקטגוריות שאני מוסיף, משנה להן שם ומוחק. לכל משימה הערה קצרה.
+
+בראש המסך:
+- "הדרך ל-100%": כמה מ-35 הדרישות נסגרו, בפס שמתמלא מימין לשמאל עם האחוז בתוכו. מעגלים כלפי מטה, ו-100% מופיע רק כשכל 35 באמת נסגרו.
+- דרגה שעולה עם האחוז: תייר, מקומי, מוכר בשכונה, שם בעיר, מלך החוף, אגדה.
+- סצנה מצוירת ב-SVG של עיר חוף עם דקלים בשקיעה, שהופכת לאט ללילה ככל שהאחוז עולה.
+
+עוד:
+- חיפוש בכל הלשוניות, ומתג "הסתר מה שסיימתי".
+- גיבוי לקובץ JSON ושחזור ממנו. בשחזור תבדוק כל שדה בקובץ לפני ששומרים, ותשאל לפני שדורסים התקדמות קיימת.
+- חגיגה קטנה כשדרישה או פרק נסגרים.
+- הכל נשמר בדפדפן (localStorage) ונשאר אחרי רענון. בלי חשבון ובלי שרת. אם השמירה נכשלת, תראה הודעה גלויה.
+
+עיצוב:
+- עברית מימין לשמאל, בנוי קודם לטלפון, בלי גלילה לרוחב גם ב-320 פיקסלים.
+- באייפון: כל כפתור לפחות 44 פיקסלים, שדות טקסט בגודל 16px כדי שלא יהיה זום, וסכומים כמו $5,000/$100,000 נקראים משמאל לימין.
+- גלויה בהירה: ורוד-אפרסק, כתום וסגול, כרטיסים לבנים מעוגלים, כותרת עבה "מעקב GTA 6".
+- אייקון קטן מצויר לכל דרישה, וגלויה מצוירת עם חותמת לכל פרק.
+- בלי תמונות, בלי לוגו ובלי פונטים מהאינטרנט. רק HTML, CSS ו-JavaScript בקובץ אחד.
+- כל טקסט שמופיע במסך בעברית פשוטה: בלי מקף ארוך (רק "-"), ובלי שמות טכניים בהודעות שגיאה.
+
+בסוף:
+- תפתח לי אותו בדפדפן.
+- תסביר לי בקצרה איך לשים אותו בטלפון: לגרור את התיקייה ל-app.netlify.com/drop, ללחוץ Claim ולפתוח חשבון חינמי. בלי Claim האתר נמחק אחרי זמן קצר, וההתקדמות איתו.</pre></div>
+  <button class=more id=pmore aria-expanded=false aria-controls=ptext>להציג את כל הפרומפט</button>
+ </div>
+ <p class=note>כל מה שהפרומפט בונה נשאר אצלכם. בלי שרת, בלי חשבון, ובלי תמונות או פונטים מהרשת.</p>
+</div></section>
+
+<section class=sec id=faq style="padding-top:10px"><div class=wrap>
+ <span class="eye rv">עזרה</span>
+ <h2 class="h2 rv">אם משהו נתקע</h2>
+ <div class=faq>
+  <details><summary><span>ההתקדמות שלי נעלמה</span></summary><div>היא נשמרת רק בדפדפן ובמכשיר שבהם סימנתם. בדקו שפתחתם את אותו קישור באותו דפדפן, ולא מתוך אינסטגרם. אם נתוני הדפדפן נמחקו, אפשר לשחזר מקובץ הגיבוי האחרון.</div></details>
+  <details><summary><span>זה מעקב רשמי של המשחק?</span></summary><div>לא. המעקב לא קשור ל-<bdi>Rockstar Games</bdi>. בניתי אותו עם <bdi>Claude Code</bdi>, והרשימה נבנתה ממדריכי השלמה של המשחק.</div></details>
+  <details><summary><span>צריך לשלם?</span></summary><div>המעקב עצמו חינם. כדי לבנות גרסה משלכם עם הפרומפט צריך <bdi>Claude Code</bdi> במסגרת מנוי <bdi>Claude Pro</bdi> ומעלה, בכפוף למגבלות המנוי.</div></details>
+  <details><summary><span>הפרומפט נעצר באמצע</span></summary><div>הוא מוריד את רשימת המשימות מהדף הזה. אם ההורדה נכשלת, הוא עוצר ואומר לכם במקום לנחש. בדקו שיש חיבור לאינטרנט ונסו שוב.</div></details>
+ </div>
+</div></section>
+
+<div class=wrap><div data-signup-here></div></div>
+
+</main>
+<section class=end><div class=wrap>
+ <h2 class="h2 rv">נתראה<br><span class=sunset-t>ב-100%</span></h2>
+ <div class="cta rv"><a class=btn href="app/">לפתוח את המעקב 🎮</a><a class="btn ghost" href="#prompt">לפרומפט</a></div>
+ <p class=sign>נתקעתם? כתבו לי ב-<a href="https://www.instagram.com/vaknin.ai/" target=_blank rel=noopener><bdi>@vaknin.ai</bdi></a> 🙌<br>גל · vaknin.ai</p>
+ <p class=legal>מעקב לא רשמי, לא קשור ל-<bdi>Rockstar Games</bdi>.</p>
+</div>
+ <svg class=city viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden=true>
+  <defs><linearGradient id=cg x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#3a1559"/><stop offset=1 stop-color="#160b2b"/></linearGradient></defs>
+  <path fill="url(#cg)" d="M0 150V110h40V80h30v30h20V60h36v50h24V90h30V40h28v70h22V75h40v35h18V55h34v55h26V85h44v25h20V30h30v80h24V70h36v40h28V95h40V50h32v60h22V80h30v30h26V45h36v65h20V88h44v22h24V60h30v50h28V78h40v32h30V100h52v50Z"/>
+ </svg>
+</section>
+
+<script>
+(()=>{const g=document.getElementById('igbar');let c=false;try{c=sessionStorage.getItem('gta-ig-x')}catch(e){}
+ if(/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance/.test(navigator.userAgent)&&!c)g.classList.add('on');
+ document.getElementById('igx').onclick=()=>{g.classList.remove('on');try{sessionStorage.setItem('gta-ig-x','1')}catch(e){}}})();
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+if(!RM){const cio=new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);const el=e.target,to=+el.dataset.to,t0=performance.now(),D=1400;
+ (function f(t){const p=Math.min(1,Math.max(0,(t-t0)/D));el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else el.textContent=to})(t0)}),{threshold:.6});
+ document.querySelectorAll('.nums .n').forEach(el=>{el.textContent='0';cio.observe(el)})}
+(()=>{const ph=document.getElementById('iph');if(!ph||RM)return;let px=0,py=0,sc=0,raf=0;
+ const apply=()=>{raf=0;ph.style.setProperty('--ry',(-16+sc*12+px*12).toFixed(2)+'deg');ph.style.setProperty('--rx',(6-sc*3-py*8).toFixed(2)+'deg');ph.style.setProperty('--gx',(px*40).toFixed(1)+'deg')};
+ const q=()=>{if(!raf)raf=requestAnimationFrame(apply)};
+ addEventListener('scroll',()=>{sc=Math.min(1,scrollY/700);q()},{passive:true});
+ const hero=document.querySelector('.hero');hero.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect();px=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/r.width));py=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/r.height));q()});
+ hero.addEventListener('pointerleave',()=>{px=py=0;q()});})();
+const pb=document.getElementById('pbox'),pm=document.getElementById('pmore'),pc=document.getElementById('pcopy'),pt=document.getElementById('ptext');
+pm.onclick=()=>{const o=pb.classList.toggle('open');pm.setAttribute('aria-expanded',o);pm.textContent=o?'לקפל':'להציג את כל הפרומפט';if(!o)pb.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})};
+const copyText=async(txt,btn,label)=>{let ok=false;
+ try{if(navigator.clipboard){await Promise.race([navigator.clipboard.writeText(txt),new Promise((_,j)=>setTimeout(j,1500))]);ok=true}}catch(e){}
+ if(!ok){const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(ta);
+  ta.select();ta.setSelectionRange(0,txt.length);try{ok=document.execCommand('copy')}catch(e){}ta.remove()}
+ btn.classList.remove('ok','bad');btn.classList.add(ok?'ok':'bad');btn.textContent=ok?'הועתק':label.fail;
+ if(ok)setTimeout(()=>{btn.textContent=label.idle;btn.classList.remove('ok')},2200);return ok};
+const PL={idle:'העתקה',fail:'לא הצלחתי להעתיק'};
+pc.onclick=async()=>{if(!await copyText(pt.textContent,pc,PL)){pb.classList.add('open');pm.setAttribute('aria-expanded',true);pm.textContent='לקפל';
+ document.getElementById('pfail').hidden=false;const r=document.createRange();r.selectNodeContents(pt);getSelection().removeAllRanges();getSelection().addRange(r)}};
+const qc=document.getElementById('qcopy');qc.onclick=async()=>{if(!await copyText(pt.textContent,qc,{idle:'להעתיק את הפרומפט',fail:'לא הצלחתי, גללו למטה'}))pb.scrollIntoView({block:'start'})};
+const sl=document.getElementById('sendlink');sl.onclick=async()=>{const u='https://galvakninai.github.io/magnets/gta/#prompt';
+ if(navigator.share){try{await navigator.share({title:'מעקב GTA 6 + הפרומפט',url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+ await copyText(u,sl,{idle:'לשלוח לעצמי למחשב 💻',fail:'הקישור: galvakninai.github.io/magnets/gta'})};
+document.addEventListener('DOMContentLoaded',()=>{const i=document.querySelector('.vk-su .vk-cut');if(i){i.src='gal-gta.png';i.alt='גל ווקנין בסגנון GTA'}});
+</script>
+
+<script src="../_shared/signup.js" defer></script>

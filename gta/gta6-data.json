@@ -1,0 +1,656 @@
+{
+ "version": 1,
+ "groups": [
+  {
+   "name": "Story & Tasks",
+   "reqs": [
+    {
+     "id": "r1-1",
+     "name": "Story Completion",
+     "target": null,
+     "pool": null,
+     "unit": "story"
+    },
+    {
+     "id": "r1-2",
+     "name": "Optional Tasks Completed",
+     "target": 100,
+     "pool": null,
+     "unit": "count"
+    },
+    {
+     "id": "r1-3",
+     "name": "Gang Operations Cleared",
+     "target": 39,
+     "pool": 39,
+     "unit": "count"
+    },
+    {
+     "id": "r1-4",
+     "name": "Bank Jobs Fully Completed",
+     "target": 22,
+     "pool": 22,
+     "unit": "count"
+    },
+    {
+     "id": "r1-5",
+     "name": "Payday Loan Jobs Fully Completed",
+     "target": 7,
+     "pool": 7,
+     "unit": "count"
+    },
+    {
+     "id": "r1-6",
+     "name": "Smash 'N' Grabs Fully Completed",
+     "target": 34,
+     "pool": 35,
+     "unit": "count"
+    },
+    {
+     "id": "r1-7",
+     "name": "Stick Ups Fully Completed",
+     "target": 50,
+     "pool": 91,
+     "unit": "count"
+    },
+    {
+     "id": "r1-8",
+     "name": "Narcotics Fenced",
+     "target": 100000,
+     "pool": null,
+     "unit": "money"
+    },
+    {
+     "id": "r1-9",
+     "name": "Jewelry Fenced",
+     "target": 100000,
+     "pool": null,
+     "unit": "money"
+    },
+    {
+     "id": "r1-10",
+     "name": "Marked Bills Fenced",
+     "target": 250000,
+     "pool": null,
+     "unit": "money"
+    },
+    {
+     "id": "r1-11",
+     "name": "Vaults Hit",
+     "target": 8,
+     "pool": 8,
+     "unit": "count"
+    },
+    {
+     "id": "r1-12",
+     "name": "Vehicles Fenced",
+     "target": 200000,
+     "pool": null,
+     "unit": "money"
+    }
+   ]
+  },
+  {
+   "name": "Exploration & Activities",
+   "reqs": [
+    {
+     "id": "r2-1",
+     "name": "Kenton Sets",
+     "target": 5,
+     "pool": 7,
+     "unit": "count"
+    },
+    {
+     "id": "r2-2",
+     "name": "Collectible Card Sets",
+     "target": 15,
+     "pool": 18,
+     "unit": "count"
+    },
+    {
+     "id": "r2-3",
+     "name": "WAiNK Locations Scanned",
+     "target": 100,
+     "pool": null,
+     "unit": "count"
+    },
+    {
+     "id": "r2-4",
+     "name": "Underwater Discoveries",
+     "target": 33,
+     "pool": 33,
+     "unit": "count"
+    },
+    {
+     "id": "r2-5",
+     "name": "Magazines, Books & Comics",
+     "target": 30,
+     "pool": 34,
+     "unit": "count"
+    },
+    {
+     "id": "r2-6",
+     "name": "Meditation Spots",
+     "target": 15,
+     "pool": 18,
+     "unit": "count"
+    },
+    {
+     "id": "r2-7",
+     "name": "Cocaine Flamingos Destroyed",
+     "target": 100,
+     "pool": 125,
+     "unit": "count"
+    },
+    {
+     "id": "r2-8",
+     "name": "Unique Playlists",
+     "target": 2,
+     "pool": 2,
+     "unit": "count"
+    },
+    {
+     "id": "r2-9",
+     "name": "Discovered Styles",
+     "target": 70,
+     "pool": 79,
+     "unit": "count"
+    },
+    {
+     "id": "r2-10",
+     "name": "Unique Races Won",
+     "target": 30,
+     "pool": 40,
+     "unit": "count"
+    },
+    {
+     "id": "r2-11",
+     "name": "Race Challenge Gold Medals",
+     "target": 10,
+     "pool": 13,
+     "unit": "count"
+    },
+    {
+     "id": "r2-12",
+     "name": "Shooting Range Gold Medals",
+     "target": 42,
+     "pool": 42,
+     "unit": "count"
+    },
+    {
+     "id": "r2-13",
+     "name": "Video Games Played",
+     "target": 4,
+     "pool": 4,
+     "unit": "count"
+    },
+    {
+     "id": "r2-14",
+     "name": "Pool Opponents Defeated",
+     "target": 5,
+     "pool": 7,
+     "unit": "count"
+    },
+    {
+     "id": "r2-15",
+     "name": "Mini Golf Locations Played",
+     "target": 2,
+     "pool": 3,
+     "unit": "count"
+    },
+    {
+     "id": "r2-16",
+     "name": "Basketball Hoops",
+     "target": 90,
+     "pool": 100,
+     "unit": "count"
+    },
+    {
+     "id": "r2-17",
+     "name": "Drone Time Trials",
+     "target": 42,
+     "pool": 42,
+     "unit": "count"
+    },
+    {
+     "id": "r2-18",
+     "name": "Stunts",
+     "target": 300,
+     "pool": 397,
+     "unit": "count"
+    },
+    {
+     "id": "r2-19",
+     "name": "Challenges Completed",
+     "target": 70,
+     "pool": 80,
+     "unit": "count"
+    },
+    {
+     "id": "r2-20",
+     "name": "Bret's Target Decks",
+     "target": 15,
+     "pool": 15,
+     "unit": "count"
+    }
+   ]
+  },
+  {
+   "name": "Discovery",
+   "reqs": [
+    {
+     "id": "r3-1",
+     "name": "Base Model Vehicles",
+     "target": 200,
+     "pool": 277,
+     "unit": "count"
+    },
+    {
+     "id": "r3-2",
+     "name": "Standard Issue Weapons",
+     "target": 50,
+     "pool": 66,
+     "unit": "count"
+    },
+    {
+     "id": "r3-3",
+     "name": "Animals",
+     "target": 100,
+     "pool": 255,
+     "unit": "count"
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Just Like Paradise",
+   "missions": [
+    {
+     "id": "c1-1",
+     "name": "Prologue"
+    },
+    {
+     "id": "c1-2",
+     "name": "Gone Fishing"
+    },
+    {
+     "id": "c1-3",
+     "name": "Gear Up"
+    },
+    {
+     "id": "c1-4",
+     "name": "Just a Scratch"
+    },
+    {
+     "id": "c1-5",
+     "name": "Lab Fees"
+    },
+    {
+     "id": "c1-6",
+     "name": "Unwanted Attention"
+    },
+    {
+     "id": "c1-7",
+     "name": "Pipework"
+    },
+    {
+     "id": "c1-8",
+     "name": "Hey Arnold!"
+    },
+    {
+     "id": "c1-9",
+     "name": "Island Dreams"
+    },
+    {
+     "id": "c1-10",
+     "name": "Feng Shui"
+    },
+    {
+     "id": "c1-11",
+     "name": "Coming Home"
+    },
+    {
+     "id": "c1-12",
+     "name": "Buck Me"
+    },
+    {
+     "id": "c1-13",
+     "name": "Clean Up After Donnie"
+    },
+    {
+     "id": "c1-14",
+     "name": "Down to Earth"
+    },
+    {
+     "id": "c1-15",
+     "name": "Clear Skies"
+    },
+    {
+     "id": "c1-16",
+     "name": "Day Release"
+    },
+    {
+     "id": "c1-17",
+     "name": "Swamped"
+    },
+    {
+     "id": "c1-18",
+     "name": null
+    },
+    {
+     "id": "c1-19",
+     "name": "Recalibration"
+    },
+    {
+     "id": "c1-20",
+     "name": "Tourist Trap"
+    },
+    {
+     "id": "c1-21",
+     "name": "Home Sweet Home"
+    },
+    {
+     "id": "c1-22",
+     "name": "Discharge Time"
+    }
+   ]
+  },
+  {
+   "title": "Paradise Lost",
+   "missions": [
+    {
+     "id": "c2-1",
+     "name": "What's in the Bag?"
+    },
+    {
+     "id": "c2-2",
+     "name": "Ambulance Chaser"
+    },
+    {
+     "id": "c2-3",
+     "name": "Just Moved In"
+    },
+    {
+     "id": "c2-4",
+     "name": "Girls' Trip"
+    },
+    {
+     "id": "c2-5",
+     "name": "Moses"
+    },
+    {
+     "id": "c2-6",
+     "name": "Daily Driver"
+    },
+    {
+     "id": "c2-7",
+     "name": "Slam Dunk"
+    },
+    {
+     "id": "c2-8",
+     "name": "Breakfast Run"
+    },
+    {
+     "id": "c2-9",
+     "name": "Coffee Break"
+    },
+    {
+     "id": "c2-10",
+     "name": "Afternoon Delight"
+    },
+    {
+     "id": "c2-11",
+     "name": "Checking Out"
+    }
+   ]
+  },
+  {
+   "title": "Tits Ass Drug Money",
+   "missions": [
+    {
+     "id": "c3-1",
+     "name": "Welcome to Vice City"
+    },
+    {
+     "id": "c3-2",
+     "name": "Dealer's Choice"
+    },
+    {
+     "id": "c3-3",
+     "name": "Meet the Heders"
+    },
+    {
+     "id": "c3-4",
+     "name": "Dubious Provenance"
+    },
+    {
+     "id": "c3-5",
+     "name": "Mami Knows Best"
+    },
+    {
+     "id": "c3-6",
+     "name": "South Leonida Real Estate"
+    },
+    {
+     "id": "c3-7",
+     "name": "Tyrone"
+    },
+    {
+     "id": "c3-8",
+     "name": "Here, Kitty Kitty"
+    },
+    {
+     "id": "c3-9",
+     "name": "Car Service"
+    },
+    {
+     "id": "c3-10",
+     "name": "Top Billing"
+    },
+    {
+     "id": "c3-11",
+     "name": "Boobie Time"
+    },
+    {
+     "id": "c3-12",
+     "name": "First Impressions"
+    },
+    {
+     "id": "c3-13",
+     "name": "Caught Slipping"
+    },
+    {
+     "id": "c3-14",
+     "name": "Crosstown Traffic"
+    },
+    {
+     "id": "c3-15",
+     "name": "Credit Check"
+    },
+    {
+     "id": "c3-16",
+     "name": "Steal the Zorrusso for Randy"
+    },
+    {
+     "id": "c3-17",
+     "name": "Sinfrontera National Bank"
+    },
+    {
+     "id": "c3-18",
+     "name": "Security Expert"
+    },
+    {
+     "id": "c3-19",
+     "name": "Ride or Die"
+    },
+    {
+     "id": "c3-20",
+     "name": "Company Property"
+    },
+    {
+     "id": "c3-21",
+     "name": "The Missing Link"
+    },
+    {
+     "id": "c3-22",
+     "name": "Safe Word"
+    },
+    {
+     "id": "c3-23",
+     "name": "Cooties"
+    },
+    {
+     "id": "c3-24",
+     "name": "Bricked Up"
+    },
+    {
+     "id": "c3-25",
+     "name": "Hidden Charges"
+    },
+    {
+     "id": "c3-26",
+     "name": "The Cartel Heist"
+    }
+   ]
+  },
+  {
+   "title": "Vice City, Baby",
+   "missions": [
+    {
+     "id": "c4-1",
+     "name": "Ocean Beach"
+    },
+    {
+     "id": "c4-2",
+     "name": "Another Life"
+    },
+    {
+     "id": "c4-3",
+     "name": "Company Cars"
+    },
+    {
+     "id": "c4-4",
+     "name": "Lawyer Up"
+    },
+    {
+     "id": "c4-5",
+     "name": "Party Hard"
+    },
+    {
+     "id": "c4-6",
+     "name": "Heavy Lifting"
+    },
+    {
+     "id": "c4-7",
+     "name": "Photo/Shoot"
+    },
+    {
+     "id": "c4-8",
+     "name": "Making Gainz"
+    },
+    {
+     "id": "c4-9",
+     "name": "Watch It"
+    },
+    {
+     "id": "c4-10",
+     "name": "Cash Injections"
+    },
+    {
+     "id": "c4-11",
+     "name": "Amateur Hour"
+    },
+    {
+     "id": "c4-12",
+     "name": "Dirty Work"
+    },
+    {
+     "id": "c4-13",
+     "name": "Too Much Baggage"
+    },
+    {
+     "id": "c4-14",
+     "name": "Adventures in Babysitting"
+    },
+    {
+     "id": "c4-15",
+     "name": "Fresh Evidence"
+    },
+    {
+     "id": "c4-16",
+     "name": "Power Play"
+    },
+    {
+     "id": "c4-17",
+     "name": "Child's Play"
+    },
+    {
+     "id": "c4-18",
+     "name": "Headliners"
+    },
+    {
+     "id": "c4-19",
+     "name": "Close Surveillance"
+    },
+    {
+     "id": "c4-20",
+     "name": "Delivery Method"
+    },
+    {
+     "id": "c4-21",
+     "name": "Team Building"
+    },
+    {
+     "id": "c4-22",
+     "name": "Fully Catered"
+    },
+    {
+     "id": "c4-23",
+     "name": "VCIA Takedown"
+    },
+    {
+     "id": "c4-24",
+     "name": "Sunset"
+    },
+    {
+     "id": "c4-25",
+     "name": null
+    }
+   ]
+  },
+  {
+   "title": "Top of the World, Ma",
+   "missions": [
+    {
+     "id": "c5-1",
+     "name": "Bird in the Hand"
+    },
+    {
+     "id": "c5-2",
+     "name": "Taking Liberties"
+    },
+    {
+     "id": "c5-3",
+     "name": "VC Baby"
+    },
+    {
+     "id": "c5-4",
+     "name": "Doggie Bag"
+    },
+    {
+     "id": "c5-5",
+     "name": "Operation Savage Glory"
+    },
+    {
+     "id": "c5-6",
+     "name": "Protective Custody"
+    },
+    {
+     "id": "c5-7",
+     "name": null
+    }
+   ]
+  }
+ ]
+}
