@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>איזה סוכן לבנות קודם? | vaknin.ai</title>
+<meta name="description" content="חמש שאלות, סוכן אחד, ומדריך של 30 דקות לבנות אותו.">
+<meta name="theme-color" content="#0A0806">
+<meta property="og:title" content="איזה סוכן לבנות קודם?">
+<meta property="og:description" content="חמש שאלות, סוכן אחד, ומדריך של 30 דקות לבנות אותו.">
+<meta property="og:url" content="https://galvakninai.github.io/magnets/sochnim/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://galvakninai.github.io/magnets/sochnim/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="Assistant.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Assistant";src:url("Assistant.ttf");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Heebo";src:url("Heebo.ttf");font-weight:100 900;font-display:swap}
+:root{--bg:#0A0806;--panel:#16120D;--panel2:#100D09;--tile:#1E1912;--line:#3A3024;--line2:#2A2218;--tx:#F3EEE6;--mu:#B3A998;--mu2:#8E8576;--am:#F2B84B;--am2:#A9791F;--ok:#2E9E55;--disp:"Heebo","Assistant",system-ui,sans-serif;--vk-gold:#F2B84B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:"Assistant","Heebo",system-ui,sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+bdi{unicode-bidi:isolate}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5vw,60px);line-height:1.06;text-wrap:balance}
+.a{color:var(--am)}
+.sub{color:var(--mu);font-size:clamp(18px,2.1vw,22px);line-height:1.45;margin-top:14px;max-width:34em;text-wrap:pretty}
+.mono{font-family:Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--am);color:#0A0806;font:800 21px/1 "Assistant",sans-serif;text-decoration:none;border:0;border-radius:12px;padding:19px 30px;cursor:pointer;box-shadow:0 5px 0 var(--am2);transition:transform .12s,box-shadow .12s}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:hover{transform:translateY(1px);box-shadow:0 4px 0 var(--am2)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--am2)}
+.btn.ghost{background:transparent;color:var(--am);box-shadow:inset 0 0 0 2px var(--line)}
+.lnk{background:none;border:0;color:var(--mu);font:600 17px/1.4 "Assistant",sans-serif;text-decoration:underline;text-decoration-color:var(--am);text-underline-offset:5px;cursor:pointer}
+.lnk:hover{color:var(--tx)}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.blk{padding:clamp(64px,9vw,120px) 0 0}
+.live{display:inline-flex;align-items:center;gap:9px}
+.live i{width:11px;height:11px;border-radius:50%;background:#1E7A3A;box-shadow:0 0 0 3px rgba(30,122,58,.3);animation:blink 2.4s ease-in-out infinite}
+.dk .live i,.deck-bar .live i,.top .live i{background:var(--ok);box-shadow:0 0 0 3px rgba(46,158,85,.3)}
+@keyframes blink{50%{opacity:.35}}
+
+/* ===== HERO ===== */
+.hero{position:relative;padding-bottom:clamp(40px,6vw,80px);background:
+ linear-gradient(var(--line2) 1px,transparent 1px) 0 0/100% 56px,
+ linear-gradient(90deg,var(--line2) 1px,transparent 1px) 0 0/56px 100%;background-color:var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.55),var(--bg) 92%);pointer-events:none}
+.hero>*{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:22px;position:relative;z-index:3}
+.top .wm{font:800 22px/1 "Assistant";direction:ltr;letter-spacing:.01em}
+.top .live{font-weight:700;font-size:16px;color:var(--mu)}
+.hero-main{position:relative;z-index:1}
+.hero-ph{position:absolute;left:0;top:0;aspect-ratio:880/1034;width:min(46vw,680px);z-index:0;
+ -webkit-mask-image:linear-gradient(90deg,#000 50%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 76%,transparent 100%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,#000 50%,transparent 100%),linear-gradient(180deg,transparent 0,#000 16%,#000 76%,transparent 100%);mask-composite:intersect}
+.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block}
+.hero-tx{position:relative;z-index:2;width:min(100%,640px);margin-inline-end:0;padding-top:clamp(28px,4vw,56px)}
+h1{font-size:clamp(50px,6.6vw,86px);line-height:.98;font-weight:900;letter-spacing:-.025em}
+.hero-tx .sub{margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:26px}
+.fine{color:var(--mu2);font-size:16px;margin-top:16px}
+
+/* live deck */
+.deck{position:relative;z-index:2;background:rgba(16,13,9,.96);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin-top:28px}
+.deck-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1.5px solid var(--line);font-weight:700;font-size:16px;color:var(--mu)}
+.deck-bar b{color:var(--tx);font-weight:800}
+.lane{display:grid;grid-template-columns:44px 132px minmax(0,1fr) 128px;gap:14px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line2)}
+.lane .lid{font-size:14px;color:var(--mu2)}
+.lane .nm b{display:block;font:800 21px/1.1 var(--disp)}
+.lane .nm span{display:block;color:var(--mu);font-size:15px;margin-top:2px}
+.tape{display:block;width:100%;height:40px}
+.lane .num{min-width:0}
+.num .big{display:flex;align-items:baseline;gap:5px;font:900 28px/1 var(--disp);color:var(--am)}
+.num .big .lead{font:700 14px/1 "Assistant";color:var(--mu)}
+.num .big .n{font-variant-numeric:tabular-nums}
+.num small{display:block;color:var(--mu);font-size:14px;margin-top:3px;font-weight:600;line-height:1.2}
+.lane.empty{border-bottom:0;border-top:2px dashed var(--line);background:rgba(242,184,75,.04)}
+.lane.empty .nm b{color:var(--mu)}
+.lane.empty .flat{height:40px;border-bottom:2px dashed var(--line);margin-top:0;align-self:end}
+.lane.empty.on .flat{display:none}
+.lane.empty:not(.on) .tape{display:none}
+.lane.empty.on{background:rgba(242,184,75,.07)}
+.lane.empty.on .nm b{color:var(--am)}
+.axis{display:grid;grid-template-columns:44px 132px minmax(0,1fr) 128px;gap:14px;padding:0 18px 10px;font-size:13px;color:var(--mu2)}
+.axis div{grid-column:3;display:flex;justify-content:space-between;direction:rtl}
+.axis bdi{font-family:Menlo,monospace}
+
+/* ===== ID CARD / WALL ===== */
+.wall-head{max-width:760px}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.id{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.id-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--am);color:#0A0806;font-weight:800;font-size:15px;padding:9px 18px}
+.id-row{display:flex;gap:16px;align-items:center;padding:20px 20px 6px}
+.ph{width:72px;height:72px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);display:grid;place-items:center;flex:none;overflow:hidden}
+.ph svg{width:46px;height:46px}
+.role{font:900 34px/1 var(--disp);letter-spacing:-.01em}
+.sk{color:var(--mu);font-size:16px;margin-top:6px;font-weight:600;line-height:1.3}
+.fields{margin:14px 20px 0;padding-top:12px;border-top:2px dashed var(--line);display:block}
+.fields>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--line2)}
+.fields>div:last-child{border-bottom:0}
+.fields dt{color:var(--mu);font-size:16px;font-weight:600}
+.fields dd{font:800 25px/1.1 var(--disp);color:var(--am);text-align:end}
+.fields dd small{font:600 15px "Assistant";color:var(--mu)}
+.fields dd .pre{font:700 16px "Assistant";color:var(--mu)}
+.fields dd.t{font:800 22px/1.1 "Assistant",sans-serif}
+.id-vis{margin:12px 20px 0;min-height:56px;display:flex;align-items:center}
+.id-vis>*{width:100%}
+.id-note{margin:14px 20px 20px;font-size:16px;line-height:1.45;color:var(--mu);margin-top:auto;padding-top:14px}
+.id-note:empty{display:none}
+.id-note b{color:var(--tx)}
+.id>.id-vis{margin-bottom:18px}
+.hb{position:relative;overflow:hidden;height:52px;direction:ltr}
+.hb svg{position:absolute;left:0;top:0;width:300%;height:100%;animation:hb 7s linear infinite}
+.hb.slow svg{animation-duration:12s}
+@keyframes hb{to{transform:translateX(-33.3333%)}}
+.bars{display:grid;gap:9px}
+.br{display:grid;grid-template-columns:96px 1fr 52px;gap:10px;align-items:center;font-size:15px;font-weight:600;color:var(--mu)}
+.br .tr{height:16px;background:var(--tile);border-radius:5px;overflow:hidden}
+.br .fl{height:100%;width:var(--w);background:var(--am);border-radius:5px}
+.br .fl.go{animation:grow 1.3s cubic-bezier(.2,.8,.2,1) both}
+.br b{font-weight:800;color:var(--am);direction:ltr;text-align:left}
+@keyframes grow{from{width:0}}
+.mini-path{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:relative;font-size:14px;font-weight:700;text-align:center;color:var(--mu)}
+.mini-path span{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;line-height:1.2}
+.mini-path span::before{content:attr(data-n);width:30px;height:30px;border-radius:50%;border:2px solid var(--am);color:var(--am);display:grid;place-items:center;font:800 15px "Assistant";background:var(--panel);position:relative;z-index:1}
+.mini-path::before{content:"";position:absolute;top:14px;right:16%;left:16%;border-top:2px dashed var(--line)}
+.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:6px}
+.dots i{height:12px;border-radius:3px;background:var(--tile);animation:twk 3.2s ease-in-out infinite}
+@keyframes twk{0%,100%{background:var(--tile)}45%{background:var(--am)}}
+.slot-card{border:2px dashed var(--line);border-radius:18px;background:rgba(242,184,75,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:32px 24px;min-height:300px}
+.slot-card .mono{color:var(--mu2);font-size:15px}
+.slot-card .plus{width:84px;height:84px;border-radius:18px;border:2px dashed var(--mu2);display:grid;place-items:center;color:var(--mu2)}
+.slot-card h3{font-size:30px;line-height:1.1;color:var(--mu)}
+.slot-card p{color:var(--mu2);font-size:16px}
+.slot-card.on{border-style:solid;border-color:var(--am);background:rgba(242,184,75,.08)}
+.slot-card.on h3{color:var(--am)}
+.slot-card.on .plus{border-style:solid;border-color:var(--am);color:var(--am)}
+.hint{display:none}
+
+/* ===== QUIZ: application card + questions (v4 behaviour, v2 look) ===== */
+.app-g{display:grid;gap:24px;margin-top:40px;grid-template-areas:"card" "q"}
+.appwrap{grid-area:card}
+.qcol{grid-area:q;min-width:0}
+.appcard .id-row{padding-bottom:10px}
+.appcard .ph{border-style:dashed;position:relative}
+.appcard .ph::after{content:"+";font:800 30px/1 var(--disp);color:var(--mu2);position:absolute}
+.appcard[data-state=done] .ph{border-style:solid;border-color:var(--am)}
+.appcard[data-state=done] .ph::after{display:none}
+.appcard .ph svg.draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.2,.7,.2,1) .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.appcard .role .blank{color:var(--mu2);font-weight:800;opacity:.6}
+.appcard .role.fill{animation:fillin .7s cubic-bezier(.2,.7,.2,1) .1s both}
+@keyframes fillin{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.af{margin:8px 20px 0;border-top:2px dashed var(--line)}
+.af>div{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line2);min-height:48px;position:relative}
+.af dt{color:var(--mu);font-size:16px;font-weight:600;line-height:1.25}
+.af dd{font:800 21px/1.2 var(--disp);color:var(--am);min-height:25px}
+.af dd .bl{display:block;height:0;margin-top:14px;border-top:2px dashed var(--line);width:70%}
+.af .on dd span.v{display:inline-block;animation:fillin .55s cubic-bezier(.2,.7,.2,1) both}
+.af .on::before{content:"";position:absolute;inset:0;background:var(--am);opacity:0;animation:flash .7s ease-out;pointer-events:none}
+@keyframes flash{0%{opacity:.38}100%{opacity:0}}
+.af .full::after{content:"";position:absolute;right:0;bottom:-1px;height:2px;background:var(--am);width:100%;animation:underl .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes underl{from{width:0}}
+.app-foot{display:none;align-items:center;justify-content:space-between;padding:16px 20px 18px;gap:14px;min-height:72px}
+.appcard[data-state=done] .app-foot{display:flex}
+.app-foot .mn{font:800 17px var(--disp);color:var(--mu)}
+.stamp{font:900 22px/1 var(--disp);color:var(--am);border:3px solid var(--am);outline:2px solid var(--am);outline-offset:3px;border-radius:8px;padding:9px 16px;white-space:nowrap;margin:3px 4px 3px 0;background:rgba(242,184,75,.06)}
+.appcard[data-state=done] .stamp{animation:stampin .62s cubic-bezier(.2,.9,.3,1.1) .55s both}
+@keyframes stampin{0%{opacity:0;transform:scale(2.3)}55%{opacity:1;transform:scale(.93)}75%{transform:scale(1.035)}100%{opacity:1;transform:none}}
+.appcard[data-state=done]{animation:press .5s cubic-bezier(.2,.7,.2,1) 1.07s}
+@keyframes press{0%,100%{transform:none}30%{transform:translateY(3px) scale(.992)}}
+.appcard[data-state=done] .id-strip .live i{background:#7A4A00;box-shadow:0 0 0 3px rgba(122,74,0,.3);animation:none}
+.quiz{background:var(--panel2);border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 22px;background:var(--panel);border-bottom:1.5px solid var(--line);min-height:56px}
+.q-top #qn{font-weight:800;font-size:17px;color:var(--am)}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--mu);font:700 16px "Assistant";cursor:pointer;min-height:44px;padding:0 4px}
+.back:hover{color:var(--tx)}
+.back[hidden]{display:none}
+.segs{display:flex;gap:8px;padding:18px 22px 0}
+.segs i{flex:1;height:8px;border-radius:3px;background:var(--tile);border:1px solid var(--line);transition:background .4s,border-color .4s}
+.segs i.on{background:var(--am);border-color:var(--am)}
+.qs{padding:22px 22px 8px;animation:qin .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateX(-26px)}}
+.qs h3{font:900 clamp(28px,4.2vw,46px)/1.08 var(--disp);text-wrap:balance;margin:6px 0 24px;max-width:20em}
+.opts{display:grid;gap:14px;padding-bottom:12px}
+.opt{display:flex;align-items:center;gap:16px;text-align:start;width:100%;min-height:84px;padding:16px 20px;background:var(--tile);color:var(--tx);border:2px solid var(--line);border-radius:14px;font:700 clamp(20px,2.2vw,25px)/1.22 "Assistant",sans-serif;cursor:pointer;box-shadow:0 6px 0 #050403;transition:transform .1s,box-shadow .1s,background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.opt::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:3px solid var(--mu2);background:#0A0806;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--am)}
+.opt:hover::before{border-color:var(--am)}
+.opt:active{transform:translateY(6px);box-shadow:0 0 0 #050403}
+.opt.sel{background:var(--am);color:#0A0806;border-color:var(--am);transform:translateY(6px);box-shadow:0 0 0 #050403}
+.opt.sel::before{border-color:#0A0806;background:#1E7A3A}
+.q-note{color:var(--mu2);font-size:16px;padding:10px 22px 22px}
+.q-note .lnk{display:inline-block}
+.quiz.done{display:none}
+
+/* ===== RESULT (inside the quiz column) ===== */
+#result{background:var(--panel2);border:1.5px solid var(--am);border-radius:20px;padding:26px 22px 22px;animation:resin .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes resin{from{opacity:0;transform:translateY(18px)}}
+#result .res-h{font:900 clamp(36px,5vw,58px)/.98 var(--disp);margin-bottom:16px}
+#result .lab{color:var(--am);font-weight:700;font-size:17px;margin-bottom:8px}
+#result .lab:empty{display:none}
+#result .desc{font-size:clamp(19px,2.2vw,22px);line-height:1.5;font-weight:600;max-width:34em;text-wrap:pretty}
+.rf{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 28px;margin:22px 0 0}
+.rf>div{border-top:2px dashed var(--line);padding-top:8px}
+.rf dt{font-size:15px;color:var(--mu);font-weight:600}
+.rf dd{font:800 21px/1.2 var(--disp);color:var(--am)}
+#result .why{margin-top:20px;background:var(--bg);border:1.5px solid var(--line2);border-radius:12px;padding:14px 16px;color:var(--mu);font-size:17px;line-height:1.5}
+#result .why b{color:var(--am)}
+#result .acts{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:24px}
+
+/* ===== NEWSLETTER ===== */
+.nl{padding:clamp(64px,9vw,110px) 0 0}
+.nlcard .nl-body{padding:26px 24px 24px}
+.nl-head{display:flex;gap:22px;align-items:center;margin-bottom:22px}
+.nl-head .ph{width:96px;height:96px;border-radius:16px}
+.nl-head .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.nl-head h2{font-size:clamp(30px,4.2vw,50px)}
+.nl-head p{color:var(--mu);font-size:20px;margin-top:8px;text-wrap:balance}
+.nl .vk-su{margin:0!important;color:var(--tx);--vk-gold:#F2B84B}
+.nl .vk-su .vk-in{display:block;background:none;padding:0;border-radius:0;gap:0}
+.nl .vk-su .vk-bg,.nl .vk-su img.vk-cut,.nl .vk-su .vk-cp{display:none!important}
+.nl .vk-su form{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:14px;gap:10px;backdrop-filter:none;-webkit-backdrop-filter:none;grid-template-columns:1fr 1fr}
+.nl .vk-su input[type=text],.nl .vk-su input[type=email]{background:var(--tile);color:var(--tx);border:1.5px solid var(--line);border-radius:10px;height:56px;font-size:18px}
+.nl .vk-su input::placeholder{color:var(--mu2)}
+.nl .vk-su .vk-go{background:var(--am);color:#0A0806;border-radius:10px;height:56px;font-size:19px;grid-column:1/-1;box-shadow:0 4px 0 var(--am2)}
+.nl .vk-su .vk-go:disabled{opacity:.45;box-shadow:none}
+.nl .vk-su .vk-ok{color:var(--mu);font-size:15px}
+.nl .vk-su .vk-msg{color:var(--am)}
+.nl .vk-su .vk-done{color:var(--tx);font-size:22px;padding:18px 4px}
+@container vksu (min-width:640px){.nl .vk-su form{grid-template-columns:1fr 1.3fr auto}.nl .vk-su .vk-go{grid-column:auto;padding:0 34px}}
+
+/* ===== GUIDES ===== */
+.guide-sec{padding:clamp(64px,9vw,120px) 0 0}
+.guide-sec[hidden],#mainSlot-wrap[hidden],.res[hidden]{display:none}
+.gd{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;margin-top:20px;overflow:hidden}
+.gd[open]{border-color:var(--am)}
+.gd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px}
+.gd>summary::-webkit-details-marker{display:none}
+.gd-ico{width:66px;height:66px;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);display:grid;place-items:center;flex:none}
+.gd-t{flex:1;min-width:0}
+.gd-t b{display:block;font:900 28px/1.1 var(--disp)}
+.gd-t small{display:block;color:var(--mu);font-size:16px;margin-top:4px}
+.gd-chev{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);flex:none;position:relative}
+.gd-chev::after{content:"";position:absolute;inset:0;margin:auto;width:11px;height:11px;border-right:3px solid var(--am);border-bottom:3px solid var(--am);transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.gd[open] .gd-chev::after{transform:translateY(2px) rotate(-135deg)}
+.gd-body{padding:6px 20px 26px;border-top:1.5px dashed var(--line)}
+.gd-lead{font-size:20px;margin:18px 0 6px;max-width:40em;text-wrap:pretty}
+.gd h4{font:800 22px var(--disp);margin:24px 0 14px}
+.gd h4 .prog{color:var(--am);font:700 16px "Assistant";margin-inline-start:10px}
+.gd-cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:34px;align-items:start}
+.path{list-style:none;position:relative}
+.path::before{content:"";position:absolute;top:22px;bottom:22px;inset-inline-start:21px;border-inline-start:2px dashed var(--line)}
+.st{display:flex;gap:16px;align-items:flex-start;padding:0 0 22px;position:relative}
+.chk{flex:none;width:44px;height:44px;border-radius:50%;background:var(--panel);border:2.5px solid var(--am);color:var(--am);cursor:pointer;display:grid;place-items:center;position:relative;z-index:1;padding:0}
+.chk .dot{display:grid;place-items:center}
+.chk .n{font:800 19px "Assistant"}
+.chk svg{display:none}
+.st.done .chk{background:var(--am);color:#0A0806}
+.st.done .chk .n{display:none}
+.st.done .chk svg{display:block}
+.st-b{flex:1;min-width:0;padding-top:2px}
+.st-b .min{display:block;color:var(--mu2);font-size:15px;font-weight:700}
+.st-b>b{display:block;font:800 21px/1.25 var(--disp);margin-bottom:6px}
+.st.done .st-b>b{color:var(--mu);text-decoration:line-through;text-decoration-color:var(--am)}
+.st-b p,.st-b li{font-size:17px;line-height:1.55;color:var(--tx)}
+.st-b p{margin-top:8px}
+.st-b p.small{color:var(--mu);font-size:15px}
+.sl{list-style:none;display:grid;gap:10px;margin-top:8px}
+.sl li{background:var(--bg);border:1.5px solid var(--line2);border-radius:10px;padding:11px 14px}
+.ui{font-weight:800;color:var(--tx)}
+.nb{white-space:nowrap}
+.tick{list-style:none;display:grid;gap:11px}
+.tick li{position:relative;padding-inline-start:30px;font-size:17px;line-height:1.5}
+.tick li::before{content:"";position:absolute;right:2px;top:6px;width:16px;height:9px;border-left:3px solid var(--am);border-bottom:3px solid var(--am);transform:rotate(-45deg)}
+.gd-side{background:var(--panel2);border:1.5px solid var(--line2);border-radius:14px;padding:4px 20px 22px}
+.term{margin-top:30px;background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.tbar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1.5px solid var(--line);background:var(--panel)}
+.tbar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.tbar span{white-space:nowrap;margin-inline-start:8px;font-weight:700;color:var(--mu);flex:1}
+.copy{white-space:nowrap;background:var(--am);color:#0A0806;border:0;border-radius:8px;font:800 16px "Assistant";padding:9px 16px;cursor:pointer;box-shadow:0 3px 0 var(--am2)}
+.copy:active{transform:translateY(3px);box-shadow:none}
+.copy.ok{background:#fff}
+.pr bdi{unicode-bidi:isolate}
+.pr{white-space:pre-wrap;padding:18px 20px;font:500 17px/1.7 "Assistant",sans-serif;color:var(--tx);overflow-wrap:anywhere}
+.stuck{list-style:none;display:grid;gap:12px}
+.stuck li{background:var(--bg);border:1.5px solid var(--line2);border-radius:10px;padding:13px 16px;font-size:17px;line-height:1.55;color:var(--mu)}
+.stuck li b{color:var(--tx)}
+.acc-h h2{font-size:clamp(28px,4vw,44px)}
+
+/* ===== END ===== */
+.end{padding:clamp(80px,10vw,140px) 0 clamp(60px,8vw,100px);text-align:start}
+.end h2{font-size:clamp(40px,7vw,88px);line-height:1.02}
+.end .btn{margin-top:36px}
+.end .hb{margin:0 0 40px;height:70px}
+.sig{display:block;margin-top:44px;color:var(--mu);font-weight:700;font-size:19px}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width:900px){
+ .app-g{grid-template-columns:minmax(0,1fr) 430px;grid-template-areas:"q card";gap:64px;align-items:start}
+ .appwrap{position:sticky;top:22px}
+}
+@media (max-width:1060px){
+ .wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+ .hero-main{min-height:0}
+ .hero-ph{position:relative;left:auto;top:auto;aspect-ratio:auto;width:100%;margin:-40px 0 0;height:min(118vw,520px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 52%,transparent 98%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 52%,transparent 98%);-webkit-mask-composite:source-over;mask-composite:add}
+ .hero-ph img{object-position:50% 8%}
+ .hero-tx{margin-top:-96px;padding-top:0;width:100%}
+ h1{font-size:clamp(56px,16vw,92px)}
+ .gd-cols{grid-template-columns:1fr;gap:0}
+ .deck{margin-top:34px}
+ .lane{grid-template-columns:44px minmax(0,1fr) auto;gap:10px 12px;padding:14px 16px}
+ .lane .lid{grid-column:1;grid-row:1}.lane .nm{grid-column:2;grid-row:1}.lane .num{grid-column:3;grid-row:1;text-align:end}
+ .lane .tape,.lane.empty .flat{grid-column:1/-1;grid-row:2;height:40px}
+ .num .big{justify-content:flex-end;font-size:28px}
+ .lane .nm b{font-size:21px}
+ .axis{grid-template-columns:1fr;padding:0 16px 12px}.axis div{grid-column:1}
+ .wall{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:6px 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .wall::-webkit-scrollbar{display:none}
+ .wall{align-items:flex-start}
+ .wall>*{flex:0 0 min(84vw,380px);scroll-snap-align:center}
+ .hint{display:block;color:var(--mu2);font-size:16px;margin-top:12px}
+ .nl-head{flex-direction:column;align-items:flex-start;gap:14px}
+}
+@media (max-width:520px){
+ body{font-size:17px}
+ .btn{width:100%}
+ .cta{gap:18px}
+ .top .live{font-size:14px}
+ .gd-t b{font-size:23px}
+ .gd>summary{padding:14px}
+ .gd-body{padding-inline:14px}
+ .gd-ico{width:54px;height:54px}.gd-ico svg{width:36px;height:36px}
+ .q-top,.q-note{padding-inline:16px}.segs{padding-inline:16px}.qs{padding-inline:16px}
+ .qs h3{font-size:27px;margin:2px 0 18px}
+ .opt{min-height:68px;padding:12px 16px;font-size:19px;gap:14px}
+ .opts{gap:11px}
+ .appcard .id-row{padding:14px 16px 8px;gap:12px}
+ .appcard .ph{width:56px;height:56px;border-radius:12px}.appcard .ph svg{width:38px;height:38px}
+ .appcard .role{font-size:28px}
+ .af{margin:4px 16px 0}
+ .af>div{padding:6px 0;min-height:40px;grid-template-columns:112px 1fr}
+ .af dd{font-size:19px}.af dd .bl{margin-top:11px}
+ .app-foot{padding:12px 16px 14px;min-height:62px}
+ .stamp{font-size:20px;padding:8px 13px}
+ #result{padding:22px 16px 18px}
+ .rf{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="hbp" d="M0,60 L30,60 L38,34 L46,82 L54,60 L106,60 L114,34 L122,82 L130,60 L182,60 L190,34 L198,82 L206,60 L258,60 L266,8 L274,104 L282,60 L334,60 L342,34 L350,82 L358,60 L410,60 L418,34 L426,82 L434,60 L486,60 L494,34 L502,82 L510,60 L562,60 L570,34 L578,82 L586,60 L638,60 L646,8 L654,104 L662,60 L714,60 L722,34 L730,82 L738,60 L790,60 L798,34 L806,82 L814,60 L866,60 L874,34 L882,82 L890,60 L912,60"/></defs></svg>
+<main>
+
+<!-- HERO -->
+<header class="hero">
+ <div class="wrap top"><b class="wm">vaknin.ai</b><span class="live"><i></i>5 פעילים עכשיו</span></div>
+ <div class="hero-main">
+  <figure class="hero-ph"><img src="hero.jpg" width="880" height="1034" alt="גל ווקנין יושב ליד שולחן עם שעון חול" fetchpriority="high"></figure>
+  <div class="wrap"><div class="hero-tx">
+   <h1>איזה <span class="a">סוכן</span><br>לבנות קודם?</h1>
+   <p class="sub">חמש שאלות, בערך דקה. בסוף תקבלו סוכן אחד, ומדריך של 30 דקות שמסביר איך בונים אותו.</p>
+   <div class="cta">
+    <a class="btn" href="#quiz">בואו נתחיל <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></a>
+    <a class="lnk" href="#agents">קודם להכיר את החמישה שלי</a>
+   </div>
+   <p class="fine">הכול קורה בדפדפן שלכם. שום דבר מהתשובות לא נשלח.</p>
+  <section class="deck" id="deck" aria-label="הסוכנים שרצים אצלי, בזמן אמת">
+   <div class="deck-bar"><span class="live"><i></i><b>הקיר החי</b></span><span>יום שלם, בהאצה</span></div>
+   <div class="lane" data-lane="moked">
+    <span class="lid mono">A-01</span>
+    <div class="nm"><b>המוקד</b><span>כל 10 דקות</span></div>
+    <canvas class="tape" data-lane="moked" aria-hidden="true"></canvas>
+    <div class="num"><div class="big"><span class="lead">יותר מ-</span><bdi dir="ltr" class="n" data-to="1000">1,000</bdi></div><small>טיוטות</small></div>
+   </div>
+   <div class="lane" data-lane="daniel">
+    <span class="lid mono">A-02</span>
+    <div class="nm"><b>דניאל</b><span>לפי דרישה</span></div>
+    <canvas class="tape" data-lane="daniel" aria-hidden="true"></canvas>
+    <div class="num"><div class="big"><bdi dir="ltr" class="n" data-to="2198">2,198</bdi></div><small>שיחות</small></div>
+   </div>
+   <div class="lane" data-lane="cart">
+    <span class="lid mono">A-03</span>
+    <div class="nm"><b>מחלץ העגלות</b><span>כל שעה</span></div>
+    <canvas class="tape" data-lane="cart" aria-hidden="true"></canvas>
+    <div class="num"><div class="big"><bdi dir="ltr" class="n" data-to="137">137</bdi></div><small>עגלות קיבלו מייל</small></div>
+   </div>
+   <div class="lane" data-lane="dm">
+    <span class="lid mono">A-04</span>
+    <div class="nm"><b><bdi>DM Pilot</bdi></b><span>לפי דרישה</span></div>
+    <canvas class="tape" data-lane="dm" aria-hidden="true"></canvas>
+    <div class="num"><div class="big"><bdi dir="ltr" class="n" data-to="93">93</bdi></div><small>מדריכים נשלחו</small></div>
+   </div>
+   <div class="lane" data-lane="scout">
+    <span class="lid mono">A-05</span>
+    <div class="nm"><b><bdi>Scout</bdi></b><span>כל בוקר <bdi dir="ltr">07:30</bdi></span></div>
+    <canvas class="tape" data-lane="scout" aria-hidden="true"></canvas>
+    <div class="num"><div class="big"><bdi dir="ltr" class="n" data-to="143">143</bdi></div><small>דוחות</small></div>
+   </div>
+   <div class="lane empty" id="heroSlot">
+    <span class="lid mono">A-06</span>
+    <div class="nm"><b id="heroSlotName">הסוכן שלכם</b><span id="heroSlotSub">ממתין למבחן</span></div>
+    <div class="flat" aria-hidden="true"></div>
+    <canvas class="tape" data-lane="mine" aria-hidden="true"></canvas>
+    <div class="num"><a class="lnk" id="heroSlotLink" href="#quiz">למבחן</a></div>
+   </div>
+   <div class="axis" aria-hidden="true"><div><bdi>00:00</bdi><bdi>06:00</bdi><bdi>12:00</bdi><bdi>18:00</bdi><bdi>24:00</bdi></div></div>
+  </section>
+  </div></div>
+ </div>
+
+</header>
+
+<!-- WALL -->
+<section class="blk" id="agents">
+<div class="wrap">
+ <div class="wall-head">
+  <h2>הסוכנים <span class="a">שרצים אצלי</span></h2>
+  <p class="sub">חמישה סוכנים ומערכות שעובדים בעסק שלי. את אחד כזה אתם עומדים לבנות.</p>
+ </div>
+ <div class="wall" id="rail" tabindex="0" aria-label="חמישה סוכנים, גללו הצידה">
+
+  <article class="id">
+   <div class="id-strip"><span class="live"><i></i>פעיל עכשיו</span><span>סוכני <bdi>vaknin.ai</bdi></span><span class="mono">ID A-01</span></div>
+   <div class="id-row"><div class="ph"><svg viewBox="0 0 100 100" fill="none" stroke="#F2B84B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 54 L26 26 H74 L86 54 V76 H14 Z"/><path d="M14 54 H36 L42 64 H58 L64 54 H86"/></svg></div><div><h3 class="role">המוקד</h3><p class="sk">מכין טיוטות תשובה ללקוחות</p></div></div>
+   <dl class="fields">
+    <div><dt>טיוטות</dt><dd><span class="pre">יותר מ-</span><bdi dir="ltr"><span class="n" data-to="1000">1,000</span></bdi></dd></div>
+    <div><dt>תדירות</dt><dd class="t">כל 10 דקות</dd></div>
+    <div><dt>פעיל מאז</dt><dd class="mono">3/10</dd></div>
+   </dl>
+   <div class="id-vis"><div class="hb slow" aria-hidden="true"><svg viewBox="0 0 2736 120" preserveAspectRatio="none"><g fill="none" stroke="#F2B84B" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><use href="#hbp"/><use href="#hbp" x="912"/><use href="#hbp" x="1824"/></g></svg></div></div>
+   <p class="id-note"><b>בודק כל 10 דקות, גם בזמן שאני ישן.</b> הוא לא שולח כלום לבד: אני מאשר ושולח.</p>
+  </article>
+
+  <article class="id">
+   <div class="id-strip"><span class="live"><i></i>פעיל עכשיו</span><span>סוכני <bdi>vaknin.ai</bdi></span><span class="mono">ID A-02</span></div>
+   <div class="id-row"><div class="ph"><svg viewBox="0 0 100 100" fill="none" stroke="#F2B84B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 22 H84 V66 H48 L30 82 V66 H16 Z"/><path d="M32 40 H68 M32 52 H56"/></svg></div><div><h3 class="role">דניאל</h3><p class="sk">צ'אט המכירות באתר של פוטבוליסטה</p></div></div>
+   <dl class="fields">
+    <div><dt>שיחות</dt><dd><span class="n" data-to="2198">2,198</span></dd></div>
+    <div><dt>הודעות</dt><dd><span class="n" data-to="3359">3,359</span></dd></div>
+    <div><dt>הועברו אליי</dt><dd><span class="n" data-to="572">572</span></dd></div>
+   </dl>
+   <div class="id-vis"><div class="bars">
+    <div class="br"><span>שיחות</span><div class="tr"><div class="fl" style="--w:100%"></div></div><b>2,198</b></div>
+    <div class="br"><span>הועברו אליי</span><div class="tr"><div class="fl" style="--w:26%"></div></div><b>572</b></div>
+   </div></div>
+  </article>
+
+  <article class="id">
+   <div class="id-strip"><span class="live"><i></i>פעיל עכשיו</span><span>סוכני <bdi>vaknin.ai</bdi></span><span class="mono">ID A-03</span></div>
+   <div class="id-row"><div class="ph"><svg viewBox="0 0 100 100" fill="none" stroke="#F2B84B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 H26 L36 66 H78 L86 34 H32"/><circle cx="42" cy="80" r="5"/><circle cx="72" cy="80" r="5"/></svg></div><div><h3 class="role">מחלץ העגלות</h3><p class="sk">מייל אחד לכל עגלה נטושה</p></div></div>
+   <dl class="fields">
+    <div><dt>עגלות קיבלו מייל</dt><dd><span class="n" data-to="137">137</span></dd></div>
+    <div><dt>חזרו וקנו</dt><dd><span class="n" data-to="21">21</span></dd></div>
+    <div><dt>חזרו לקופה</dt><dd><span class="pre">יותר מ-</span><bdi dir="ltr">₪<span class="n" data-to="4500">4,500</span></bdi></dd></div>
+   </dl>
+   <div class="id-vis"><div class="bars">
+    <div class="br"><span>קיבלו מייל</span><div class="tr"><div class="fl" style="--w:100%"></div></div><b>137</b></div>
+    <div class="br"><span>חזרו וקנו</span><div class="tr"><div class="fl" style="--w:15.3%"></div></div><b>21</b></div>
+   </div></div>
+   <p class="id-note">בודק כל שעה. מייל אחד לכל עגלה, רק למי שאישר דיוור. הסכום: קנו עד 72 שעות אחרי המייל, מאז יולי.</p>
+  </article>
+
+  <article class="id">
+   <div class="id-strip"><span class="live"><i></i>פעיל עכשיו</span><span>סוכני <bdi>vaknin.ai</bdi></span><span class="mono">ID A-04</span></div>
+   <div class="id-row"><div class="ph"><svg viewBox="0 0 100 100" fill="none" stroke="#F2B84B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 46 L88 14 L66 86 L46 58 Z"/><path d="M46 58 L88 14"/></svg></div><div><h3 class="role"><bdi>DM Pilot</bdi></h3><p class="sk">שולח את המדריך ב-DM למי שמגיב</p></div></div>
+   <dl class="fields">
+    <div><dt>אנשים</dt><dd><span class="n" data-to="25">25</span></dd></div>
+    <div><dt>מדריכים נשלחו</dt><dd><span class="n" data-to="93">93</span></dd></div>
+    <div><dt>חציון</dt><dd><span class="n" data-to="10.5" data-dec="1">10.5</span> <small>שניות</small></dd></div>
+   </dl>
+   <div class="id-vis"><div class="mini-path" aria-hidden="true"><span data-n="1">מישהו מגיב</span><span data-n="2">המערכת מזהה</span><span data-n="3">המדריך ב-DM</span></div></div>
+   <p class="id-note">מגיבים מילה אחת, והוא שולח את המדריך.</p>
+  </article>
+
+  <article class="id">
+   <div class="id-strip"><span class="live"><i></i>פעיל עכשיו</span><span>סוכני <bdi>vaknin.ai</bdi></span><span class="mono">ID A-05</span></div>
+   <div class="id-row"><div class="ph"><svg viewBox="0 0 100 100" fill="none" stroke="#F2B84B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="42" cy="42" r="24"/><path d="M60 60 L84 84"/><path d="M32 42 H52 M42 32 V52" stroke-width="5"/></svg></div><div><h3 class="role"><bdi>Scout</bdi></h3><p class="sk">דוח בוקר מ-32 מקורות</p></div></div>
+   <dl class="fields">
+    <div><dt>דוחות</dt><dd><span class="n" data-to="143">143</span></dd></div>
+    <div><dt>מקורות</dt><dd><span class="n" data-to="32">32</span></dd></div>
+    <div><dt>כל בוקר</dt><dd class="mono">07:30</dd></div>
+   </dl>
+   <div class="id-vis"><div class="dots" id="dots" aria-hidden="true"></div></div>
+  </article>
+
+  <div class="slot-card" id="wallSlot">
+   <span class="mono">ID A-06</span>
+   <div class="plus" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></div>
+   <h3 id="wallSlotName">הסוכן שלכם</h3>
+   <p id="wallSlotSub">ממתין למבחן</p>
+   <a class="btn ghost" id="wallSlotLink" href="#quiz">למבחן</a>
+  </div>
+
+ </div>
+ <p class="hint">החליקו ←</p>
+</div>
+</section>
+
+<!-- QUIZ: application for your own agent (v4 quiz + result) -->
+<section class="blk" id="quiz" style="scroll-margin-top:10px">
+<div class="wrap">
+ <h2>חמש שאלות, <span class="a">סוכן אחד</span></h2>
+ <p class="sub">ממלאים בקשה לסוכן שלכם: כל תשובה נכנסת לתעודה. בלי תשובה נכונה.</p>
+ <div class="app-g">
+  <div class="appwrap">
+   <article class="id appcard" id="appCard" data-state="open" aria-label="תעודת הסוכן שלכם">
+    <div class="id-strip"><span class="live"><i></i><span id="appStatus">בקשה פתוחה</span></span><span>סוכני <bdi>vaknin.ai</bdi></span><span class="mono">ID A-06</span></div>
+    <div class="id-row"><div class="ph"><svg id="resIco" viewBox="0 0 100 100" fill="none" stroke="#F2B84B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></div><div><h3 class="role" id="resName"><span class="blank">שם הסוכן</span></h3></div></div>
+    <dl class="af" id="appFields"></dl>
+    <div class="app-foot"><div class="stamp" aria-hidden="true">מוכן לבנייה</div><span class="mn">30 דקות</span></div>
+   </article>
+  </div>
+  <div class="qcol">
+   <div class="quiz" id="quizBox">
+    <div class="q-top"><span id="qn">שאלה 1 מתוך 5</span><button type="button" class="back" id="qback" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>חזרה</button></div>
+    <div class="segs" id="qsegs" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="qs" id="qs" aria-live="polite"></div>
+    <p class="q-note" id="qnote">הכול קורה בדפדפן. שום דבר לא נשלח. <a class="lnk" href="#guides" id="skipLink">מעדיפים לדלג? לשלושת המדריכים</a></p>
+   </div>
+   <div id="result" hidden data-agent="">
+    <h3 class="res-h">הסוכן הראשון <span class="a">שלכם</span></h3>
+    <p class="lab" id="resLab"></p>
+    <p class="desc" id="resDesc"></p>
+    <dl class="rf" id="resFields"></dl>
+    <p class="why" id="resWhy"></p>
+    <div class="acts"><a class="btn" href="#guides" id="toGuide">למדריך של 30 הדקות <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a><button type="button" class="lnk" id="retake2">לעשות את המבחן שוב</button></div>
+   </div>
+  </div>
+ </div>
+</div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="nl" id="newsletter">
+<div class="wrap">
+ <article class="id nlcard">
+  <div class="id-strip"><span class="live"><i></i>פעיל עכשיו</span><span>סוכני <bdi>vaknin.ai</bdi></span><span class="mono">ID A-07</span></div>
+  <div class="nl-body">
+   <div class="nl-head">
+    <div class="ph"><img src="gal-face.jpg" width="280" height="280" alt="גל ווקנין" loading="lazy"></div>
+    <div>
+     <h2>רוצים לבנות <span class="a">את הסוכן הבא?</span></h2>
+     <p>מייל אחד בשבוע ממני, עם מה שחדש אצלי.</p>
+    </div>
+   </div>
+   <div data-signup-here></div>
+  </div>
+ </article>
+</div>
+</section>
+
+<!-- GUIDES -->
+<section class="guide-sec" id="guides" hidden>
+<div class="wrap">
+ <div id="mainSlot-wrap" hidden>
+  <h2>הסוכן הראשון <span class="a">ב-30 דקות</span></h2>
+  <p class="sub">המדריך של הסוכן שיצא לכם. סמנו צעדים תוך כדי, והמסך יזכור איפה עצרתם.</p>
+  <div id="mainSlot"></div>
+ </div>
+ <div class="acc-h" id="accHead" style="margin-top:64px"><h2 id="accTitle">שני המדריכים האחרים</h2></div>
+ <div id="acc">
+<details class="gd" data-g="A" id="guide-A">
+<summary><span class="gd-ico"><svg viewBox="0 0 100 100" width="46" height="46" fill="none" stroke="#F2B84B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 26 H70 V66 H14 Z"/><path d="M14 28 L42 50 L70 28"/><path d="M62 78 L86 54 L92 60 L68 84 L58 86 Z"/></svg></span>
+<span class="gd-t"><b>סוכן הטיוטות</b><small>מייל, טיוטות, כל בוקר</small><small>30 דקות · 5 צעדים</small></span><span class="gd-chev" aria-hidden="true"></span></summary>
+<div class="gd-body">
+<p class="gd-lead">הוא עובר על המיילים החדשים ומכין טיוטה לכל אחד. אתם מתקנים ושולחים בעצמכם. כך זה בנוי.</p>
+<div class="gd-cols">
+<section class="gd-path"><h4>30 הדקות <span class="prog" data-prog></span></h4><ol class="path"><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="0" aria-label="סימון: ודאו שיש לכם הכול"><span class="dot"><span class="n">1</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>ודאו שיש לכם הכול</b><span class="min">דקות 0-5</span><p>ודאו שיש תוכנית בתשלום ושאתם רואים את <bdi>Cowork</bdi>. אם אתם ב-Team או ב-Enterprise, בדקו שהמחברים הופעלו בארגון.</p></div></li><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="1" aria-label="סימון: חברו את Gmail"><span class="dot"><span class="n">2</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>חברו את <bdi>Gmail</bdi></b><span class="min">דקות 5-10</span><p>התחברו <span class="nb">ל-<bdi>Gmail</bdi></span> ישירות עם חשבון Google שלכם. את המחברים אפשר להדליק ולכבות בצ'אט: סימן הפלוס, <bdi class="ui">Connectors</bdi>, והדלקה או כיבוי של המחבר.</p></div></li><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="2" aria-label="סימון: נעלו את השליחה"><span class="dot"><span class="n">3</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>נעלו את השליחה</b><span class="min">דקות 10-14</span><p>למחבר <bdi>Gmail</bdi> יש גם כלים ששולחים, משיבים ומעבירים הודעות. כברירת מחדל, מחוץ <span class="nb">ל-<bdi>Auto mode</bdi></span>, Claude מבקש אישור לפני כל פעולה כזו. אם יש אצלכם אפשרות להגדיר להם <bdi class="ui">Always ask</bdi>, הגדירו. המאמר לא מפרט איפה היא נמצאת.</p></div></li><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="3" aria-label="סימון: צרו את המשימה"><span class="dot"><span class="n">4</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>צרו את המשימה</b><span class="min">דקות 14-25</span><ul class="sl"><li><b>עם Claude:</b> לחצו על <bdi class="ui">Scheduled</bdi> בסרגל הצד, אז על <bdi class="ui">New task</bdi>, ובחרו <bdi class="ui">Create with Claude</bdi>. ענו על השאלות, בדקו את השם, התדירות וההוראות שהוא מציע, ולחצו <bdi class="ui">Schedule</bdi>.</li><li><b>ידנית:</b> <bdi class="ui">Scheduled</bdi>, <bdi class="ui">New task</bdi>, <bdi class="ui">Set up manually</bdi>. הזינו שם משימה, פרומפט, מצב אישור ותדירות (שעתי, יומי, שבועי, ימי חול או ידני), ולחצו <bdi class="ui">Save</bdi>.</li><li><b>אם בתיבת ההודעה אין <bdi class="ui">Chat</bdi> <span class="nb">ו-<bdi class="ui">Cowork</bdi></span>:</b> תארו את המשימה ואת התדירות בשיחה רגילה ולחצו <bdi class="ui">Schedule</bdi>.</li></ul><p class="small">שעה מדויקת: במאמר מופיעה דוגמה שבה מתארים את השעה במילים (<bdi>Every Monday at 9 AM</bdi>). ברשימת השדות של הטופס הידני מצוינת רק תדירות.</p><p>הדביקו את הפרומפט שלמטה כהוראות המשימה.</p></div></li><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="4" aria-label="סימון: הריצו פעם אחת"><span class="dot"><span class="n">5</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>הריצו פעם אחת</b><span class="min">דקות 25-30</span><p>ב-<bdi class="ui">Scheduled</bdi> אפשר להריץ משימה לפי דרישה. הריצו אותה עכשיו, פתחו את ההרצה (כל הרצה היא סשן <bdi>Cowork</bdi> משלה) ובדקו מול "איך נראית תוצאה תקינה".</p></div></li></ol></section>
+<aside class="gd-side">
+<section class="gd-need"><h4>מה צריך</h4><ul class="tick"><li>תוכנית Claude בתשלום: <bdi>Pro</bdi>, <bdi>Max</bdi>, <bdi>Ultra</bdi>, <bdi>Team</bdi> או <bdi>Enterprise</bdi></li><li><bdi>Claude Cowork</bdi> (בדסקטופ הוא זמין בכל התוכניות בתשלום)</li><li>מחבר <bdi>Gmail</bdi> מחובר לחשבון Google שלכם</li><li>ב-<bdi>Team</bdi> וב-<bdi>Enterprise</bdi>, מי שמנהל את הארגון (<bdi>Owner</bdi>) צריך להפעיל את המחברים לפני שאפשר להתחבר אליהם.</li></ul></section>
+<section class="gd-ok"><h4>איך נראית תוצאה תקינה</h4><ul class="tick"><li>ב-<bdi class="ui">Scheduled</bdi> מופיעה הרצה חדשה של המשימה.</li><li>בסוף ההרצה יש סיכום: כמה טיוטות נוצרו, ולכל אחת ממי המייל, הנושא ומשפט על התשובה.</li><li>בטיוטה שחסר בה מידע מופיע סימון [להשלים: ...] במקום ניחוש.</li><li>אצלכם <span class="nb">ב-<bdi>Gmail</bdi></span> אין הודעה שנשלחה בעקבות ההרצה. בדקו בנשלחים.</li><li>אפשר גם לבקש מ-Claude בשיחה רגילה להציג את הטיוטות השמורות <span class="nb">ב-<bdi>Gmail</bdi></span>.</li></ul></section>
+</aside></div>
+<section class="gd-prompt"><div class="term"><div class="tbar"><i></i><i></i><i></i><span>הפרומפט למשימה</span><button type="button" class="copy" data-copy>העתקת הפרומפט</button></div><pre class="pr" dir="rtl">אתה סוכן הטיוטות שלי. כל בוקר, עשה את הבא:
+
+<bdi dir="ltr">1.</bdi> חפש ב-Gmail מיילים שהתקבלו ב-24 השעות האחרונות מלקוחות או מפונים אליי, ושעדיין מחכים לתשובה. התעלם מניוזלטרים ומהתראות אוטומטיות.
+<bdi dir="ltr">2.</bdi> לכל מייל כזה צור טיוטת תשובה, בעברית, קצרה, בטון חם וישיר. אם חסר לך מידע שאתה לא יודע (מחיר, תאריך, מדיניות), אל תנחש: כתוב בטיוטה [להשלים: מה חסר].
+<bdi dir="ltr">3.</bdi> כלל קבוע: אתה יוצר טיוטות בלבד. לעולם אל תשלח הודעה, אל תשלח תשובה ואל תעביר (forward) הודעה לאף אחד. אל תמחק ואל תארכב שום דבר.
+<bdi dir="ltr">4.</bdi> בסוף ההרצה כתוב סיכום: כמה טיוטות יצרת, ולכל אחת ממי המייל, מה הנושא ומשפט אחד על מה ענית. אם אין מיילים חדשים שמחכים לתשובה, כתוב את זה.</pre></div></section>
+<section class="gd-stuck"><h4>אם משהו נתקע</h4><ul class="stuck"><li><b>הריצה תלויה במחשב?</b> אם בחרתם תיקייה, האפשרות <bdi class="ui">Require this computer</bdi> נדלקת והמשימה תרוץ רק כשהמחשב ער <span class="nb">ו-<bdi>Claude Desktop</bdi></span> פתוח (האפשרות מוצעת רק לארגונים עם <bdi>Computer access</bdi>). בלי תיקייה, המשימה רצה גם כשהמחשב במצב שינה או כשהאפליקציה סגורה.</li><li><b>לא מוצאים את התוצאה?</b> לחצו על <bdi class="ui">Scheduled</bdi> בסרגל הצד. שם מופיעות ההרצות הקרובות והקודמות. במאמר לא מתועדת התראה בסיום הרצה, אז כדאי להיכנס ולבדוק.</li><li><b>המשימה מחכה לתשובה או מסתיימת בלי כלי?</b> אם כלי של מחבר מוגדר <span class="nb">ל-<bdi class="ui">Always ask</bdi></span>, משימה מתוזמנת ששימשה בו עשויה לחכות לתשובה שלכם או להסתיים בלעדיו.</li><li><b>הודעת שגיאה על חיבור מחדש?</b> אם מופיע <bdi>"Please try again. You may need to reconnect with your Google Drive account"</bdi>, עברו <span class="nb">ל-<bdi class="ui">Customize > Connectors</bdi></span>, לחצו על המחבר, <bdi class="ui">Disconnect</bdi> ואשרו. בפעם הבאה תופנו ל-Google להתחברות מחדש. אם זה עדיין לא עובד, התנתקו דרך <bdi>myaccount.google.com/connections</bdi>: חפשו את החיבור של Claude ובחרו <bdi class="ui">Delete all connections</bdi>.</li><li><b><bdi>"Access blocked"</bdi>?</b> ייתכן שמנהל ה-Google Workspace של הארגון צריך לאשר את Claude כאפליקציה מהימנה (<span class="nb">ב-<bdi>admin.google.com</bdi></span>, תחת <bdi>Security > Access and data control > API controls > Manage third-party app access</bdi>). המאמר מציין שמדיניות Google יכולה לקחת כ-15 דקות להתעדכן.</li><li><b>רוצים לשנות משהו?</b> <span class="nb">מ-<bdi class="ui">Scheduled</bdi></span> לוחצים על המשימה ועורכים הוראות או תדירות. אפשר גם להשהות, לחדש, למחוק או להריץ לפי דרישה.</li></ul></section>
+</div></details>
+<details class="gd" data-g="B" id="guide-B">
+<summary><span class="gd-ico"><svg viewBox="0 0 100 100" width="46" height="46" fill="none" stroke="#F2B84B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 22 H72 V74 Q72 80 78 80 H26 Q18 80 18 72 Z"/><path d="M72 36 H84 V72 Q84 80 78 80"/><path d="M28 36 H60 M28 48 H60 M28 60 H48"/></svg></span>
+<span class="gd-t"><b>סוכן דוח הבוקר</b><small>חיפוש ברשת, דוח קצר, כל בוקר</small><small>30 דקות · 5 צעדים</small></span><span class="gd-chev" aria-hidden="true"></span></summary>
+<div class="gd-body">
+<p class="gd-lead">כל בוקר הוא מחפש ברשת מה חדש בתחום שלכם ומכין דוח קצר. אין מחבר להגדיר, רק משימה אחת.</p>
+<div class="gd-cols">
+<section class="gd-path"><h4>30 הדקות <span class="prog" data-prog></span></h4><ol class="path"><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="0" aria-label="סימון: ודאו שיש לכם הכול"><span class="dot"><span class="n">1</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>ודאו שיש לכם הכול</b><span class="min">דקות 0-3</span><p>ודאו שיש תוכנית בתשלום ושאתם רואים את <bdi>Cowork</bdi>.</p></div></li><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="1" aria-label="סימון: בחרו נושא אחד צר"><span class="dot"><span class="n">2</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>בחרו נושא אחד צר</b><span class="min">דקות 3-10</span><p>החליפו בפרומפט את [הנושא שלי] בנושא ממוקד, למשל תחום העסק או הלקוחות שלכם. נושא רחב מדי יתן דוח כללי.</p></div></li><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="2" aria-label="סימון: צרו את המשימה"><span class="dot"><span class="n">3</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>צרו את המשימה</b><span class="min">דקות 10-20</span><ul class="sl"><li><b>עם Claude:</b> לחצו על <bdi class="ui">Scheduled</bdi> בסרגל הצד, אז על <bdi class="ui">New task</bdi>, ובחרו <bdi class="ui">Create with Claude</bdi>. ענו על השאלות, בדקו את השם, התדירות וההוראות שהוא מציע, ולחצו <bdi class="ui">Schedule</bdi>.</li><li><b>ידנית:</b> <bdi class="ui">Scheduled</bdi>, <bdi class="ui">New task</bdi>, <bdi class="ui">Set up manually</bdi>. הזינו שם משימה, פרומפט, מצב אישור ותדירות (שעתי, יומי, שבועי, ימי חול או ידני), ולחצו <bdi class="ui">Save</bdi>.</li><li><b>אם בתיבת ההודעה אין <bdi class="ui">Chat</bdi> <span class="nb">ו-<bdi class="ui">Cowork</bdi></span>:</b> תארו את המשימה ואת התדירות בשיחה רגילה ולחצו <bdi class="ui">Schedule</bdi>.</li></ul><p class="small">שעה מדויקת: במאמר מופיעה דוגמה שבה מתארים את השעה במילים (<bdi>Every Monday at 9 AM</bdi>). ברשימת השדות של הטופס הידני מצוינת רק תדירות.</p></div></li><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="3" aria-label="סימון: הריצו פעם אחת"><span class="dot"><span class="n">4</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>הריצו פעם אחת</b><span class="min">דקות 20-25</span><p>ב-<bdi class="ui">Scheduled</bdi> אפשר להריץ משימה לפי דרישה. הריצו אותה עכשיו, פתחו את ההרצה (כל הרצה היא סשן <bdi>Cowork</bdi> משלה) ובדקו מול "איך נראית תוצאה תקינה".</p></div></li><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="4" aria-label="סימון: קראו וכוונו"><span class="dot"><span class="n">5</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>קראו וכוונו</b><span class="min">דקות 25-30</span><p>קראו את הדוח. אם הוא ארוך או כללי מדי, היכנסו למשימה <span class="nb">מ-<bdi class="ui">Scheduled</bdi></span>, ערכו את ההוראות והריצו שוב.</p></div></li></ol></section>
+<aside class="gd-side">
+<section class="gd-need"><h4>מה צריך</h4><ul class="tick"><li>תוכנית Claude בתשלום: <bdi>Pro</bdi>, <bdi>Max</bdi>, <bdi>Ultra</bdi>, <bdi>Team</bdi> או <bdi>Enterprise</bdi></li><li><bdi>Claude Cowork</bdi> (בדסקטופ הוא זמין בכל התוכניות בתשלום)</li><li>נושא אחד צר שמעניין אתכם, כדי שהחיפוש יהיה ממוקד</li><li>בלי מחבר: משימות מתוזמנות יכולות להריץ מחקר ברשת</li></ul></section>
+<section class="gd-ok"><h4>איך נראית תוצאה תקינה</h4><ul class="tick"><li>ב-<bdi class="ui">Scheduled</bdi> מופיעה הרצה חדשה, ובה דוח קצר.</li><li>בדוח 3 עד 5 פריטים, ולכל אחד כותרת, שני משפטים וקישור.</li><li>הקישורים נפתחים ומובילים לדף שבאמת מדבר על הפריט. כדאי לפתוח כמה כדי לוודא.</li><li>הדוח נגמר בשורה אחת של "מה לעשות עם זה".</li></ul></section>
+</aside></div>
+<section class="gd-prompt"><div class="term"><div class="tbar"><i></i><i></i><i></i><span>הפרומפט למשימה</span><button type="button" class="copy" data-copy>העתקת הפרומפט</button></div><pre class="pr" dir="rtl">אתה סוכן דוח הבוקר שלי. הנושא שלי: [הנושא שלי]. כל בוקר, עשה את הבא:
+
+<bdi dir="ltr">1.</bdi> חפש ברשת מה חדש בנושא הזה ב-24 השעות האחרונות.
+<bdi dir="ltr">2.</bdi> בחר 3 עד 5 פריטים שחשובים באמת, ודלג על רעש וחזרות.
+<bdi dir="ltr">3.</bdi> לכל פריט כתוב כותרת, שני משפטים על מה קרה ולמה זה חשוב לי, וקישור למקור.
+<bdi dir="ltr">4.</bdi> אל תמציא. פריט בלי מקור לא נכנס לדוח.
+<bdi dir="ltr">5.</bdi> סיים בשורה אחת: מה הדבר היחיד שכדאי לי לעשות עם מה שמצאת.
+<bdi dir="ltr">6.</bdi> אם לא היה שום דבר חדש וחשוב, כתוב את זה במפורש.</pre></div></section>
+<section class="gd-stuck"><h4>אם משהו נתקע</h4><ul class="stuck"><li><b>הריצה תלויה במחשב?</b> אם בחרתם תיקייה, האפשרות <bdi class="ui">Require this computer</bdi> נדלקת והמשימה תרוץ רק כשהמחשב ער <span class="nb">ו-<bdi>Claude Desktop</bdi></span> פתוח (האפשרות מוצעת רק לארגונים עם <bdi>Computer access</bdi>). בלי תיקייה, המשימה רצה גם כשהמחשב במצב שינה או כשהאפליקציה סגורה.</li><li><b>לא מוצאים את התוצאה?</b> לחצו על <bdi class="ui">Scheduled</bdi> בסרגל הצד. שם מופיעות ההרצות הקרובות והקודמות. במאמר לא מתועדת התראה בסיום הרצה, אז כדאי להיכנס ולבדוק.</li><li><b>המשימה מחכה לתשובה או מסתיימת בלי כלי?</b> אם כלי של מחבר מוגדר <span class="nb">ל-<bdi class="ui">Always ask</bdi></span>, משימה מתוזמנת ששימשה בו עשויה לחכות לתשובה שלכם או להסתיים בלעדיו.</li><li><b>רוצים לשנות משהו?</b> <span class="nb">מ-<bdi class="ui">Scheduled</bdi></span> לוחצים על המשימה ועורכים הוראות או תדירות. אפשר גם להשהות, לחדש, למחוק או להריץ לפי דרישה.</li></ul></section>
+</div></details>
+<details class="gd" data-g="C" id="guide-C">
+<summary><span class="gd-ico"><svg viewBox="0 0 100 100" width="46" height="46" fill="none" stroke="#F2B84B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 24 H84 V82 H16 Z"/><path d="M16 42 H84"/><path d="M34 14 V32 M66 14 V32"/><path d="M32 58 H44 M56 58 H68 M32 70 H44"/></svg></span>
+<span class="gd-t"><b>סוכן ההכנה ליום</b><small>יומן, דף אחד, כל בוקר</small><small>30 דקות · 5 צעדים</small></span><span class="gd-chev" aria-hidden="true"></span></summary>
+<div class="gd-body">
+<p class="gd-lead">כל בוקר הוא עובר על היומן שלכם ומכין דף אחד: אילו פגישות יש היום ומה להכין. כך זה בנוי.</p>
+<div class="gd-cols">
+<section class="gd-path"><h4>30 הדקות <span class="prog" data-prog></span></h4><ol class="path"><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="0" aria-label="סימון: ודאו שיש לכם הכול"><span class="dot"><span class="n">1</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>ודאו שיש לכם הכול</b><span class="min">דקות 0-5</span><p>ודאו שיש תוכנית בתשלום ושאתם רואים את <bdi>Cowork</bdi>. אם אתם ב-Team או ב-Enterprise, בדקו שהמחברים הופעלו בארגון.</p></div></li><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="1" aria-label="סימון: חברו את Google Calendar"><span class="dot"><span class="n">2</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>חברו את <bdi>Google Calendar</bdi></b><span class="min">דקות 5-10</span><p>התחברו <span class="nb">ל-<bdi>Google Calendar</bdi></span> ישירות עם חשבון Google שלכם. את המחברים אפשר להדליק ולכבות בצ'אט: סימן הפלוס, <bdi class="ui">Connectors</bdi>. המחבר רואה גם יומנים משותפים שיש לכם גישה אליהם.</p></div></li><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="2" aria-label="סימון: צרו את המשימה"><span class="dot"><span class="n">3</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>צרו את המשימה</b><span class="min">דקות 10-22</span><ul class="sl"><li><b>עם Claude:</b> לחצו על <bdi class="ui">Scheduled</bdi> בסרגל הצד, אז על <bdi class="ui">New task</bdi>, ובחרו <bdi class="ui">Create with Claude</bdi>. ענו על השאלות, בדקו את השם, התדירות וההוראות שהוא מציע, ולחצו <bdi class="ui">Schedule</bdi>.</li><li><b>ידנית:</b> <bdi class="ui">Scheduled</bdi>, <bdi class="ui">New task</bdi>, <bdi class="ui">Set up manually</bdi>. הזינו שם משימה, פרומפט, מצב אישור ותדירות (שעתי, יומי, שבועי, ימי חול או ידני), ולחצו <bdi class="ui">Save</bdi>.</li><li><b>אם בתיבת ההודעה אין <bdi class="ui">Chat</bdi> <span class="nb">ו-<bdi class="ui">Cowork</bdi></span>:</b> תארו את המשימה ואת התדירות בשיחה רגילה ולחצו <bdi class="ui">Schedule</bdi>.</li></ul><p class="small">שעה מדויקת: במאמר מופיעה דוגמה שבה מתארים את השעה במילים (<bdi>Every Monday at 9 AM</bdi>). ברשימת השדות של הטופס הידני מצוינת רק תדירות.</p><p>הדביקו את הפרומפט שלמטה כהוראות המשימה.</p></div></li><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="3" aria-label="סימון: הריצו פעם אחת"><span class="dot"><span class="n">4</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>הריצו פעם אחת</b><span class="min">דקות 22-27</span><p>ב-<bdi class="ui">Scheduled</bdi> אפשר להריץ משימה לפי דרישה. הריצו אותה עכשיו, פתחו את ההרצה (כל הרצה היא סשן <bdi>Cowork</bdi> משלה) ובדקו מול "איך נראית תוצאה תקינה".</p></div></li><li class="st"><button type="button" class="chk" role="checkbox" aria-checked="false" data-i="4" aria-label="סימון: כוונו"><span class="dot"><span class="n">5</span><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="st-b"><b>כוונו</b><span class="min">דקות 27-30</span><p>אם הדף ארוך או חסר, היכנסו למשימה <span class="nb">מ-<bdi class="ui">Scheduled</bdi></span>, ערכו את ההוראות והריצו שוב.</p></div></li></ol></section>
+<aside class="gd-side">
+<section class="gd-need"><h4>מה צריך</h4><ul class="tick"><li>תוכנית Claude בתשלום: <bdi>Pro</bdi>, <bdi>Max</bdi>, <bdi>Ultra</bdi>, <bdi>Team</bdi> או <bdi>Enterprise</bdi></li><li><bdi>Claude Cowork</bdi> (בדסקטופ הוא זמין בכל התוכניות בתשלום)</li><li>מחבר <bdi>Google Calendar</bdi> מחובר לחשבון Google שלכם</li><li>ב-<bdi>Team</bdi> וב-<bdi>Enterprise</bdi>, מי שמנהל את הארגון (<bdi>Owner</bdi>) צריך להפעיל את המחברים לפני שאפשר להתחבר אליהם.</li></ul></section>
+<section class="gd-ok"><h4>איך נראית תוצאה תקינה</h4><ul class="tick"><li>ב-<bdi class="ui">Scheduled</bdi> מופיעה הרצה חדשה, ובה דף אחד.</li><li>בדף כל הפגישות של היום, לפי שעה, עם שם, משתתפים ומקום או קישור.</li><li>לכל פגישה יש "מה כדאי לדעת" ו"מה להכין", והם נשענים על פרטי האירוע ולא על ניחושים.</li><li>ביומן שלכם לא נוצר, לא שונה ולא נמחק אירוע בעקבות ההרצה.</li></ul></section>
+</aside></div>
+<section class="gd-prompt"><div class="term"><div class="tbar"><i></i><i></i><i></i><span>הפרומפט למשימה</span><button type="button" class="copy" data-copy>העתקת הפרומפט</button></div><pre class="pr" dir="rtl">אתה סוכן ההכנה ליום שלי. כל בוקר, עשה את הבא:
+
+<bdi dir="ltr">1.</bdi> קרא את האירועים של היום ב-Google Calendar שלי.
+<bdi dir="ltr">2.</bdi> הכן דף אחד, מסודר לפי שעה. לכל פגישה כתוב: שעה, שם הפגישה, עם מי, מקום או קישור, מה כדאי לדעת לפני, ומה להכין.
+<bdi dir="ltr">3.</bdi> את "מה כדאי לדעת" ו"מה להכין" בסס רק על פרטי האירוע עצמו. אל תמציא רקע על אנשים או על חברות.
+<bdi dir="ltr">4.</bdi> סמן חלונות פנויים בין הפגישות.
+<bdi dir="ltr">5.</bdi> אתה רק קורא את היומן. אל תיצור, תשנה או תמחק אירוע, ואל תשיב להזמנות.
+<bdi dir="ltr">6.</bdi> אם אין פגישות היום, כתוב את זה.</pre></div></section>
+<section class="gd-stuck"><h4>אם משהו נתקע</h4><ul class="stuck"><li><b>הריצה תלויה במחשב?</b> אם בחרתם תיקייה, האפשרות <bdi class="ui">Require this computer</bdi> נדלקת והמשימה תרוץ רק כשהמחשב ער <span class="nb">ו-<bdi>Claude Desktop</bdi></span> פתוח (האפשרות מוצעת רק לארגונים עם <bdi>Computer access</bdi>). בלי תיקייה, המשימה רצה גם כשהמחשב במצב שינה או כשהאפליקציה סגורה.</li><li><b>לא מוצאים את התוצאה?</b> לחצו על <bdi class="ui">Scheduled</bdi> בסרגל הצד. שם מופיעות ההרצות הקרובות והקודמות. במאמר לא מתועדת התראה בסיום הרצה, אז כדאי להיכנס ולבדוק.</li><li><b>המשימה מחכה לתשובה או מסתיימת בלי כלי?</b> אם כלי של מחבר מוגדר <span class="nb">ל-<bdi class="ui">Always ask</bdi></span>, משימה מתוזמנת ששימשה בו עשויה לחכות לתשובה שלכם או להסתיים בלעדיו.</li><li><b>הודעת שגיאה על חיבור מחדש?</b> אם מופיע <bdi>"Please try again. You may need to reconnect with your Google Drive account"</bdi>, עברו <span class="nb">ל-<bdi class="ui">Customize > Connectors</bdi></span>, לחצו על המחבר, <bdi class="ui">Disconnect</bdi> ואשרו. בפעם הבאה תופנו ל-Google להתחברות מחדש. אם זה עדיין לא עובד, התנתקו דרך <bdi>myaccount.google.com/connections</bdi>: חפשו את החיבור של Claude ובחרו <bdi class="ui">Delete all connections</bdi>.</li><li><b><bdi>"Access blocked"</bdi>?</b> ייתכן שמנהל ה-Google Workspace של הארגון צריך לאשר את Claude כאפליקציה מהימנה (<span class="nb">ב-<bdi>admin.google.com</bdi></span>, תחת <bdi>Security > Access and data control > API controls > Manage third-party app access</bdi>). המאמר מציין שמדיניות Google יכולה לקחת כ-15 דקות להתעדכן.</li><li><b>רוצים לשנות משהו?</b> <span class="nb">מ-<bdi class="ui">Scheduled</bdi></span> לוחצים על המשימה ועורכים הוראות או תדירות. אפשר גם להשהות, לחדש, למחוק או להריץ לפי דרישה.</li></ul></section>
+</div></details>
+ </div>
+</div>
+</section>
+
+</main>
+
+<footer class="end">
+<div class="wrap">
+ <div class="hb" aria-hidden="true"><svg viewBox="0 0 2736 120" preserveAspectRatio="none"><g fill="none" stroke="#F2B84B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><use href="#hbp"/><use href="#hbp" x="912"/><use href="#hbp" x="1824"/></g></svg></div>
+ <h2>בונים אחד.<br><span class="a">מריצים כל בוקר.</span><br>ואז בונים את הבא.</h2>
+ <a class="btn" href="#newsletter" id="toNl">למייל השבועי <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+ <span class="sig">גל · <bdi class="a">vaknin.ai</bdi></span>
+</div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var RM = false;
+  try { RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  function scrollTo(el) { try { el.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); } }
+  function B(x) { return "<bdi>" + x + "</bdi>"; }
+
+  /* ---- scout dots ---- */
+  var dots = $("#dots");
+  if (dots) for (var i = 0; i < 32; i++) { var d = document.createElement("i"); d.style.animationDelay = ((i * 97) % 3200) + "ms"; dots.appendChild(d); }
+
+  /* ---- count-up + bars ---- */
+  function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US"); }
+  function run(box) {
+    $$(".fl", box).forEach(function (f) { f.classList.add("go"); });
+    if (RM) return;
+    $$(".n[data-to]", box).forEach(function (n) {
+      var to = parseFloat(n.getAttribute("data-to")), dec = Number(n.getAttribute("data-dec") || 0), t0 = null;
+      function tick(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - p, 3);
+        n.textContent = fmt(to * e, dec);
+        if (p < 1) requestAnimationFrame(tick); else n.textContent = fmt(to, dec);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+  var targets = [$("#deck")].concat($$("#rail .id"));
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.35 });
+    targets.forEach(function (c) { io.observe(c); });
+  }
+
+  /* ---- live tapes: one day (00:00 at the right edge) swept by a playhead ---- */
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function every(n) { var a = []; for (var i = 0; i < n; i++) a.push(i / n + 0.5 / n); return a; }
+  function onDemand(n, lo, hi) { var a = []; for (var i = 0; i < n; i++) a.push(lo + rnd() * (hi - lo)); return a.sort(); }
+  function bursts(centers, per, spread) { var a = []; centers.forEach(function (c) { for (var i = 0; i < per; i++) a.push(c + (rnd() - 0.5) * spread); }); return a.sort(); }
+  var TAPES = {
+    moked: { t: every(144), dense: true },
+    cart: { t: every(24) },
+    scout: { t: [7.5 / 24] },
+    daniel: { t: onDemand(26, 0.30, 0.97) },
+    dm: { t: bursts([0.36, 0.62, 0.84], 4, 0.07) },
+    mine: { t: [8 / 24] }
+  };
+  var cvs = $$("canvas.tape").map(function (c) { return { el: c, k: c.getAttribute("data-lane"), ctx: c.getContext("2d"), w: 0, h: 0 }; });
+  var active = false;
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cvs.forEach(function (o) {
+      var r = o.el.getBoundingClientRect(); if (!r.width) return;
+      o.w = r.width; o.h = r.height; o.el.width = Math.round(r.width * dpr); o.el.height = Math.round(r.height * dpr);
+      o.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    });
+  }
+  var CYCLE = 15;
+  function draw(p) {
+    cvs.forEach(function (o) {
+      var T = TAPES[o.k]; if (!T || !o.w) return;
+      if (o.k === "mine" && !$("#heroSlot").classList.contains("on")) return;
+      var g = o.ctx, W = o.w, H = o.h, y0 = H / 2 + 4, px = (1 - p) * W;
+      g.clearRect(0, 0, W, H);
+      g.lineCap = "round"; g.lineJoin = "round";
+      // baseline
+      g.strokeStyle = "#3A3024"; g.lineWidth = 2; g.beginPath(); g.moveTo(0, y0); g.lineTo(W, y0); g.stroke();
+      g.strokeStyle = "rgba(242,184,75,.45)"; g.beginPath(); g.moveTo(W, y0); g.lineTo(px, y0); g.stroke();
+      T.t.forEach(function (f) {
+        var x = (1 - f) * W, d = p - f, hit = 0;
+        if (d >= 0 && d < 0.1) hit = 1 - d / 0.1;
+        var passed = d >= 0;
+        if (T.dense) {
+          var h = passed ? 5 + hit * 17 : 5;
+          g.strokeStyle = passed ? (hit > 0.05 ? "#F2B84B" : "rgba(242,184,75,.6)") : "#4A4033"; g.lineWidth = 1.5;
+          g.beginPath(); g.moveTo(x, y0 - h); g.lineTo(x, y0 + h * 0.55); g.stroke();
+        } else {
+          var H1 = passed ? 10 + hit * 12 : 8, s = 5 + hit * 3;
+          g.strokeStyle = passed ? (hit > 0.05 ? "#F2B84B" : "rgba(242,184,75,.75)") : "#6B5C45"; g.lineWidth = passed ? 2.4 : 2;
+          g.beginPath(); g.moveTo(x - s * 2, y0); g.lineTo(x - s, y0); g.lineTo(x - s * 0.4, y0 - H1); g.lineTo(x + s * 0.4, y0 + H1 * 0.8); g.lineTo(x + s, y0); g.lineTo(x + s * 2, y0); g.stroke();
+        }
+      });
+      // playhead
+      g.strokeStyle = "#F3EEE6"; g.lineWidth = 2; g.beginPath(); g.moveTo(px, 3); g.lineTo(px, H - 3); g.stroke();
+    });
+  }
+  var t0 = null, raf = 0;
+  function frame(ts) {
+    if (!active) { raf = 0; return; }
+    if (t0 === null) t0 = ts;
+    draw(((ts - t0) / 1000 / CYCLE) % 1);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (RM || raf || document.hidden) return; active = true; raf = requestAnimationFrame(frame); }
+  size();
+  if (RM) draw(0.58);
+  window.addEventListener("resize", function () { size(); if (RM) draw(0.58); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) active = false; else if (deckIn) { active = true; start(); } });
+  var deckIn = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { deckIn = es[0].isIntersecting; if (deckIn) { active = true; start(); } else active = false; }, { threshold: 0 }).observe($("#deck"));
+  }
+  start();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size(); if (RM) draw(0.58); });
+
+  /* ---- skip / nav ---- */
+  $$("a[href='#quiz'],a[href='#agents']").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); scrollTo($(a.getAttribute("href"))); });
+  });
+  /* ---- the reader's agent takes slot A-06 on the wall (hero lane + rail card), after the stamp ---- */
+  function slots(a) {
+    var on = !!a;
+    $("#heroSlot").classList.toggle("on", on);
+    $("#heroSlotName").textContent = on ? a.name : "הסוכן שלכם";
+    $("#heroSlotSub").textContent = on ? "כל בוקר" : "ממתין למבחן";
+    var hl = $("#heroSlotLink"); hl.textContent = on ? "למדריך" : "למבחן"; hl.setAttribute("href", on ? "#guides" : "#quiz");
+    $("#wallSlot").classList.toggle("on", on);
+    $("#wallSlotName").textContent = on ? a.name : "הסוכן שלכם";
+    $("#wallSlotSub").textContent = on ? "מוכן לבנייה" : "ממתין למבחן";
+    var wl = $("#wallSlotLink"); wl.textContent = on ? "למדריך" : "למבחן"; wl.setAttribute("href", on ? "#guides" : "#quiz");
+    size();
+  }
+  $$("#heroSlotLink,#wallSlotLink").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); var h = a.getAttribute("href"); scrollTo($(h)); });
+  });
+  var slotTimer = 0;
+
+  /* ---- quiz: v4 application card, verbatim content and scoring ---- */
+  var Q = [
+    { q: "מה גוזל לכם הכי הרבה זמן בבוקר?", a: [["לענות למיילים של לקוחות", "A"], ["להתעדכן במה שקרה בתחום שלי", "B"], ["להבין מה יש לי היום ולהתכונן לפגישות", "C"]] },
+    { q: "כמה מיילים מלקוחות מגיעים אליכם ביום?", a: [["יותר מ-10", "A"], ["כמעט אין", "B"], ["כמה, בעיקר תיאומים", "C"]] },
+    { q: "איפה רוב יום העבודה שלכם עובר?", a: [["בתיבת המייל", "A"], ["בקריאה, מחקר ותוכן", "B"], ["בפגישות ושיחות", "C"]] },
+    { q: "מה הייתם רוצים למצוא כשאתם פותחים את המחשב בבוקר?", a: [["תשובות מוכנות שרק צריך לעבור עליהן", "A"], ["סיכום קצר של מה שחשוב היום בתחום", "B"], ["תוכנית ליום עם כל מה שצריך לפגישות", "C"]] },
+    { q: "באילו כלים אתם משתמשים?", filter: true, a: [[B("Gmail"), ["A"]], [B("Google Calendar"), ["C"]], ["גם וגם", ["A", "C"]], ["אף אחד מהם", []]] }
+  ];
+  var WHY = {
+    A: ["הבוקר שלכם הולך על תשובות ללקוחות.", "יותר מ-10 מיילים ביום הם בדיוק המקום להתחיל בו.", "רוב היום שלכם עובר בתיבת המייל.", "אתם רוצים למצוא בבוקר תשובות מוכנות שרק צריך לעבור עליהן."],
+    B: ["בבוקר אתם מתעדכנים במה שקורה בתחום.", "כמעט אין לכם מיילים של לקוחות, אז טיוטות לא יעזרו לכם כאן.", "רוב היום שלכם הוא קריאה, מחקר ותוכן.", "אתם רוצים סיכום קצר של מה שחשוב היום בתחום."],
+    C: ["בבוקר אתם מנסים להבין מה יש לכם היום ולהתכונן לפגישות.", "המיילים שלכם הם בעיקר תיאומים, אז היומן הוא המקום להתחיל בו.", "רוב היום שלכם עובר בפגישות ושיחות.", "אתם רוצים למצוא תוכנית ליום עם כל מה שצריך לפגישות."]
+  };
+  var WHY0 = {
+    A: "סימנתם ש-" + B("Gmail") + " הוא הכלי שלכם, והסוכן הזה עובד ישר ממנו.",
+    B: "לא סימנתם " + B("Gmail") + " או יומן, וזה הסוכן היחיד שלא צריך חיבור לאף אחד מהם.",
+    C: "סימנתם ש-" + B("Google Calendar") + " הוא הכלי שלכם, והסוכן הזה עובד ישר ממנו."
+  };
+  var AG = {
+    A: { name: "סוכן הטיוטות", note: "(הגרסה הפשוטה של המוקד)",
+      desc: "כל בוקר הוא עובר על המיילים החדשים מלקוחות ומכין טיוטת תשובה לכל אחד. אתם קוראים, מתקנים ושולחים. הוא לא שולח כלום לבד.",
+      icon: '<path d="M14 26 H70 V66 H14 Z"/><path d="M14 28 L42 50 L70 28"/><path d="M62 78 L86 54 L92 60 L68 84 L58 86 Z"/>',
+      f: [["חיבור", B("Gmail")], ["תדירות", "כל בוקר"], ["תוצר", "טיוטות"]] },
+    B: { name: "סוכן דוח הבוקר", note: "(הגרסה הפשוטה של " + B("Scout") + ")",
+      desc: "כל בוקר הוא מחפש ברשת מה חדש בתחום שלכם ומכין סיכום קצר. כשאתם פותחים את Claude, הדוח כבר מחכה.",
+      icon: '<path d="M18 22 H72 V74 Q72 80 78 80 H26 Q18 80 18 72 Z"/><path d="M72 36 H84 V72 Q84 80 78 80"/><path d="M28 36 H60 M28 48 H60 M28 60 H48"/>',
+      f: [["חיבור", "אין, רק חיפוש"], ["תדירות", "כל בוקר"], ["תוצר", "דוח קצר"]] },
+    C: { name: "סוכן ההכנה ליום", note: "",
+      desc: "כל בוקר הוא עובר על היומן שלכם ומכין דף אחד: אילו פגישות יש, מה כדאי לדעת לפני כל אחת ומה להכין.",
+      icon: '<path d="M16 24 H84 V82 H16 Z"/><path d="M16 42 H84"/><path d="M34 14 V32 M66 14 V32"/><path d="M32 58 H44 M56 58 H68 M32 70 H44"/>',
+      f: [["חיבור", B("Google Calendar")], ["תדירות", "כל בוקר"], ["תוצר", "דף אחד"]] }
+  };
+  // short forms of the SAME answers, only for the blank ID card fields
+  var FIELDS = [
+    { l: "גוזל זמן בבוקר", v: ["מיילים של לקוחות", "עדכונים בתחום", "היומן והפגישות"] },
+    { l: "מיילים ביום", v: ["יותר מ-" + B("10"), "כמעט אין", "בעיקר תיאומים"] },
+    { l: "רוב היום", v: ["תיבת המייל", "קריאה, מחקר ותוכן", "פגישות ושיחות"] },
+    { l: "רוצים בבוקר", v: ["תשובות מוכנות", "סיכום קצר", "תוכנית ליום"] },
+    { l: "כלים", v: [B("Gmail"), B("Google Calendar"), B("Gmail") + " ו-" + B("Calendar"), "אף כלי"] }
+  ];
+  var st = { i: 0, ans: [] };
+  var qs = $("#qs"), qn = $("#qn"), qback = $("#qback"), box = $("#quizBox"), card = $("#appCard"), segs = $$("#qsegs i");
+  var af = $("#appFields");
+  af.innerHTML = FIELDS.map(function (f, i) { return '<div data-f="' + i + '"><dt>' + f.l + '</dt><dd><span class="bl"></span></dd></div>'; }).join("");
+
+  function paintCard(newIdx) {
+    $$("#appFields > div").forEach(function (row, i) {
+      var a = st.ans[i], dd = $("dd", row);
+      row.classList.remove("on", "full");
+      if (a === undefined) { dd.innerHTML = '<span class="bl"></span>'; return; }
+      dd.innerHTML = '<span class="v">' + FIELDS[i].v[a] + "</span>";
+      if (i === newIdx) { void row.offsetWidth; row.classList.add("on"); }
+    });
+  }
+  function renderQ() {
+    var q = Q[st.i];
+    qn.textContent = "שאלה " + (st.i + 1) + " מתוך 5";
+    segs.forEach(function (s, i) { s.classList.toggle("on", i <= st.i); });
+    $("#qsegs").setAttribute("aria-valuenow", String(st.i + 1));
+    qback.hidden = st.i === 0;
+    qs.innerHTML = "";
+    qs.style.animation = "none"; void qs.offsetWidth; qs.style.animation = "";
+    var h = document.createElement("h3"); h.textContent = q.q; qs.appendChild(h);
+    var o = document.createElement("div"); o.className = "opts"; o.setAttribute("role", "group"); o.setAttribute("aria-label", q.q);
+    q.a.forEach(function (a, k) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.innerHTML = a[0]; b.setAttribute("data-k", String(k));
+      if (st.ans[st.i] === k) b.classList.add("sel");
+      b.addEventListener("click", function () { pick(k, b); });
+      o.appendChild(b);
+    });
+    qs.appendChild(o);
+  }
+  var lock = false;
+  function pick(k, b) {
+    if (lock) return; lock = true;
+    st.ans[st.i] = k;
+    $$(".opt", qs).forEach(function (x) { x.classList.remove("sel"); });
+    b.classList.add("sel");
+    paintCard(st.i);
+    setTimeout(function () {
+      lock = false;
+      if (st.i < Q.length - 1) { st.i++; renderQ(); } else finish();
+    }, RM ? 0 : 280);
+  }
+  qback.addEventListener("click", function () { if (st.i > 0) { st.ans.length = st.i; st.i--; paintCard(-1); renderQ(); } });
+
+  function score() {
+    var s = { A: 0, B: 0, C: 0 }, votes = { A: [], B: [], C: [] };
+    for (var i = 0; i < 4; i++) { var v = Q[i].a[st.ans[i]][1]; s[v]++; votes[v].push(i); }
+    var allow = ["B"].concat(Q[4].a[st.ans[4]][1]);
+    var order = ["A", "C", "B"], best = null;
+    order.forEach(function (k) { if (allow.indexOf(k) < 0) return; if (best === null || s[k] > s[best]) best = k; });
+    return { w: best, s: s, votes: votes, allow: allow };
+  }
+  function whyText(r) {
+    var v = r.votes[r.w];
+    if (!v.length) return WHY0[r.w];
+    return v.slice(0, 2).map(function (i) { return WHY[r.w][i]; }).join(" ");
+  }
+
+  var mainSlot = $("#mainSlot"), acc = $("#acc"), guides = {};
+  $$(".gd").forEach(function (g) { guides[g.getAttribute("data-g")] = g; });
+  var ico = $("#resIco"), nameEl = $("#resName");
+
+  function finish() {
+    clearTimeout(slotTimer); slots(null);
+    var r = score(), a = AG[r.w];
+    var res = $("#result");
+    res.setAttribute("data-agent", r.w);
+    // stamp the card: icon drawn in, name written in, status stamped
+    ico.innerHTML = a.icon;
+    $$("path", ico).forEach(function (p) { p.setAttribute("pathLength", "1"); });
+    ico.setAttribute("class", "draw");
+    nameEl.textContent = a.name;
+    nameEl.classList.remove("fill"); void nameEl.offsetWidth; nameEl.classList.add("fill");
+    $("#appStatus").textContent = "הונפק";
+    card.setAttribute("data-state", "done");
+    $("#resLab").innerHTML = a.note;
+    $("#resDesc").textContent = a.desc;
+    $("#resFields").innerHTML = a.f.map(function (f) { return "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>"; }).join("");
+    $("#resWhy").innerHTML = "<b>למה הוא:</b> " + whyText(r);
+    box.classList.add("done");
+    res.hidden = false;
+    res.style.animation = "none"; void res.offsetWidth; res.style.animation = "";
+    $$("#appFields > div").forEach(function (row) { row.classList.add("full"); });
+    $("#guides").hidden = false;
+    $("#mainSlot-wrap").hidden = false;
+    $("#accTitle").textContent = "שני המדריכים האחרים";
+    ["A", "B", "C"].forEach(function (k) { guides[k].open = false; acc.appendChild(guides[k]); });
+    mainSlot.appendChild(guides[r.w]);
+    guides[r.w].open = true;
+    slotTimer = setTimeout(function () { slots(a); }, RM ? 0 : 1300);
+    try { card.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "nearest" }); } catch (e) {}
+  }
+  function retake() {
+    clearTimeout(slotTimer); slots(null);
+    st = { i: 0, ans: [] };
+    box.classList.remove("done");
+    card.setAttribute("data-state", "open");
+    $("#appStatus").textContent = "בקשה פתוחה";
+    ico.innerHTML = ""; ico.setAttribute("class", "");
+    nameEl.classList.remove("fill"); nameEl.innerHTML = '<span class="blank">שם הסוכן</span>';
+    $("#result").hidden = true; $("#result").setAttribute("data-agent", "");
+    $("#guides").hidden = true; $("#mainSlot-wrap").hidden = true;
+    ["A", "B", "C"].forEach(function (k) { guides[k].open = false; acc.appendChild(guides[k]); });
+    paintCard(-1);
+    renderQ();
+    scrollTo($("#quiz"));
+  }
+  $("#retake2").addEventListener("click", retake);
+  $("#toGuide").addEventListener("click", function (e) { e.preventDefault(); scrollTo($("#guides")); });
+  $("#toNl").addEventListener("click", function (e) { e.preventDefault(); scrollTo($("#newsletter")); });
+  $("#skipLink").addEventListener("click", function (e) {
+    e.preventDefault();
+    $("#guides").hidden = false; $("#mainSlot-wrap").hidden = true;
+    $("#accTitle").textContent = "שלושת המדריכים";
+    $("#accHead").style.marginTop = "0";
+    scrollTo($("#guides"));
+  });
+  renderQ();
+
+  /* ---- newsletter success line: no emoji, plural voice (the shared strip ships its own text) ---- */
+  function fixDone() {
+    var d = $(".vk-su .vk-done");
+    if (!d) return false;
+    d.textContent = "נרשמתם. נתראה במייל של השבוע.";
+    return true;
+  }
+  if (!fixDone() && "MutationObserver" in window) {
+    var mo = new MutationObserver(function () { if (fixDone()) mo.disconnect(); });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 15000);
+  }
+
+  /* ---- guide steps (saved per browser) ---- */
+  var KEY = "sochnim-steps", saved = {};
+  try { var raw = localStorage.getItem(KEY); if (raw) saved = JSON.parse(raw) || {}; } catch (e) { saved = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  function paint(g) {
+    var k = g.getAttribute("data-g"), done = saved[k] || [], n = 0;
+    $$(".chk", g).forEach(function (c) {
+      var i = Number(c.getAttribute("data-i")), on = done.indexOf(i) >= 0;
+      c.setAttribute("aria-checked", on ? "true" : "false");
+      c.closest(".st").classList.toggle("done", on);
+      if (on) n++;
+    });
+    var p = $("[data-prog]", g); if (p) p.textContent = n + " מתוך " + $$(".chk", g).length;
+  }
+  $$(".gd").forEach(function (g) {
+    paint(g);
+    $$(".chk", g).forEach(function (c) {
+      c.addEventListener("click", function () {
+        var k = g.getAttribute("data-g"), i = Number(c.getAttribute("data-i"));
+        var arr = saved[k] || [], at = arr.indexOf(i);
+        if (at >= 0) arr.splice(at, 1); else arr.push(i);
+        saved[k] = arr; save(); paint(g);
+      });
+    });
+    var cp = $("[data-copy]", g), pr = $(".pr", g);
+    cp.addEventListener("click", function () {
+      var text = pr.textContent;
+      function ok() { cp.textContent = "הועתק"; cp.classList.add("ok"); setTimeout(function () { cp.textContent = "העתקת הפרומפט"; cp.classList.remove("ok"); }, 1800); }
+      function fallback() {
+        try {
+          var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:-9999px";
+          document.body.appendChild(ta); ta.select(); var okc = document.execCommand("copy"); document.body.removeChild(ta);
+          if (okc) ok(); else { var rg = document.createRange(); rg.selectNodeContents(pr); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); cp.textContent = "סומן, העתיקו ידנית"; }
+        } catch (e) { cp.textContent = "סמנו והעתיקו ידנית"; }
+      }
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback(); } catch (e) { fallback(); }
+    });
+  });
+})();
+
+</script>
+<script src="../_shared/signup.js" defer></script>
+</body>
+</html>
