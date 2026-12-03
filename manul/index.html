@@ -1,0 +1,258 @@
+<!doctype html><html lang="he" dir="rtl"><head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>מנעול: 4 דלתות, ואיך נועלים אותן</title>
+<meta name="description" content="פרומפט שבודק את האפליקציה ומחזיר טבלת רמזור, 20 בדיקות לפני השקה, וסקיל האבטחה של Cloudflare ל-Claude Code.">
+<meta property="og:title" content="ה-AI בנה לכם אפליקציה. הוא שכח לנעול אותה.">
+<meta property="og:description" content="פרומפט שבודק את האפליקציה ומחזיר טבלת רמזור, 20 בדיקות לפני השקה, וסקיל האבטחה של Cloudflare ל-Claude Code.">
+<meta property="og:url" content="https://galvakninai.github.io/magnets/manul/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://galvakninai.github.io/magnets/manul/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0806">
+<style>
+@font-face{font-family:A;src:url(Assistant.ttf);font-weight:200 800;font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0A0806;--card:#16120D;--line:#2C241B;--line2:#1E1913;--red:#EF5B4C;--ink:#F3EEE6;--mut:#A89E8F;--ok:#3E9B6A;--amb:#E3A93B}
+html{background:var(--bg)}body{font-family:A,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:19px;line-height:1.55;-webkit-text-size-adjust:100%}
+bdi{unicode-bidi:isolate}bdi[dir=ltr]{direction:ltr;unicode-bidi:isolate}
+img{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+.wrap{max-width:520px;margin:0 auto}
+.r{color:var(--red)}
+.hero img{border-radius:0 0 28px 28px}
+.lead{padding:22px 20px 0}
+h1{font-size:44px;line-height:1.04;font-weight:800}
+.lead p{margin-top:10px;font-size:20px;color:var(--mut);font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:20px 20px 0}
+.three a{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 10px 14px;text-decoration:none;color:var(--ink);display:grid;gap:4px;align-content:start}
+.three a b{font-size:32px;line-height:1;color:var(--red);font-weight:800}.three a span{font-size:16px;font-weight:700;line-height:1.25}
+section{padding-top:44px}
+h2{font-size:32px;font-weight:800;line-height:1.08;padding:0 20px 14px}
+.prev{margin:0 20px;background:#100D09;border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.prev .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:16px;color:var(--mut)}
+.prev .hd .sum{display:flex;gap:12px;color:var(--ink);font-weight:800}.sum span{display:flex;gap:6px;align-items:center}
+.d{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}.dr{background:var(--red)}.dy{background:var(--amb)}
+.rp{display:grid;grid-template-columns:14px 1fr;column-gap:10px;padding:10px 16px;border-bottom:1px solid var(--line2);align-items:center}
+.rp b{font-size:18px}.rp bdi,.rp .w{grid-column:2;font-size:14px;color:var(--mut);font-weight:600}
+.rp bdi{font-family:ui-monospace,Menlo,monospace;text-align:right}
+.prev .ft{padding:12px 16px 14px;font-size:16px;color:var(--mut);font-weight:600;line-height:1.45}
+.btns{display:grid;gap:10px;padding:16px 20px 0}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:14px;background:var(--red);color:#0A0806;font-weight:800;font-size:20px;text-align:center}
+.cta.ok{background:var(--ok);color:#fff}
+.ghost{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:2px solid var(--line);border-radius:14px;font-weight:700;font-size:18px;text-align:center}
+.where{padding:12px 20px 0;font-size:17px;color:var(--mut);font-weight:600;line-height:1.5}
+#pbox{display:none;margin:14px 20px 0}#pbox.open{display:block}
+#ptext{white-space:pre-wrap;word-break:break-word;background:#100D09;border:2px solid var(--line);border-radius:18px;padding:18px 16px;font-family:A,system-ui,sans-serif;font-size:16px;line-height:1.55;color:#E8E1D5}
+.meter{position:sticky;top:0;z-index:5;background:rgba(10,8,6,.96);padding:12px 20px;margin-bottom:6px}
+.mt{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px;margin-bottom:8px}
+.mt button{font-size:16px;font-weight:700;color:var(--mut);padding:4px 2px}
+.mbar{height:8px;border-radius:9px;background:#2A1512;overflow:hidden}
+.mbar i{display:block;height:100%;width:0;margin-inline-start:0;background:var(--red);transition:width .3s,background .3s}
+.mbar.full i{background:var(--ok)}
+.hint{padding:0 20px 14px;font-size:16px;color:var(--mut);font-weight:600}
+.door{margin:0 20px 14px;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;transition:border-color .3s}
+.door.all{border-color:#2F5E45}
+.dh{display:block;width:100%}
+.dh img{border-bottom:1px solid var(--line)}
+.door .bar{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.dn{font-weight:800;font-size:20px;flex:1}
+.cnt{font-weight:800;font-size:16px;color:var(--mut)}.cnt b{color:var(--red)}.door.all .cnt b{color:var(--ok)}
+.chev{width:10px;height:10px;border:solid var(--mut);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg);margin-top:-5px;flex:none;transition:transform .2s}
+.door.open .bar .chev,.it.open .tt .chev{transform:rotate(135deg);margin-top:4px}
+.list{display:none;border-top:1px solid var(--line)}.door.open .list{display:block}
+.it{display:grid;grid-template-columns:48px 1fr;border-bottom:1px solid var(--line2)}.it:last-child{border-bottom:0}
+.dot{display:grid;place-items:center;width:48px;min-height:56px;padding-inline-start:8px}
+.dot i{width:20px;height:20px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(239,91,76,.16);transition:background .25s,box-shadow .25s}
+.it.done .dot i{background:var(--ok);box-shadow:0 0 0 5px rgba(62,155,106,.2)}
+.dot:focus-visible,.tt:focus-visible,.dh:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.tt{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 0 10px 16px;font-weight:700;font-size:18px;line-height:1.3}
+.tt bdi{flex:1;min-width:0}
+.tt .no{color:#6F675B;font-weight:800;font-size:15px;min-width:18px}
+.it.done .tt bdi{color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(168,158,143,.5)}
+.det{display:none;grid-column:2;padding:0 16px 14px 16px;font-size:17px;color:#D9D1C4;font-weight:600;line-height:1.5}
+.it.open .det{display:block}
+.det .how{margin-top:6px;color:#B3A998;font-size:16px}.det em{font-style:normal;color:var(--red);font-weight:800}
+.door.noimg .bar{padding:18px 16px}
+.sk{margin:0 20px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+.sk>p{font-weight:600;font-size:18px}
+.lbl{font-size:16px;color:var(--mut);font-weight:700;margin:16px 0 8px}
+.cmdrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch}
+code.cmd{display:block;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;background:#100D09;border:2px solid var(--line);border-radius:14px;padding:12px;color:#E8E1D5;word-break:break-all;white-space:pre-wrap;min-width:0}
+.cp{border-radius:14px;background:var(--red);color:#0A0806;font-weight:800;font-size:16px;padding:0 14px;min-width:72px;min-height:48px}.cp.ok{background:var(--ok);color:#fff}
+.know{list-style:none;margin-top:16px;display:grid;gap:10px}
+.know li{display:grid;grid-template-columns:30px 1fr;gap:8px;font-size:17px;font-weight:600;color:#D9D1C4;line-height:1.45}
+.know li b{width:26px;height:26px;border-radius:8px;border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:14px;margin-top:1px}
+.end{padding:40px 20px 0}
+.end p:first-child{font-size:22px;font-weight:800;line-height:1.3}
+.end p+p{margin-top:10px;font-weight:600;color:var(--mut)}
+footer.sign{padding:30px 20px 34px;font-weight:700}
+[data-signup-here]{padding:0 20px}
+.vk-su{--vk-gold:#EF5B4C!important}
+.vk-su .vk-in{background:linear-gradient(100deg,#1A0F0C,#3A1712 60%,#5A1F17)!important;box-shadow:inset 0 0 0 2px #3A3024}
+.vk-su .vk-bg::after{background:radial-gradient(closest-side,rgba(239,91,76,.28),transparent)!important}
+.vk-su .vk-go{background:#EF5B4C!important;color:#0A0806!important}
+@media (min-width:560px){.hero img{border-radius:0 0 28px 28px}}
+</style></head><body>
+<div class="wrap">
+<header class="hero"><img src="cover.jpg" alt="גל מחזיק מנעול פתוח, ומעליו הכותרת: ה-AI בנה לכם אפליקציה. הוא שכח לנעול אותה." width="720" height="900"></header>
+<div class="lead"><h1>4 דלתות.<br><span class="r">בואו ננעל אותן.</span></h1><p>3 כלים, מהקל לכבד. גם בלי רקע טכני.</p></div>
+<nav class="three"><a href="#l1"><b>1</b><span>פרומפט רמזור</span></a><a href="#l2"><b>20</b><span>בדיקות לפני השקה</span></a><a href="#l3"><b>1</b><span>סקיל של <bdi>Cloudflare</bdi></span></a></nav>
+
+<section id="l1">
+<h2>מדביקים פרומפט אחד.<br><span class="r">מקבלים טבלת רמזור.</span></h2>
+<div class="prev"><div class="hd"><span>ככה זה נראה</span><span class="sum"><span><i class="d dr"></i>15</span><span><i class="d dy"></i>5</span></span></div><div class="rp"><span class="d dr"></span><b>חוקי גישה למסד</b><bdi dir="ltr">supabase/migrations</bdi></div><div class="rp"><span class="d dr"></span><b>מפתח סודי בדפדפן</b><bdi dir="ltr">src/checkout.js:3</bdi></div><div class="rp"><span class="d dr"></span><b>הזמנה של מישהו אחר</b><bdi dir="ltr">server/index.js:9</bdi></div><div class="rp"><span class="d dr"></span><b>תיקייה ציבורית</b><bdi dir="ltr">supabase/config.toml:2</bdi></div><div class="rp"><span class="d dy"></span><b>תקרת הוצאה</b><span class="w">בדקו בלוח הבקרה של הספק</span></div>
+<div class="ft">ועוד 15 שורות. זה הדוח האמיתי על אפליקציית בדיקה שבניתי עם 15 בעיות בכוונה: הוא מצא את כולן, ולא שינה אף קובץ.</div></div>
+<div class="btns"><button class="cta" data-src="ptext">העתקת הפרומפט</button><button class="ghost" id="unf" aria-expanded="false">לקרוא אותו קודם</button></div>
+<div id="pbox"><pre id="ptext">אתה בודק אבטחה של האפליקציה שלי. המטרה: למצוא דלתות פתוחות לפני שמישהו אחר מוצא אותן.
+
+חוק אחד מעל הכל: אל תשנה שום דבר. לא קבצים, לא הגדרות, לא מסד נתונים, לא חבילות. רק לקרוא ולדווח, עד שאאשר תיקון במפורש.
+
+שלב 1 - בדיקה. עבור על 20 הנקודות האלה בקוד, בהגדרות ובהיסטוריית ה-git:
+
+דלת 1, המסד:
+1. חוקי גישה (RLS או Rules) פעילים בכל טבלה, ולכל טבלה יש מדיניות שמגבילה כל משתמש למידע שלו.
+דלת 2, המפתחות:
+2. אין מפתח סודי בקוד שרץ בדפדפן (למשל sk_, sk-, sb_secret, service_role).
+3. מפתחות נטענים ממשתני סביבה, ולא כתובים בקוד.
+4. אין מפתח סודי בהיסטוריית ה-git, וקובץ ה-.env ברשימת ההתעלמות.
+דלת 3, הרשאות:
+5. כל נתיב בשרת שדורש התחברות באמת מאמת את המשתמש, ולא רק בודק שנשלח משהו.
+6. כל בקשה למידע בודקת שהוא שייך למשתמש שמבקש (למשל הזמנה, פרופיל, קובץ).
+7. דפי ניהול ונתיבי admin חסומים בצד השרת, לא רק מוסתרים בממשק.
+דלת 4, קבצים:
+8. תיקיות עם קבצים של משתמשים לא ציבוריות, ויש הגבלה על סוג וגודל של קובץ שעולה.
+הארנק:
+9. יש הגבלת קצב (rate limiting) על התחברות, הרשמה וכל נתיב שעולה כסף (למשל קריאה ל-AI).
+10. יש תקרת הוצאה אצל ספקי ה-API והענן.
+הגדרות לפני השקה:
+11. כל קלט מהמשתמש נבדק בצד השרת.
+12. תוכן של משתמשים לא מוצג כ-HTML גולמי (XSS).
+13. שאילתות למסד לא בנויות משרשור טקסט (SQL injection).
+14. פעולות שמשנות מידע מוגנות מ-CSRF, אם האפליקציה משתמשת בעוגיות.
+15. הגדרות CORS לא פתוחות לכל אתר.
+16. כל התעבורה ב-HTTPS.
+17. יש כותרות אבטחה (Content-Security-Policy, X-Frame-Options וכדומה).
+18. עוגיות סשן מוגדרות Secure, HttpOnly ו-SameSite.
+19. מצב debug כבוי, ושגיאות לא מציגות למשתמש פרטים פנימיים.
+20. הגדרות הפרודקשן נפרדות מהפיתוח (מפתחות, מסד, הודעות שגיאה).
+
+שלב 2 - דוח. החזר טבלה אחת בעברית, בעמודות האלה:
+# | בדיקה | סטטוס | איפה | מה הסיכון | תיקון מוצע
+סטטוס:
+🔴 פתוח - מצאת ראיה שהבעיה קיימת.
+🟡 לא ודאי - אין לך גישה לבדוק (למשל הגדרה בלוח הבקרה), או שזה לא רלוונטי. כתוב לי בדיוק איפה לבדוק בעצמי.
+🟢 תקין - רק עם ראיה.
+כללים לדוח:
+- בכל שורה ב&quot;איפה&quot;: קובץ ושורה, או המקום המדויק בהגדרות. בלי ראיה אין 🔴 ואין 🟢, רק 🟡.
+- אל תנחש ואל תמציא. אם לא בדקת משהו, כתוב 🟡.
+- &quot;מה הסיכון&quot; במשפט אחד, בשפה של מי שלא מתכנת.
+- מתחת לטבלה: כמה 🔴, כמה 🟡, כמה 🟢, ו-3 התיקונים הדחופים לפי הסדר.
+- אם מצאת מפתח סודי שנחשף: הוצאה מהקוד לא מספיקה. כתוב לי להחליף אותו (rotate) אצל הספק.
+
+שלב 3 - עצור. אל תתקן כלום. שאל אותי אילו תיקונים לבצע.
+כשאאשר: לפני כל שינוי ודא שיש גיבוי (commit או עותק), תקן תיקון אחד בכל פעם, הסבר מה שינית, ובדוק שהאפליקציה עדיין עובדת.</pre></div>
+<p class="where">מדביקים בצ'אט של הכלי שבנה את האפליקציה: <bdi>Lovable</bdi>, <bdi>Cursor</bdi>, <bdi>Bolt</bdi> או <bdi>Claude Code</bdi>. לפני: שומרים גיבוי. אחרי: מאשרים תיקון אחד בכל פעם.</p>
+</section>
+
+<section id="l2">
+<h2>20 בדיקות.<br><span class="r">דלת אחרי דלת.</span></h2>
+<div class="meter"><div class="mt"><span id="mtxt">0 מתוך 20 נעולות</span><button id="reset">איפוס</button></div><div class="mbar" id="bar"><i></i></div></div>
+<p class="hint">הנקודה מסמנת שנעלתם. השורה פותחת למה זה חשוב ואיך בודקים. נשמר במכשיר הזה.</p>
+<article class="door open" data-from="1" data-to="1">
+<button class="dh" aria-expanded="true"><img src="img/door03.jpg" alt="" width="780" height="517" loading="lazy"><span class="bar"><span class="dn">דלת 1 · המסד</span><span class="cnt"><b>0</b>/1</span><span class="chev" aria-hidden="true"></span></span></button>
+<div class="list"><div class="it" data-k="1"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 1 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">1</span><bdi>חוקי גישה בכל טבלה</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>בלי <bdi dir="ltr">RLS</bdi>, המסד מחזיר הכל לכל מי ששואל.</p><p class="how"><em>איך בודקים:</em> <bdi dir="ltr">Supabase → Security Advisor</bdi>. לא מופיע <bdi dir="ltr">RLS Disabled</bdi>.</p></div></div></div></article><article class="door" data-from="2" data-to="4">
+<button class="dh" aria-expanded="false"><img src="img/door04.jpg" alt="" width="780" height="517" loading="lazy"><span class="bar"><span class="dn">דלת 2 · המפתחות</span><span class="cnt"><b>0</b>/3</span><span class="chev" aria-hidden="true"></span></span></button>
+<div class="list"><div class="it" data-k="2"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 2 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">2</span><bdi>אין מפתח סודי בדפדפן</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>כל מבקר יכול להעתיק אותו ולהשתמש בחשבון שלכם.</p><p class="how"><em>איך בודקים:</em> <bdi dir="ltr">F12</bdi>, חיפוש בכל הקבצים (<bdi dir="ltr">Ctrl+Shift+F</bdi>). מחפשים <bdi dir="ltr">sk_</bdi>, <bdi dir="ltr">sk-</bdi> ו-<bdi dir="ltr">sb_secret</bdi>. אין תוצאות.</p></div></div><div class="it" data-k="3"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 3 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">3</span><bdi>מפתחות במשתני סביבה</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>מפתח שכתוב בקוד נכנס לכל עותק של הקוד.</p><p class="how"><em>איך בודקים:</em> המפתחות יושבים בקובץ <bdi dir="ltr">‎.env</bdi> או בהגדרות של שירות האחסון, לא בקבצי הקוד.</p></div></div><div class="it" data-k="4"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 4 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">4</span><bdi>אין מפתחות בהיסטוריית git</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>מחיקה מהקוד לא מוחקת מההיסטוריה.</p><p class="how"><em>איך בודקים:</em> <bdi dir="ltr">‎.env</bdi> מופיע ב-<bdi dir="ltr">‎.gitignore</bdi>. מפתח שכבר נכנס פעם? מחליפים אותו אצל הספק.</p></div></div></div></article><article class="door" data-from="5" data-to="7">
+<button class="dh" aria-expanded="false"><img src="img/door05.jpg" alt="" width="780" height="517" loading="lazy"><span class="bar"><span class="dn">דלת 3 · ההרשאות</span><span class="cnt"><b>0</b>/3</span><span class="chev" aria-hidden="true"></span></span></button>
+<div class="list"><div class="it" data-k="5"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 5 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">5</span><bdi>התחברות שבאמת נבדקת</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>השרת צריך לאמת מי אתם, לא רק שנשלח משהו.</p><p class="how"><em>איך בודקים:</em> שורה 5 בטבלת הפרומפט.</p></div></div><div class="it" data-k="6"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 6 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">6</span><bdi>כל אחד רואה רק את שלו</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>&quot;מחובר&quot; זה לא &quot;שלך&quot;.</p><p class="how"><em>איך בודקים:</em> שני משתמשים, כתובת אחת: כתובת של הזמנה מהראשון לא נפתחת אצל השני.</p></div></div><div class="it" data-k="7"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 7 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">7</span><bdi>דפי ניהול חסומים בשרת</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>הסתרת כפתור לא חוסמת כתובת.</p><p class="how"><em>איך בודקים:</em> פותחים את כתובת דף הניהול בגלישה בסתר. היא לא נפתחת.</p></div></div></div></article><article class="door" data-from="8" data-to="8">
+<button class="dh" aria-expanded="false"><img src="img/door06.jpg" alt="" width="780" height="517" loading="lazy"><span class="bar"><span class="dn">דלת 4 · הקבצים</span><span class="cnt"><b>0</b>/1</span><span class="chev" aria-hidden="true"></span></span></button>
+<div class="list"><div class="it" data-k="8"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 8 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">8</span><bdi>תיקיות קבצים פרטיות</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>תיקייה ציבורית נפתחת לכל מי שיש לו קישור.</p><p class="how"><em>איך בודקים:</em> <bdi dir="ltr">Supabase → Storage</bdi>. אף תיקייה עם קבצים פרטיים לא מוגדרת <bdi dir="ltr">Public</bdi>.</p></div></div></div></article><article class="door noimg" data-from="9" data-to="10">
+<button class="dh" aria-expanded="false"><span class="bar"><span class="dn">הארנק</span><span class="cnt"><b>0</b>/2</span><span class="chev" aria-hidden="true"></span></span></button>
+<div class="list"><div class="it" data-k="9"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 9 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">9</span><bdi>הגבלת קצב</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>בלי הגבלה, מישהו יכול לשלוח אלפי בקשות על החשבון שלכם.</p><p class="how"><em>איך בודקים:</em> שורה 9 בטבלת הפרומפט.</p></div></div><div class="it" data-k="10"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 10 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">10</span><bdi>תקרת הוצאה</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>הרשת האחרונה כשמשהו דולף.</p><p class="how"><em>איך בודקים:</em> בלוח הבקרה של כל ספק (AI, ענן, מסד) מוגדרת תקרת הוצאה או התראת תקציב.</p></div></div></div></article><article class="door noimg" data-from="11" data-to="20">
+<button class="dh" aria-expanded="false"><span class="bar"><span class="dn">לפני השקה</span><span class="cnt"><b>0</b>/10</span><span class="chev" aria-hidden="true"></span></span></button>
+<div class="list"><div class="it" data-k="11"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 11 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">11</span><bdi>בדיקת קלט בשרת</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>בדיקה בדפדפן בלבד אפשר לעקוף.</p><p class="how"><em>איך בודקים:</em> שורה 11 בטבלת הפרומפט.</p></div></div><div class="it" data-k="12"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 12 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">12</span><bdi>XSS</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>תוכן של משתמש שמוצג כ-HTML יכול להריץ קוד אצל אחרים.</p><p class="how"><em>איך בודקים:</em> שורה 12 בטבלת הפרומפט.</p></div></div><div class="it" data-k="13"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 13 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">13</span><bdi>SQL injection</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>שאילתה שנבנית מטקסט של משתמש פותחת את המסד.</p><p class="how"><em>איך בודקים:</em> שורה 13 בטבלת הפרומפט.</p></div></div><div class="it" data-k="14"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 14 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">14</span><bdi>CSRF</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>אתר אחר יכול לבצע פעולה בשמכם, אם ההתחברות בעוגיות.</p><p class="how"><em>איך בודקים:</em> שורה 14 בטבלת הפרומפט.</p></div></div><div class="it" data-k="15"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 15 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">15</span><bdi>CORS</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>שרת שפתוח לכל אתר מקבל בקשות מכל אתר.</p><p class="how"><em>איך בודקים:</em> שורה 15 בטבלת הפרומפט.</p></div></div><div class="it" data-k="16"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 16 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">16</span><bdi>HTTPS</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>בלי הצפנה, סיסמאות עוברות גלויות.</p><p class="how"><em>איך בודקים:</em> יש מנעול בשורת הכתובת, וכתובת עם <bdi dir="ltr">http://</bdi> עוברת ל-<bdi dir="ltr">https://</bdi>.</p></div></div><div class="it" data-k="17"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 17 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">17</span><bdi>כותרות אבטחה</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>שכבת הגנה נוספת בדפדפן.</p><p class="how"><em>איך בודקים:</em> מזינים את הכתובת שלכם ב-<bdi dir="ltr">securityheaders.com</bdi>.</p></div></div><div class="it" data-k="18"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 18 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">18</span><bdi>עוגיות מאובטחות</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>עוגיית סשן חשופה = התחברות שאפשר לגנוב.</p><p class="how"><em>איך בודקים:</em> <bdi dir="ltr">F12 → Application → Cookies</bdi>: מסומנות <bdi dir="ltr">Secure</bdi>, <bdi dir="ltr">HttpOnly</bdi> ו-<bdi dir="ltr">SameSite</bdi>.</p></div></div><div class="it" data-k="19"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 19 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">19</span><bdi>מצב debug כבוי</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>הודעת שגיאה מפורטת מסבירה לתוקף איך המערכת בנויה.</p><p class="how"><em>איך בודקים:</em> כתובת שלא קיימת באתר מחזירה דף שגיאה רגיל, בלי קוד.</p></div></div><div class="it" data-k="20"><button class="dot" aria-pressed="false" aria-label="סימון בדיקה 20 כנעולה"><i></i></button>
+<button class="tt" aria-expanded="false"><span class="no">20</span><bdi>פרודקשן נפרד מפיתוח</bdi><span class="chev" aria-hidden="true"></span></button>
+<div class="det"><p>תקלה בפיתוח לא צריכה לפגוע בלקוחות אמיתיים.</p><p class="how"><em>איך בודקים:</em> שורה 20 בטבלת הפרומפט.</p></div></div></div></article>
+</section>
+
+<section id="l3">
+<h2>ל-<bdi>Claude Code</bdi>:<br><span class="r">סקיל האבטחה של <bdi>Cloudflare</bdi></span></h2>
+<div class="sk">
+<p>סקיל קוד פתוח של <bdi>Cloudflare</bdi> שהופך את <bdi>Claude Code</bdi> לבודק אבטחה: ממפה את הפרויקט, מחפש פרצות, ונותן לסוכן אחר לנסות להפריך כל ממצא לפני שהוא נכנס לדוח.</p>
+<p class="lbl">התקנה, מהתיעוד הרשמי</p>
+<div class="cmdrow"><code class="cmd" id="cmd">npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit</code><button class="cp" data-src="cmd">העתקה</button></div>
+<p class="lbl">הפעלה: בתיקיית הפרויקט, כותבים ל-<bdi>Claude Code</bdi></p>
+<div class="cmdrow"><code class="cmd" id="run">security audit this codebase</code><button class="cp" data-src="run">העתקה</button></div>
+<ul class="know">
+<li><b>1</b><span>הריצו יותר מפעם אחת. לפי <bdi>Cloudflare</bdi>, בריצות הבדיקה שלהם ריצה אחת מצאה בערך חצי ממה שריצות חוזרות מצאו בסך הכל.</span></li>
+<li><b>2</b><span>הוא כבד: מפעיל כמה סוכנים במקביל, ושורף הרבה טוקנים.</span></li>
+<li><b>3</b><span>הדוח נשמר מחוץ לפרויקט, בתיקייה <bdi dir="ltr">~/security-audit-skill/</bdi> ושם הפרויקט.</span></li>
+</ul>
+</div>
+</section>
+
+<div class="end"><p>זה לא מחליף בודק אבטחה. <span class="r">זה כן תופס את הדלתות שהכי נפוץ לשכוח.</span></p>
+<p>שמרו את הדף לפני ההשקה הבאה, ושלחו למישהו שבנה אפליקציה בסופ"ש.</p></div>
+<div data-signup-here></div>
+<footer class="sign">גל · <bdi>vaknin.ai</bdi></footer>
+</div>
+<script>
+(()=>{const KEY="manul-checks-v1";let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const its=[...document.querySelectorAll(".it")],doors=[...document.querySelectorAll(".door")],bar=document.getElementById("bar"),mt=document.getElementById("mtxt");
+function paint(){let n=0;its.forEach(it=>{const d=!!done[it.dataset.k];it.classList.toggle("done",d);it.querySelector(".dot").setAttribute("aria-pressed",d);n+=d});
+ doors.forEach(dr=>{const a=+dr.dataset.from,b=+dr.dataset.to;let c=0;for(let k=a;k<=b;k++)c+=!!done[k];dr.querySelector(".cnt b").textContent=c;dr.classList.toggle("all",c===b-a+1)});
+ bar.firstElementChild.style.width=(n/20*100)+"%";bar.classList.toggle("full",n===20);
+ mt.textContent=n===20?"כל 20 נעולות 🔒":n+" מתוך 20 נעולות"}
+its.forEach(it=>{it.querySelector(".dot").onclick=()=>{done[it.dataset.k]=!done[it.dataset.k];try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}paint()};
+ const tt=it.querySelector(".tt");tt.onclick=()=>{const o=it.classList.toggle("open");tt.setAttribute("aria-expanded",o)}});
+doors.forEach(dr=>{const h=dr.querySelector(".dh");h.onclick=()=>{const o=dr.classList.toggle("open");h.setAttribute("aria-expanded",o)}});
+document.getElementById("reset").onclick=()=>{done={};try{localStorage.removeItem(KEY)}catch(e){}paint()};paint();
+document.querySelectorAll("[data-src]").forEach(b=>{const L=b.textContent;b.onclick=async()=>{const el=document.getElementById(b.dataset.src);const c=el.textContent;let ok=true;
+ try{await navigator.clipboard.writeText(c)}catch(e){ok=false;if(el.id==="ptext")open();const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r)}
+ b.textContent=ok?"הועתק":"סומן, העתיקו ידנית";b.classList.toggle("ok",ok);setTimeout(()=>{b.textContent=L;b.classList.remove("ok")},1600)}});
+const pb=document.getElementById("pbox"),u=document.getElementById("unf");function open(){pb.classList.add("open");u.textContent="לקפל";u.setAttribute("aria-expanded",true)}
+u.onclick=()=>{if(pb.classList.contains("open")){pb.classList.remove("open");u.textContent="לקרוא אותו קודם";u.setAttribute("aria-expanded",false)}else open()};})();
+</script>
+<script src="../_shared/signup.js" defer></script>
+</body></html>
