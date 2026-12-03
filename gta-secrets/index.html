@@ -342,6 +342,10 @@ const CATNAME = Object.fromEntries(CATS.map(c => [c.id, c.he]));
 const TOTAL = ITEMS.length;
 const SECRETS_N = ITEMS.filter(s => !s.tags.includes('setting')).length;
 const IG = 'https://ig.me/m/vaknin.ai';
+/* private counter: aggregated counts only, no cookies, no ids. Failure or offline = simply not counted. */
+const CNT = 'https://gta-counter.thefutbolistacloset.workers.dev/e';
+function ping(ev) { try { if (navigator.sendBeacon) navigator.sendBeacon(CNT, ev); } catch (e) { /* not counted */ } }
+function pingOnce(ev) { let seen = false; try { seen = !!sessionStorage.getItem('cnt.' + ev); sessionStorage.setItem('cnt.' + ev, '1'); } catch (e) { /* storage blocked */ } if (!seen) ping(ev); }
 const KEY = 'gta6guide.v1';
 
 const ORDER = ['south', 'east', 'west', 'north', 'l1', 'r1', 'l2', 'r2', 'l3', 'r3', 'lstick', 'rstick', 'dup', 'ddown', 'dleft', 'dright', 'menu'];
@@ -965,7 +969,7 @@ function startQuiz(n, seed, p, challenge) {
   UI.linkShown = false;
 }
 function finishQuiz() {
-  const Q = UI.quiz; Q.done = true; Q.secs = Math.max(1, Math.round((Date.now() - Q.t0) / 1000));
+  const Q = UI.quiz; if (!Q.done) ping('p2_quiz_done'); Q.done = true; Q.secs = Math.max(1, Math.round((Date.now() - Q.t0) / 1000));
   Q.correct = Q.qs.filter((q, i) => Q.ans[i] === q.answer).length;
   Q.total = Q.qs.length;
   Q.score = Math.round(Q.correct / Q.total * 100);
@@ -1034,8 +1038,8 @@ function vMe() {
   h += '<h2 class="sec-h">הגדרות</h2><div class="stack"><div class="seg" role="group" aria-label="פלטפורמה"><button data-act="plat" data-p="ps5" aria-pressed="' + (p === 'ps5') + '">' + B('PS5') + '</button><button data-act="plat" data-p="xbox" aria-pressed="' + (p === 'xbox') + '">' + B('Xbox') + '</button></div>' +
     '<button class="sw" role="switch" aria-checked="' + S.spoilers + '" data-act="spoil"><span><b>הסתרת ספוילרים</b><br><span class="muted small">סודות עם ספוילר על העלילה מוסתרים עד שתכבו</span></span><span class="knob" aria-hidden="true"></span></button></div>';
   h += '<h2 class="sec-h">הנתונים שלכם</h2><p class="muted small" style="margin-bottom:10px">הכול נשמר בדפדפן במכשיר הזה בלבד.' + (memOnly ? ' האחסון בדפדפן חסום, ההתקדמות תישמר רק עד הסגירה. ייצוא קובץ שומר אותה.' : '') + '</p><div class="two-btn"><button class="btn" data-act="export"><span>ייצוא לקובץ</span></button><button class="btn" data-act="import"><span>ייבוא מקובץ</span></button></div><input type="file" id="impfile" accept="application/json,.json" class="sr" tabindex="-1" aria-hidden="true">';
-  h += '<h2 class="sec-h">חלק 1</h2><div class="card"><p><b>מעקב המשימות של ' + B('GTA 6') + '</b></p><p class="muted small" style="margin:6px 0 12px">הכלי מהסרטון הקודם: מסמנים משימות, פרקים ויעדים ורואים כמה נשאר עד 100%.</p><a class="btn block" href="../gta/"><span>למעקב של חלק 1</span></a></div>';
-  h += '<div class="stack" style="margin-top:22px"><a class="btn pri" href="' + IG + '" target="_blank" rel="noopener"><span>מצאתם טעות? שלחו לי</span></a><a class="btn" href="' + IG + '" target="_blank" rel="noopener"><span>מה לבנות בחלק 3?</span></a><button class="btn" data-act="reset"><span>איפוס כל ההתקדמות</span></button></div>';
+  h += '<h2 class="sec-h">חלק 1</h2><div class="card"><p><b>מעקב המשימות של ' + B('GTA 6') + '</b></p><p class="muted small" style="margin:6px 0 12px">הכלי מהסרטון הקודם: מסמנים משימות, פרקים ויעדים ורואים כמה נשאר עד 100%.</p><a class="btn block" href="../gta/" data-ping="p2_to_p1"><span>למעקב של חלק 1</span></a></div>';
+  h += '<div class="stack" style="margin-top:22px"><a class="btn pri" href="' + IG + '" target="_blank" rel="noopener"><span>מצאתם טעות? שלחו לי</span></a><a class="btn" href="' + IG + '" target="_blank" rel="noopener" data-ping="p2_part3"><span>מה לבנות בחלק 3?</span></a><button class="btn" data-act="reset"><span>איפוס כל ההתקדמות</span></button></div>';
   return h + '<p class="foot">מדריך מעריצים לא רשמי · vaknin.ai</p></div>';
 }
 
@@ -1166,6 +1170,7 @@ function setTried(id, val) {
 function refreshGuideList() { const g = $('#glist'); if (g) g.innerHTML = guideListHTML(); }
 async function shareLink() {
   const url = challengeURL(), Q = UI.quiz;
+  ping('p2_challenge_sent');
   UI.linkShown = true; refresh();
   const text = 'קיבלתי ' + Q.score + ' מתוך 100 במבחן GTA VI SECRET GUIDE. תנצחו אותי?';
   if (navigator.share) { try { await navigator.share({ title: 'GTA VI SECRET GUIDE', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
@@ -1195,8 +1200,8 @@ function act(a, el) {
     case 'qretry': { const Q = UI.quiz; startQuiz(Q.n, Math.floor(Math.random() * 2147483646) + 1, plat(), null); render(false); break; }
     case 'qlink': shareLink(); break;
     case 'qcard': UI.screen = 'me'; render(false); { const c = $('#sharecv'); if (c) c.scrollIntoView({ block: 'center' }); } break;
-    case 'sharecard': shareCard(false); break;
-    case 'dlcard': shareCard(true); break;
+    case 'sharecard': shareCard(false).then(r => { if (r !== 'aborted') ping('p2_share'); }); break;
+    case 'dlcard': shareCard(true).then(() => ping('p2_share')); break;
     case 'export': download(new Blob([exportState()], { type: 'application/json' }), 'gta6-guide-backup-' + isoToday() + '.json'); toast('הגיבוי ירד למכשיר'); break;
     case 'import': { const f = $('#impfile'); if (f) f.click(); break; }
     case 'reset': if (confirm('למחוק את כל ההתקדמות, ההישגים והמועדפים?')) { const keep = { onboarded: S.onboarded, platform: S.platform, story: S.story, spoilers: S.spoilers }; S = Object.assign(DEF(), keep); save(); render(false); toast('ההתקדמות אופסה'); } break;
@@ -1209,7 +1214,7 @@ function act(a, el) {
     case 'obdone': { const o = UI.obTmp; S.platform = o.platform || 'ps5'; S.story = o.story; S.spoilers = o.spoilers; S.onboarded = true; save(); UI.screen = UI.challenge ? 'quiz' : 'home'; render(false); break; }
   }
 }
-document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el) act(el.dataset.act, el); });
+document.addEventListener('click', e => { const pg = e.target.closest('a[data-ping]'); if (pg) ping(pg.dataset.ping); const el = e.target.closest('[data-act]'); if (el) act(el.dataset.act, el); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { const r = $('#rankup'); if (r) { r.remove(); return; } if (UI.sheet) closeSheet(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('g[data-act]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); return; }
@@ -1241,6 +1246,7 @@ function init() {
   S = load();
   $('#root').innerHTML = '<nav class="nav" id="nav" aria-label="ניווט ראשי"></nav><main class="main" id="view"></main><div id="layer"></div><div id="toast" aria-live="polite"></div>';
   UI.challenge = parseChallenge();
+  pingOnce('p2_open'); if (UI.challenge) pingOnce('p2_challenge_open');
   if (UI.challenge && S.onboarded) UI.screen = 'quiz';
   render(false);
 }

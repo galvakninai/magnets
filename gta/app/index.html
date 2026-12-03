@@ -351,7 +351,7 @@
   <section class="card part2" aria-label="חלק 2">
     <h2 class="card-title"><small>חלק 2</small><bdi dir="ltr">GTA VI SECRET GUIDE</bdi></h2>
     <p>סודות, קיצורי דרך ושילובי כפתורים ב-<bdi>GTA 6</bdi>, עם שלט לחיץ ומבחן.</p>
-    <a class="btn" href="../../gta-secrets/">לפתוח את חלק 2</a>
+    <a class="btn" href="../../gta-secrets/" data-ping="p1_to_p2">לפתוח את חלק 2</a>
   </section>
 </main>
 
@@ -1560,6 +1560,16 @@ const DATA = {
   if (/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance/.test(navigator.userAgent) && !igClosed) { const bar = $('igBar'); document.body.prepend(bar); bar.hidden = false; }
   $('igClose').addEventListener('click', () => { $('igBar').hidden = true; try { sessionStorage.setItem('igClosed', '1'); } catch {} });
   render();
+})();
+</script>
+<script>
+/* private counter: aggregated counts only, no cookies, no ids. Offline or failure = simply not counted. */
+(() => {
+  const CNT = 'https://gta-counter.thefutbolistacloset.workers.dev/e';
+  const ping = ev => { try { if (navigator.sendBeacon) navigator.sendBeacon(CNT, ev); } catch (e) {} };
+  let seen = false; try { seen = !!sessionStorage.getItem('cnt.p1_open'); sessionStorage.setItem('cnt.p1_open', '1'); } catch (e) {}
+  if (!seen) ping('p1_open');
+  document.addEventListener('click', e => { const a = e.target.closest('a[data-ping]'); if (a) ping(a.dataset.ping); });
 })();
 </script>
 </body>
