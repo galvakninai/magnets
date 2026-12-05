@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>wacrm: שווה או שיווק? הדוח המלא</title>
+<meta name="description" content="6 בדיקות ל-wacrm, CRM חינמי לוואטסאפ: מי מאחוריו, אבטחה, עלות, חי או מת, רשמי, הקמה. עם המקורות.">
+<style>
+@font-face{font-family:A;src:url(Assistant.ttf);font-weight:200 800}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{color:var(--ink);font:500 17px/1.55 A,sans-serif;direction:rtl;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.w{max-width:640px;margin:0 auto;padding:0 16px 56px}
+a{color:inherit;text-underline-offset:3px}
+bdi{unicode-bidi:isolate}
+header{padding:34px 0 18px}
+.kick{font:700 14px/1.3 A;color:var(--mut)}
+h1{font:800 36px/1.1 A;margin:10px 0 8px}
+.lede{font:500 18px/1.5 A;color:var(--mut)}
+h2{font:800 22px/1.2 A;margin:34px 0 10px}
+.hero{border-radius:24px;padding:22px 20px}
+.hr{display:flex;align-items:center;gap:18px}
+.rw{position:relative;width:112px;height:112px;flex:none}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}
+.rf{stroke-linecap:round;stroke-dashoffset:326.7;animation:fill 1.6s cubic-bezier(.2,.8,.2,1) .3s forwards}
+@keyframes fill{to{stroke-dashoffset:163.4}}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 42px/1 A}
+.sc small{font:700 13px/1 A;opacity:.65;margin-top:4px}
+.vt{flex:1;min-width:0}
+.stamp{font:800 30px/1.05 A}
+.strip{display:flex;gap:6px;margin-top:14px}
+.strip i{flex:1;height:9px;border-radius:5px}
+.strip .g,.row.g .dot{background:var(--g)}.strip .y,.row.y .dot{background:var(--y)}.strip .r,.row.r .dot{background:var(--r)}
+.but{margin-top:18px;font:600 17px/1.55 A}
+.but em{font-style:normal;font-weight:800;color:var(--hot)}
+.cl{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--hair)}
+.cl:last-child{border:0}
+.x{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 15px A;color:#fff}
+.x.no{background:var(--r)}.x.ok{background:var(--g)}
+.hint{color:var(--mut);font-size:15px;margin:-4px 0 10px}
+.row{border-radius:18px;margin-top:10px;overflow:hidden}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:14px auto 1fr 18px;grid-template-areas:"d n u c" "d l l c";column-gap:10px;row-gap:2px;align-items:center;padding:16px 16px}
+.row summary::-webkit-details-marker{display:none}
+.dot{grid-area:d;width:14px;height:14px;border-radius:50%;align-self:start;margin-top:6px}
+.nm{grid-area:n;font:800 18px/1.3 A}
+.num{grid-area:u;font:800 22px/1 A;text-align:left;direction:ltr}
+.row.r .num{color:var(--r)}
+.ln{grid-area:l;font:500 15.5px/1.45 A;color:var(--mut)}
+.chev{grid-area:c;width:10px;height:10px;border-left:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .2s;justify-self:center}
+.row[open] .chev{transform:rotate(135deg)}
+.body{padding:0 16px 16px}
+.why{padding:12px 14px;border-radius:12px;font-size:15.5px}
+.body ul{margin:12px 18px 0 0;font-size:15.5px}
+.body li{margin:6px 0}
+.body p+p{margin-top:8px}
+.src{margin-top:12px;font-size:13.5px;color:var(--mut);line-height:1.9}
+.bars{margin-top:14px}
+.br{display:grid;grid-template-columns:96px 1fr 62px;align-items:center;gap:10px;margin:9px 0}
+.bl{font:600 13.5px/1.25 A;color:var(--mut)}
+.bt{position:relative;height:16px;border-radius:8px;background:var(--track)}
+.bt::after{content:"";position:absolute;top:-5px;bottom:-5px;left:25%;border-left:2px dashed var(--mut)}
+.bt i{display:block;height:100%;border-radius:8px;background:var(--mut);transform-origin:right;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+.br.hot .bt i{background:var(--r)}.br.alt .bt i{background:var(--ink)}
+.br b{font:800 16px A;direction:ltr;text-align:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.thr{position:relative;margin:0 106px 0 72px;height:16px}
+.thr span{position:absolute;right:75%;transform:translateX(50%);font:700 12px A;color:var(--mut);white-space:nowrap;border-top:2px dashed var(--mut);padding-top:2px}
+.vn{font-size:13.5px;color:var(--mut);margin-top:6px}
+.map{margin-top:14px;text-align:center}
+.hub{display:inline-block;font:800 17px A;padding:10px 18px;border-radius:12px;background:var(--ink);color:var(--bg)}
+.nodes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;position:relative}
+.nodes span{font:700 14px A;padding:9px 6px;border-radius:10px;border:1.5px solid var(--ink)}
+.nodes .pv{border-style:dashed;color:var(--mut);border-color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.chips span{font:700 13px A;padding:6px 10px;border-radius:999px;background:var(--track)}
+.math summary{grid-template-columns:1fr 18px;grid-template-areas:"n c"}
+.math .body{font-size:15.5px}
+.todo ol{margin-right:20px}
+.todo li{margin:6px 0}
+.how{margin-top:30px;font-size:14px;color:var(--mut)}
+footer{margin-top:18px;font:800 15px A}
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--hair:rgba(0,0,0,.08);--track:#ececef;--g:#34c759;--y:#ffb800;--r:#ff3b30;--hot:#ff3b30}
+.hero{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06)}
+.rt{stroke:var(--track)}.rf{stroke:#0071e3}
+.row{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.why{background:var(--bg)}
+a{color:#0066cc}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+ <div class="kick">שווה או שיווק · פרק 1 · נבדק ב-05/12/2026</div>
+ <h1>הדוח המלא על <bdi>wacrm</bdi></h1>
+ <p class="lede">CRM חינמי לוואטסאפ, בקוד פתוח. 6 בדיקות, ציון אחד.</p>
+</header>
+
+<section class="hero">
+ <div class="hr">
+  <div class="rw"><svg class="ring" viewBox="0 0 120 120" aria-label="5 מתוך 10"><circle cx="60" cy="60" r="52" class="rt"/><circle cx="60" cy="60" r="52" class="rf" style="stroke-dasharray:326.7 326.7"/></svg><div class="sc"><span>5</span><small>מתוך 10</small></div></div>
+  <div class="vt"><div class="stamp">שווה, אבל</div><div class="strip"><i class="y"></i><i class="y"></i><i class="r"></i><i class="y"></i><i class="g"></i><i class="y"></i></div></div>
+ </div>
+ <p class="but">הקוד חינם, האחסון לא: <em>16.99$ בחודש</em> אחרי המבצע, ועוד דמי <bdi>Meta</bdi> על הודעות שיווק.</p>
+</section>
+
+<section class="claims">
+ <h2>מה הבטיחו בריל</h2>
+ <div class="cl"><span class="x no">✕</span><span><b>חינם לגמרי.</b> הקוד חינם, האחסון עולה כסף.</span></div>
+ <div class="cl"><span class="x ok">✓</span><span><b>API רשמי של <bdi>Meta</bdi>.</b> נכון, בדקתי בקוד.</span></div>
+ <div class="cl"><span class="x no">✕</span><span><b>במקום מנוי של 200$.</b> החלופה בתשלום מתחילה ב-19$.</span></div>
+</section>
+
+<section>
+ <h2>6 הבדיקות</h2>
+ <p class="hint">לחיצה על שורה פותחת את הפרטים והמקורות.</p>
+ 
+<details class="row y">
+ <summary><span class="dot"></span><span class="nm">מי מאחוריו</span><span class="num"><bdi>Hostinger</bdi></span><span class="ln">המחבר עובד ב-<bdi>Hostinger</bdi>, וכפתור ההתקנה הוא קישור הפניה אליהם.</span><span class="chev" aria-hidden="true"></span></summary>
+ <div class="body">
+  <p class="why"><b>למה צהוב:</b> הקשר גלוי בפרופיל ובקובץ האבטחה, אבל לא כתוב ליד ההמלצה. קשר גלוי = צהוב. אדום רק כשאין לו שום עקבה ציבורית.</p>
+  
+  <ul><li>בפרופיל ה-<bdi>GitHub</bdi>: <bdi>Product Manager</bdi> ב-<bdi>Hostinger</bdi>.</li><li>דיווחי אבטחה נשלחים לכתובת מייל של <bdi>Hostinger</bdi> (<bdi>SECURITY.md</bdi>).</li><li>ה-README לא כותב שהמחבר עובד שם, ולא שהקישור הוא קישור הפניה.</li><li>רישיון <bdi>MIT</bdi>: מותר להשתמש, לשנות ולמכור.</li></ul>
+  <div class="src">מקורות: <a href="https://github.com/ArnasDon">פרופיל המחבר</a> · <a href="https://github.com/ArnasDon/wacrm/blob/main/.github/SECURITY.md">SECURITY.md</a> · <a href="https://github.com/ArnasDon/wacrm/blob/main/README.md">README</a></div>
+ </div>
+</details>
+<details class="row y">
+ <summary><span class="dot"></span><span class="nm">אבטחה</span><span class="num">12</span><span class="ln">פרצות מאז יולי, 2 מהן קריטיות. כולן תוקנו.</span><span class="chev" aria-hidden="true"></span></summary>
+ <div class="body">
+  <p class="why"><b>למה צהוב:</b> היו פרצות חמורות השנה, וכולן תוקנו. לא מצאתי פרצה פתוחה שנוגעת בקוד.</p>
+  
+  <ul><li><bdi>Next.js</bdi> 16.3.8 שבשימוש: 2 פרצות קריטיות ואחת חמורה מ-22/10, תוקנו ב-16.4.1. בדקתי בקוד: התנאים שהן צריכות לא קיימים בו.</li><li>שאר הממצאים בסריקה נמצאים בכלי פיתוח שהאפליקציה לא משתמשת בהם.</li><li>בדיקת קוד (בידוד נתונים והתחברות): 0 ממצאים חמורים, 2 נמוכים.</li><li>שיקוף: צהוב בהוראות ובסקריפטים, למשל <bdi>npx -y wacrm-mcp</bdi> בלי גרסה נעולה.</li></ul>
+  <div class="src">מקורות: <a href="https://github.com/ArnasDon/wacrm/security/advisories">הפרצות במאגר</a> · <a href="https://github.com/advisories/GHSA-2464-fhr4-w9xw">GHSA-2464</a> · <a href="https://github.com/advisories/GHSA-673q-mjm6-r5xr">GHSA-673q</a> · <a href="https://github.com/advisories/GHSA-p3m5-59mp-jv5r">GHSA-p3m5</a></div>
+ </div>
+</details>
+<details class="row r" open>
+ <summary><span class="dot"></span><span class="nm">עלות אמיתית</span><span class="num">16.99$</span><span class="ln">בחודש בחידוש. 2.79$ רק בתשלום מראש ל-4 שנים.</span><span class="chev" aria-hidden="true"></span></summary>
+ <div class="body">
+  <p class="why"><b>למה אדום:</b> 16.99$ הם 89% מ-19$ של <bdi>Chatwoot</bdi>. מעל 75% מהחלופה בתשלום = אדום.</p>
+  <div class="bars" role="img" aria-label="מבצע 2.79 דולר, חידוש 16.99 דולר, Chatwoot 19 דולר">
+ <div class="br"><span class="bl">מבצע, 4 שנים מראש</span><div class="bt"><i style="width:14.7%"></i></div><b>2.79$</b></div>
+ <div class="br hot"><span class="bl">חידוש</span><div class="bt"><i style="width:89.4%"></i></div><b>16.99$</b></div>
+ <div class="br alt"><span class="bl"><bdi>Chatwoot</bdi></span><div class="bt"><i style="width:100%"></i></div><b>19$</b></div>
+ <p class="vn">לחודש. הקו המקווקו: 75% מ-<bdi>Chatwoot</bdi>, סף האדום. דמי <bdi>Meta</bdi> על הודעות חלים על שתי הדרכים.</p>
+</div>
+  <ul><li><bdi>Hostinger</bdi> (הדרך שה-README ממליץ עליה): 133.92$ מראש על 48 חודשים, ואחר כך 16.99$ לחודש. אין תקופה קצרה יותר בעמוד.</li><li><bdi>Supabase</bdi> חינמי, אבל פרויקט חינמי מושהה אחרי שבוע בלי פעילות. בתשלום: מ-25$.</li><li><bdi>Chatwoot Startups</bdi>: 19$ לנציג בחודש, כולל וואטסאפ וקמפיינים בוואטסאפ.</li><li>דמי <bdi>Meta</bdi> בישראל: 0.0353$ להודעת שיווק. הודעות שירות חינם עד 1,000 בחודש.</li><li>יש גם התקנה ב-<bdi>Docker</bdi>. בדקתי את הדרך המומלצת.</li></ul>
+  <div class="src">מקורות: <a href="https://www.hostinger.com/web-apps-hosting">Hostinger</a> · <a href="https://supabase.com/pricing">Supabase</a> · <a href="https://www.chatwoot.com/pricing">Chatwoot</a> · <a href="https://www.chatwoot.com/features/campaigns">קמפיינים</a> · <a href="https://developers.facebook.com/docs/whatsapp/pricing">Meta</a></div>
+ </div>
+</details>
+<details class="row y">
+ <summary><span class="dot"></span><span class="nm">חי או מת</span><span class="num">44</span><span class="ln">ימים שעדכון אבטחה ל-<bdi>Next.js</bdi> מחכה. הקומיט האחרון: 04/12.</span><span class="chev" aria-hidden="true"></span></summary>
+ <div class="body">
+  <p class="why"><b>למה צהוב:</b> המאגר פעיל, אבל עדכון אבטחה לרכיב מרכזי מחכה יותר מ-30 יום. אדום רק אחרי חצי שנה בלי קומיט.</p>
+  
+  <ul><li>יותר מ-100 קומיטים מאז 06/09/2026.</li><li>5 עדכונים אוטומטיים מחכים לאישור, ואף אחד מהם לא מעדכן את <bdi>Next.js</bdi>.</li><li>44 ימים נכון ל-05/12/2026.</li></ul>
+  <div class="src">מקורות: <a href="https://github.com/ArnasDon/wacrm/commits/main">קומיטים</a> · <a href="https://github.com/ArnasDon/wacrm/pulls">עדכונים פתוחים</a></div>
+ </div>
+</details>
+<details class="row g">
+ <summary><span class="dot"></span><span class="nm">רשמי או עוקף</span><span class="num">API</span><span class="ln">עובד דרך ה-API הרשמי של <bdi>Meta</bdi>.</span><span class="chev" aria-hidden="true"></span></summary>
+ <div class="body">
+  <p class="why"><b>למה ירוק:</b> חיבור רשמי = ירוק. ספריות לא רשמיות שמתחזות לוואטסאפ היו אדום, כי הן מסכנות את המספר בחסימה.</p>
+  
+  <ul><li><bdi>WhatsApp Cloud API</bdi>, עם אימות חתימה על ההודעות שנכנסות.</li><li>אין בקוד <bdi>Baileys</bdi> או <bdi>whatsapp-web.js</bdi>.</li></ul>
+  <div class="src">מקורות: <a href="https://github.com/ArnasDon/wacrm">קוד המאגר</a></div>
+ </div>
+</details>
+<details class="row y">
+ <summary><span class="dot"></span><span class="nm">קושי הקמה</span><span class="num">3</span><span class="ln">חשבונות לפתוח, ועוד 7 הגדרות ידניות.</span><span class="chev" aria-hidden="true"></span></summary>
+ <div class="body">
+  <p class="why"><b>למה צהוב:</b> סופרים חשבונות חוץ מהספק עצמו. 2 עד 4 חשבונות עם מדריך כתוב = צהוב.</p>
+  <div class="map" role="img" aria-label="wacrm מחובר ל-Hostinger, GitHub, Supabase ו-Meta">
+ <div class="hub"><bdi>wacrm</bdi></div>
+ <div class="nodes"><span>1 · <bdi>Hostinger</bdi></span><span>2 · <bdi>GitHub</bdi></span><span>3 · <bdi>Supabase</bdi></span><span class="pv"><bdi>Meta</bdi> · הספק, לא נספר</span></div>
+ <div class="chips"><span>7 משתני סביבה</span><span>webhook ב-<bdi>Meta</bdi></span><span>cron</span></div>
+</div>
+  <ul><li>ב-README יש "גרסת 60 שניות" של 4 צעדים.</li><li>המדריך הרשמי: 9 חלקים, אחרי 3 מדריכים קודמים. אין בו הערכת זמן.</li></ul>
+  <div class="src">מקורות: <a href="https://github.com/ArnasDon/wacrm/blob/main/README.md">README</a> · <a href="https://wacrm.tech/docs/deployment-hostinger">מדריך ההתקנה</a></div>
+ </div>
+</details>
+</section>
+
+<details class="row math">
+ <summary><span class="nm">איך יצא 5 מתוך 10</span><span class="chev" aria-hidden="true"></span></summary>
+ <div class="body"><p>ירוק = 2 נקודות, צהוב = 1, אדום = 0. ירוק אחד, 4 צהובים ואדום אחד = 6 מתוך 12, כלומר 5 מתוך 10.</p>
+ <p>הפסיקה נקבעת בכללים: "שיווק" = אדום באבטחה או ברשמי, או 2 אדומים. "שווה" = אפס אדומים ולכל היותר צהוב אחד. כל השאר: "שווה, אבל".</p></div>
+</details>
+
+<section class="todo">
+ <h2>אם בכל זאת מתקינים</h2>
+ <ol><li>בדקו את מחיר החידוש לפני שאתם משלמים.</li><li>הכניסו לתקציב את דמי <bdi>Meta</bdi> על הודעות שיווק.</li><li><bdi>Supabase</bdi> החינמי מושהה אחרי שבוע בלי פעילות.</li><li>עדכנו את <bdi>Next.js</bdi> לגרסה 16.4.1 ומעלה.</li></ol>
+</section>
+
+<p class="how">נבדק בקריאה בלבד ב-05/12/2026: הקוד, קובץ התלויות, הפרצות ועמודי המחירים. שום דבר לא הותקן. מספרים משתנים, והדף הזה יתעדכן.</p>
+<div data-signup-here></div>
+<footer>גל · vaknin.ai</footer>
+</div>
+<script src="../_shared/signup.js" defer></script>
+</body>
+</html>
