@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13 סקילים ליוצרי תוכן ב-Claude · שווה או שיווק</title>
+<meta name="theme-color" content="#ffffff">
+<style>
+@font-face{font-family:A;src:url(Assistant.ttf);font-weight:200 800;font-display:swap}
+@font-face{font-family:R;src:url(Rubik-Bold.ttf);font-weight:700;font-display:swap}
+:root{--ink:#141210;--mut:#8a857d;--kick:#a8a39b;--hair:#efede9;--soft:#f6f5f2;--txt:#45413b;
+--g:#2fae5e;--gt:#13733b;--sh:0 14px 36px rgba(20,18,16,.09),0 2px 6px rgba(20,18,16,.05)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font:500 17px/1.55 A,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{padding:0 20px;max-width:560px;margin:0 auto}
+.hero{position:relative;max-width:560px;margin:0 auto}
+.top{position:absolute;inset:0 0 auto 0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;color:#fff}
+.top b{font-weight:800;font-size:17px}
+.top span{font-weight:600;font-size:15px;opacity:.85}
+.photo{height:470px;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0) 22%),#2a2420 url(gal.jpg) center 18%/cover;border-radius:0 0 28px 28px}
+.lift{margin-top:-96px;position:relative;padding:0 20px}
+.card{background:#fff;border:1px solid var(--hair);border-radius:22px;box-shadow:var(--sh);padding:18px}
+.kick{font-weight:700;font-size:14px;color:var(--kick)}
+.ct{font-weight:800;font-size:21px;line-height:1.2;margin-top:2px}
+.cb{font-size:16px;color:var(--txt);margin-top:4px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--g) 0 90%,var(--hair) 90% 100%);display:grid;place-items:center}
+.ring i{width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 36px A;font-style:normal}
+.of{font-weight:800;font-size:22px}
+.of small{display:block;font-weight:600;font-size:14px;color:var(--mut)}
+.stamp{display:inline-block;margin-top:10px;font:700 30px/1 R,A;color:var(--gt);border:3px solid var(--gt);outline:2px solid var(--gt);outline-offset:3px;border-radius:8px;padding:6px 14px 8px;transform:rotate(-5deg)}
+h1{font-weight:800;font-size:42px;line-height:1.04;letter-spacing:-.01em;margin-top:26px}
+.lede{margin-top:12px;font-size:18px;color:var(--txt)}
+.btns{display:grid;gap:10px;margin-top:20px}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:14px;font:800 17px A;padding:14px;border:0;cursor:pointer}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.gh{background:var(--soft);color:var(--ink)}
+.has{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.has div{background:var(--soft);border-radius:16px;padding:12px 10px;text-align:center}
+.has b{display:block;font-weight:800;font-size:22px;line-height:1.1}
+.has span{font-size:14px;color:var(--txt);line-height:1.3;display:block;margin-top:4px}
+.sec{padding:40px 20px 0;max-width:560px;margin:0 auto}
+h2{font-weight:800;font-size:28px;line-height:1.15}
+.sub{color:var(--mut);font-size:16px;margin-top:4px}
+.warn{margin-top:16px;background:var(--soft);border-radius:18px;padding:14px 16px;font-size:16px;color:#2b2824}
+.warn b{font-weight:800;color:var(--ink)}
+.req{margin-top:10px;display:grid;gap:8px}
+.req p{font-size:16px;color:var(--txt);padding-right:18px;position:relative}
+.req p:before{content:"";position:absolute;right:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.steps{margin-top:16px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px}
+.rail{background:#fff;border:1px solid var(--hair);border-radius:999px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0;align-self:start;position:sticky;top:12px}
+.d{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2.5px #d9d6d1;transition:background .2s,box-shadow .2s}
+.d.on{background:var(--ink);box-shadow:none}
+.list{display:flex;flex-direction:column;gap:12px}
+.st{cursor:pointer}
+.st .kick{display:flex;justify-content:space-between}
+.st.done .kick em{color:var(--gt)}
+.st .kick em{font-style:normal}
+.cmdw{margin-top:10px;background:var(--ink);border-radius:12px;padding:11px 13px 10px}
+.cmd{color:#f3f1ec;font:14px/1.5 ui-monospace,Menlo,monospace;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd.he{direction:rtl;text-align:right;font:700 16px/1.5 A}
+.cp{margin-top:8px;background:#2a2622;color:#f3f1ec;border:0;border-radius:9px;font:700 14px A;padding:6px 12px;cursor:pointer}
+.cp.ok{background:var(--g);color:#fff}
+.alt{margin-top:12px;font-size:15px;color:var(--txt)}
+.faq{margin-top:16px;display:grid;gap:10px}
+.faq details{background:var(--soft);border-radius:16px;padding:13px 16px}
+.faq summary{font-weight:800;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-weight:800;color:var(--mut);transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{margin-top:8px;font-size:16px;color:var(--txt)}
+code{white-space:nowrap;font:14px ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:isolate;background:#ecebe7;border-radius:5px;padding:1px 5px}
+.pr{margin-top:14px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cmdname{font:700 14px ui-monospace,Menlo,monospace;direction:ltr;color:var(--mut)}
+.pwhy{font-size:16px;color:var(--txt);margin-top:6px}
+.ptext{margin-top:10px;background:var(--soft);border-radius:14px;padding:12px 14px;font-weight:700;font-size:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.tip{margin-top:8px;font-size:15px;color:var(--mut)}
+.copy{margin-top:12px;width:100%;border:0;border-radius:14px;background:var(--ink);color:#fff;font:800 17px A;padding:13px;cursor:pointer}
+.copy.ok{background:var(--g)}
+.credit{font-size:16px;color:var(--txt);margin-top:12px}
+.credit p+p{margin-top:8px}
+.end{padding:48px 20px 20px;text-align:center;max-width:560px;margin:0 auto}
+.end .line{font-weight:800;font-size:28px;line-height:1.25}
+.end .row{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.end .row i{width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.end .row i.g{background:var(--g)}
+.end .btn{margin-top:24px}
+.sign{margin-top:18px;color:var(--mut);font-weight:700;font-size:15px}
+.foot{height:40px}
+:focus-visible{outline:3px solid rgba(47,174,94,.5);outline-offset:2px}
+</style></head><body>
+
+<header class="hero">
+ <div class="top"><b>שווה או שיווק</b><span>פרק 2</span></div>
+ <div class="photo" role="img" aria-label="גל, מתוך הסרטון"></div>
+ <div class="lift">
+  <div class="card score"><div class="ring" aria-hidden="true"><i>9</i></div>
+   <div><div class="of">9 מתוך 10<small>הציון שלי, אחרי 6 בדיקות</small></div><span class="stamp">שווה</span></div></div>
+  <h1>13 סקילים ליוצרי תוכן ב-Claude</h1>
+  <p class="lede">החבילה של Jake Schincariol, עם התיקון שלי לעברית. מדריך התקנה ו-5 פרומפטים להתחלה. הם כותבים, אתם מפרסמים.</p>
+  <div class="btns">
+   <a class="btn pri" href="13%20%D7%A1%D7%A7%D7%99%D7%9C%D7%99%D7%9D%20%D7%9C%D7%99%D7%95%D7%A6%D7%A8%D7%99%20%D7%AA%D7%95%D7%9B%D7%9F%20%D7%91-Claude.zip" download>להורדת החבילה</a>
+   <a class="btn gh" href="#install">איך מתקינים</a>
+  </div>
+  <div class="has">
+   <div><b>13</b><span>סקילים לאינסטגרם</span></div>
+   <div><b>עברית</b><span>כלי הדירוג מתוקנים</span></div>
+   <div><b>5</b><span>פרומפטים להתחלה</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="sec" id="install">
+ <h2>מתקינים</h2><p class="sub">ארבעה צעדים. אפשר לסמן כל צעד שעשיתם.</p>
+ <div class="warn"><b>רק ב-Claude Code התיקון לעברית עובד.</b> התיקון יושב בכלי ה-Python שבחבילה, ו-Claude Code הוא זה שמריץ אותם. בצ'אט רגיל אפשר להדביק קובץ SKILL.md אחד והוא יעבוד, אבל בלי הכלים, ולכן גם בלי התיקון.</div>
+ <div class="req">
+  <p>Claude Code עובד במסגרת מנוי Claude Pro ומעלה, בכפוף למגבלות המנוי.</p>
+  <p>הכלים רצים ב-python3 על המחשב שלכם, בלי רשת ובלי חבילות נוספות.</p>
+  <p><b>את הקישור של GitHub לא מתקינים.</b> הוא מתקין את הגרסה המקורית, בלי התיקון לעברית.</p>
+ </div>
+ <div class="steps"><div class="rail" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span></div>
+  <div class="list">
+   <div class="card st" data-k="1"><div class="kick"><span>שלב 1 מתוך 4</span><em></em></div><div class="ct">פותחים את ה-ZIP</div><div class="cb">מקבלים תיקייה אחת: <code>13-skills-claude-he</code></div></div>
+   <div class="card st" data-k="2"><div class="kick"><span>שלב 2 מתוך 4</span><em></em></div><div class="ct">מבקשים מ-Claude Code להתקין</div><div class="cb">כותבים את המשפט הזה, גוררים את התיקייה לחלון ושולחים:</div>
+    <div class="cmdw"><div class="cmd he">תתקין את הסקילים מהתיקייה הזאת אל <bdi dir="ltr">~/.claude/skills</bdi></div><button class="cp">להעתקה</button></div>
+    <p class="alt">מעדיפים לעשות את זה לבד? בטרמינל, מתוך התיקייה:</p>
+    <div class="cmdw"><div class="cmd">mkdir -p ~/.claude/skills &amp;&amp; cp -r skills/ig-* ~/.claude/skills/</div><button class="cp">להעתקה</button></div></div>
+   <div class="card st" data-k="3"><div class="kick"><span>שלב 3 מתוך 4</span><em></em></div><div class="ct">בודקים</div><div class="cb">ב-Claude Code כותבים <code>/ig-reel</code> ובודקים שהוא מופיע. לא מופיע? סוגרים ופותחים מחדש.</div></div>
+   <div class="card st" data-k="4"><div class="kick"><span>שלב 4 מתוך 4</span><em></em></div><div class="ct">מלמדים אותו איך אתם מדברים</div><div class="cb">פרומפט 1 למטה כותב את <code>voice.md</code>, הקובץ שכל הסקילים קוראים לפני שהם כותבים. לכן מתחילים ממנו.</div></div>
+  </div></div>
+ <div class="faq">
+  <details><summary>ה-Mac מבקש להתקין Command Line Tools</summary><p>מאשרים. כך מגיע python3, והכלים צריכים אותו.</p></details>
+  <details><summary><span><code>/ig-reel</code> לא מופיע גם אחרי פתיחה מחדש</span></summary><p>בודקים שהתיקיות <code>ig-reel</code>, <code>ig-caption</code> וכו' יושבות ישר בתוך <code>~/.claude/skills</code>, ולא בתוך תיקייה נוספת.</p></details>
+  <details><summary>הוק בעברית מקבל ציון נמוך מאוד</summary><p>בודקים שההתקנה הגיעה מה-ZIP הזה ולא מ-GitHub. מה בדיוק תוקן כתוב בקובץ <code>CHANGES-he.md</code> שבתיקייה.</p></details>
+ </div>
+</section>
+
+<section class="sec" id="prompts">
+ <h2>5 פרומפטים להתחלה</h2><p class="sub">מעתיקים ל-Claude Code, מחליפים את מה שבסוגריים המרובעים, ושולחים. כדאי לפי הסדר.</p>
+
+ <div class="card pr"><div class="ph"><span class="kick">פרומפט 1 מתוך 5 · הקול שלכם</span></div>
+  <p class="pwhy">כל הסקילים קוראים את הקובץ הזה לפני שהם כותבים. בלעדיו תקבלו תסריטים שלא נשמעים כמוכם.</p>
+  <div class="ptext">תכתוב לי voice.md מהדוגמאות האלה ותשמור אותו ב-<bdi dir="ltr">~/.claude/instagram/voice.md</bdi>:
+[מדביקים 3 תסריטים או קפשנים שלכם שהכי נשמעים כמוכם]</div><button class="copy">להעתקה</button></div>
+
+ <div class="card pr"><div class="ph"><span class="kick">פרומפט 2 מתוך 5 · ריל מרעיון</span><span class="cmdname">/ig-reel</span></div>
+  <p class="pwhy">הסקיל צריך דבר אחד אמיתי וספציפי. ההוקים מדורגים בכלי, ובעברית זה עובד בזכות התיקון.</p>
+  <div class="ptext"><bdi dir="ltr">/ig-reel</bdi> רעיון לריל: [מה קרה, למי, ומה זה עלה או הכניס].
+תן לי 3 הוקים בעברית, תדרג אותם, ותכתוב תסריט עם טבלת ביטים.</div>
+  <p class="tip">טיפ: הכלי מתזמן לפי 165 מילים לדקה. מדברים לאט יותר? תוסיפו "הקצב שלי הוא [מספר] מילים לדקה".</p><button class="copy">להעתקה</button></div>
+
+ <div class="card pr"><div class="ph"><span class="kick">פרומפט 3 מתוך 5 · קפשן</span><span class="cmdname">/ig-caption</span></div>
+  <p class="pwhy">הכלי מראה בדיוק מה ייראה בפיד לפני ה"עוד", ובודק את הבקשה לפעולה ואת ההאשטגים, גם בעברית.</p>
+  <div class="ptext"><bdi dir="ltr">/ig-caption</bdi> תכתוב קפשן לריל הזה: [מדביקים את התסריט].
+הבקשה לפעולה: [למשל, להגיב מילה בתגובות].</div><button class="copy">להעתקה</button></div>
+
+ <div class="card pr"><div class="ph"><span class="kick">פרומפט 4 מתוך 5 · תוכנית לשבוע</span><span class="cmdname">/ig-plan</span></div>
+  <p class="pwhy">אם עוד אין לו קבצים עליכם, אלה ארבעת הדברים שהוא ישאל עליהם. עדיף לתת אותם מראש.</p>
+  <div class="ptext"><bdi dir="ltr">/ig-plan</bdi> תבנה לי את השבוע.
+מה אני מציע ולמי: [...]
+3-4 הנושאים שלי: [...]
+מה קרה השבוע: [שיחה עם לקוח, מספר, טעות, משהו שבניתי]
+10 חשבונות שכדאי שיראו אותי: [...]</div><button class="copy">להעתקה</button></div>
+
+ <div class="card pr"><div class="ph"><span class="kick">פרומפט 5 מתוך 5 · ציון לפרופיל</span><span class="cmdname">/ig-profile</span></div>
+  <p class="pwhy">ציון מתוך 100 לפי 12 סעיפים, ואז ניסוח מחדש של מה שמוריד נקודות, מהחשוב לפחות חשוב. הוא לא מתחבר לאינסטגרם, אז מצרפים צילום מסך.</p>
+  <div class="ptext"><bdi dir="ltr">/ig-profile</bdi> [מצרפים צילום מסך של ראש הפרופיל ושתי השורות הראשונות בגריד]
+תן ציון ותנסח מחדש את מה שמוריד נקודות.</div><button class="copy">להעתקה</button></div>
+</section>
+
+<section class="sec">
+ <h2>קרדיט ורישיון</h2>
+ <div class="credit">
+  <p><b>הסקילים:</b> Jake Schincariol (<a href="https://github.com/Jakeschincariol/instagram-agent-skill" rel="noopener">הקוד המקורי ב-GitHub</a>, קומיט <code>d03c56b</code>), ברישיון MIT. קובץ <code>LICENSE</code> המקורי נמצא בתיקייה כמו שהוא.</p>
+  <p><b>התיקון לעברית:</b> vaknin.ai, דצמבר 2026, באותו רישיון MIT. הפירוט המלא, כולל המגבלות, בקובץ <code>CHANGES-he.md</code> שבתיקייה.</p>
+ </div>
+</section>
+
+<div class="end">
+ <p class="line">השיווק מוכר.<br>התוצאות קובעות.</p>
+ <div class="row" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="g"></i></div>
+ <a class="btn pri" href="13%20%D7%A1%D7%A7%D7%99%D7%9C%D7%99%D7%9D%20%D7%9C%D7%99%D7%95%D7%A6%D7%A8%D7%99%20%D7%AA%D7%95%D7%9B%D7%9F%20%D7%91-Claude.zip" download>להורדת החבילה</a>
+ <div data-signup-here></div>
+ <p class="sign">גל · vaknin.ai</p>
+</div>
+<div class="foot"></div>
+
+<script>
+(function(){
+ function copy(text,btn,label){
+  var done=function(){btn.classList.add('ok');btn.textContent='הועתק';setTimeout(function(){btn.classList.remove('ok');btn.textContent=label},1600)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,function(){fallback(text);done()})}else{fallback(text);done()}
+ }
+ function fallback(text){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t)}
+ document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();copy(b.previousElementSibling.textContent,b,'להעתקה')})});
+ document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var p=b.parentElement.querySelector('.ptext');copy(p.textContent,b,'להעתקה')})});
+ var KEY='shave-ep2-steps',st=[].slice.call(document.querySelectorAll('.st')),dots=[].slice.call(document.querySelectorAll('.rail .d'));
+ var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ function paint(){st.forEach(function(c,i){var on=!!saved[c.dataset.k];c.classList.toggle('done',on);c.querySelector('em').textContent=on?'עשיתי':'';if(dots[i])dots[i].classList.toggle('on',on)})}
+ st.forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('button,a,code'))return;saved[c.dataset.k]=!saved[c.dataset.k];try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}paint()})});
+ paint();
+})();
+</script>
+<script src="../_shared/signup.js" defer></script>
+</body></html>
