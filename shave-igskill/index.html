@@ -88,7 +88,21 @@ code{white-space:nowrap;font:14px ui-monospace,Menlo,monospace;direction:ltr;uni
 .sign{margin-top:18px;color:var(--mut);font-weight:700;font-size:15px}
 .foot{height:40px}
 :focus-visible{outline:3px solid rgba(47,174,94,.5);outline-offset:2px}
-</style></head><body>
+</style><style id="vk-skin">
+/* פס ההרשמה בצבעי הדף, רק בדף הזה (08/12). השאר מגיע מ-_shared/signup.css */
+html body .vk-su .vk-bg::after{display:none}
+html body .vk-su form{-webkit-backdrop-filter:none;backdrop-filter:none}
+html body .vk-su input[type=text],html body .vk-su input[type=email]{background:#fff;border:1px solid #e3e0da;color:var(--ink)}
+html body .vk-su .vk-go:focus-visible,html body .vk-su input:focus-visible,html body .vk-su .vk-ok a:focus-visible{outline-color:var(--g)}
+html body .vk-su .vk-ok input{accent-color:var(--gt)}
+html body .vk-su .vk-in{background:#fff;border:1px solid var(--hair);box-shadow:var(--sh)}
+html body .vk-su img.vk-cut{filter:drop-shadow(0 10px 16px rgba(20,18,16,.12))}
+html body .vk-su .vk-cp b{color:var(--ink)} html body .vk-su .vk-cp span{color:var(--txt)}
+html body .vk-su form{background:var(--soft);border:1px solid var(--hair)}
+html body .vk-su .vk-go{background:var(--ink);color:#fff}
+html body .vk-su .vk-ok{color:var(--txt)} html body .vk-su .vk-msg{color:#b4232a} html body .vk-su .vk-done{color:var(--ink)}
+</style>
+</head><body>
 
 <header class="hero">
  <div class="top"><b>שווה או שיווק</b><span>פרק 2</span></div>
