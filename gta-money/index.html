@@ -641,7 +641,7 @@ const NAV = [['home', 'בית', 'home'], ['plan', 'מתכנן', 'plan'], ['measu
 const NAVMAP = { home: 'home', plan: 'plan', measure: 'measure', goals: 'goals', money: 'goals', bank: 'goals', stats: 'stats', ranks: 'stats', share: 'stats', settings: 'settings' };
 const VIEWS = Object.keys(NAVMAP);
 const route = () => { const h = (location.hash || '').replace(/^#\/?/, ''); return VIEWS.includes(h) ? h : 'home'; };
-const FOOT = '<p class="foot">כלי מעריצים לא רשמי, לא קשור ל-<bdi>Rockstar Games</bdi><br>נבנה על ידי <bdi>Vaknin.AI</bdi></p>';
+const FOOT = '<p class="foot">כסף וירטואלי בתוך המשחק בלבד, בלי ערך כספי אמיתי<br>כלי מעריצים לא רשמי, לא קשור ל-<bdi>Rockstar Games</bdi><br>נבנה על ידי <bdi>Vaknin.AI</bdi></p>';
 const chLabel = () => CH[S.chapter] || CH[1];
 const platLabel = () => (S.platform ? PLAT[S.platform] : 'ללא פלטפורמה');
 function bar() { return '<div class="bar"><div class="bar-r"><button class="gear" data-act="go" data-v="settings" aria-label="הגדרות">' + ico('gear') + '</button><span>' + chLabel() + ' · ' + esc(platLabel()) + '</span></div><b>MONEY MASTER</b></div>'; }
