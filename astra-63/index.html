@@ -1,0 +1,158 @@
+<!doctype html><html lang=he dir=rtl><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>מתי Astra עדיף על Claude, ומתי לא | vaknin.ai</title>
+<link rel="canonical" href="https://galvakninai.github.io/magnets/astra-63/">
+<meta name="description" content="מדריך בעברית: GPT-6.3 Astra של OpenAI מול Opus 5.5 ו-Fable 5.2 של Claude, לפי הטבלה שהחברה פרסמה. על איזו משימה כדאי לנסות אותו, ועל איזו לא כדאי למהר להחליף.">
+<meta property="og:title" content="מתי Astra עדיף על Claude, ומתי לא | vaknin.ai">
+<meta property="og:description" content="על איזו משימה כדאי לנסות את Astra, ועל איזו לא כדאי למהר להחליף.">
+<meta property="og:url" content="https://galvakninai.github.io/magnets/astra-63/"><meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5F5F7">
+<!-- vaknin.ai web magnet "astra-63" (12/12/2026). Built on the shared magnet landing template (design tokens and components).
+     Facts: vaknin.ai/VIDEO-QUEUE/astra-63/magnet/ (draft fact-checked). -->
+<style>@font-face{font-family:A;src:url(Assistant.ttf);font-weight:200 800}
+:root{--bg:#F5F5F7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--hair:rgba(0,0,0,.08);--fill:#f2f2f4;--blue:#0071e3;--ok:#34c759;--err:#ff3b30;
+ --cl:#D97757;--cx:#2a4dff;--sh:0 1px 2px rgba(0,0,0,.05),0 14px 36px rgba(0,0,0,.09);--shl:0 2px 4px rgba(0,0,0,.04),0 30px 70px -10px rgba(0,0,0,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{color:var(--ink);font:500 17px/1.55 A,sans-serif;direction:rtl;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
+a{color:inherit}
+bdi{white-space:nowrap}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid rgba(0,113,227,.45);outline-offset:3px;border-radius:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border:0;border-radius:16px;cursor:pointer;text-decoration:none;
+ background:var(--blue);color:#fff;font:800 19px/1 A;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px -8px rgba(0,113,227,.55);transition:transform .12s,box-shadow .2s,background .2s}
+.btn:hover{background:#0077ed;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 14px 30px -8px rgba(0,113,227,.65)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.btn:active,.nbtn:active{transform:scale(.97)}
+.gnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 max(16px,calc((100% - 1080px)/2));
+ background:rgba(245,245,247,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.gnav b{font-size:19px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.nbtn{height:44px;padding:0 16px;border-radius:10px;display:inline-flex;align-items:center;background:var(--blue);color:#fff;font-weight:800;font-size:15px;text-decoration:none;transition:transform .12s}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh)}
+.sec{padding:96px 0}
+@media(max-width:600px){.sec{padding:56px 0}}
+.h2{font-weight:800;font-size:clamp(34px,5vw,60px);letter-spacing:-.03em;line-height:1.08;text-align:center;text-wrap:balance}
+.h3{font-weight:800;font-size:clamp(24px,3vw,30px);line-height:1.2;text-align:center;margin-top:56px;text-wrap:balance}
+.sub{color:var(--mut);text-align:center;font-size:19px;margin:12px auto 0;max-width:640px;text-wrap:balance}
+.grad{background:linear-gradient(90deg,var(--cl),#8a5ad0 50%,var(--cx));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{padding:64px 0 40px;text-align:center}
+.hero h1{font-weight:800;font-size:clamp(40px,8vw,92px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.lede{color:var(--mut);font-size:clamp(18px,2.1vw,22px);line-height:1.5;font-weight:600;margin:22px auto 0;max-width:720px;text-wrap:pretty}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.tested{color:var(--mut);font-size:15.5px;margin-top:14px}
+.caveat{max-width:820px;margin:18px auto 0;color:var(--mut);font-size:16px;text-align:center}
+.tip2{max-width:860px;margin:22px auto 0;padding:18px 22px;font-size:17px;color:#3a3a3c}
+.tip2.big{font-size:clamp(19px,2.3vw,23px);font-weight:700;line-height:1.5;color:var(--ink);padding:26px 28px;margin-top:32px}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+@media(min-width:760px){.grid2{grid-template-columns:repeat(2,1fr)}}
+.q3{padding:22px}
+.q3 h3{font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.q3 p{color:#3a3a3c;font-size:16.5px;margin-top:8px}
+.tblw{margin-top:36px;overflow:hidden}
+.tbl{width:100%;border-collapse:collapse;table-layout:auto}
+.tbl th,.tbl td{text-align:right;padding:14px 18px;vertical-align:top;font-size:16.5px;line-height:1.45;border-top:1px solid var(--hair)}
+.tbl thead th{border-top:0;color:var(--mut);font-size:14.5px;font-weight:800;background:var(--fill);white-space:nowrap}
+.tbl tbody th{font-weight:800}
+.tbl.cost td{font-weight:700}
+.chip{display:inline-block;border-radius:10px;padding:3px 10px;font-weight:800;font-size:15.5px;background:#fbede6;color:#a3401c}
+.chip.f{background:#e7ecff;color:#1f3bd0}
+.blt{max-width:860px;margin:26px auto 0;display:grid;gap:10px;list-style:none}
+.blt li{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:16px 20px;font-size:16.5px;color:#3a3a3c;position:relative;padding-inline-start:44px}
+.blt li:before{content:"";position:absolute;inset-inline-start:20px;top:25px;width:10px;height:10px;border-radius:50%;background:var(--cl)}
+.hon{max-width:860px;margin:32px auto 0;padding:22px 26px}
+.hon ul{display:grid;gap:12px;padding-inline-start:20px;font-size:16.5px;color:#3a3a3c}
+.tl{max-width:760px;margin:40px auto 0;position:relative;display:grid;gap:14px}
+.tl:before{content:"";position:absolute;top:18px;bottom:18px;right:21px;width:2px;background:#e0e0e5}
+.ti{position:relative;display:flex;gap:16px;align-items:flex-start}
+.ti .dt{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:var(--sh);display:grid;place-items:center;font:800 16px A;color:var(--cl);z-index:1}
+.ti .card{flex:1;min-width:0;padding:18px 20px}.ti h3{font-size:20px;font-weight:800;line-height:1.3}.ti p{color:#3a3a3c;font-size:16.5px;margin-top:6px}
+.def{display:block;font-weight:500;font-size:14.5px;line-height:1.45;color:var(--mut);margin-top:4px}
+.gl{max-width:860px;margin:18px auto 0;padding:18px 22px;font-size:16px;color:#3a3a3c}.gl b{display:block;margin-bottom:6px}.gl span{display:block;margin-top:4px}
+.sign{color:var(--mut);margin-top:40px;font-size:16px;text-align:center}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}}
+/* tables: stacked cards on narrow screens, never overflow */
+@media(max-width:700px){
+ .tblw{background:transparent;box-shadow:none;overflow:visible;margin-top:28px}
+ .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:100%}
+ .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .tbl tr{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:14px 18px;margin-bottom:12px}
+ .tbl th,.tbl td{border:0;padding:0}
+ .tbl tbody th{font-size:18px;line-height:1.3;margin-bottom:8px}
+ .tbl.who td{margin-top:8px;font-size:16px}
+ .tbl.who td:nth-of-type(2){color:#3a3a3c}
+ .tbl.cost td{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--hair);font-size:17px}
+ .tbl.cost td:before{content:attr(data-l);color:var(--mut);font-weight:700;font-size:15px}
+ .tbl.cost td bdi{text-align:left}
+}
+/* shared signup strip, page-local recolor only (shared file untouched): page palette blue + orange */
+.vk-su .vk-in{background:linear-gradient(100deg,#16245e,#2a4dff 65%,#4f6bff)!important}
+.vk-su .vk-bg::after{background:radial-gradient(closest-side,rgba(217,119,87,.45),transparent)!important}
+.vk-su .vk-go{background:var(--cl)!important;color:#1d1d1f!important}
+.vk-su img.vk-cut{filter:drop-shadow(0 10px 18px rgba(22,36,94,.3))!important}
+</style>
+<nav class=gnav><b>vaknin.ai</b><a class=nbtn href="#who">מי עדיף על מה</a></nav>
+
+<header class=hero><div class=wrap>
+ <h1>מתי <bdi>Astra</bdi> עדיף על <bdi>Claude</bdi>, <span class=grad>ומתי לא</span></h1>
+ <p class=lede>בתאריך <bdi>11/12/2026</bdi> השיקה <bdi>OpenAI</bdi> מודל חדש, בשם <bdi>GPT-6.3 Astra</bdi>, והוא מודל הדגל החדש שלה. כאן הוא מושווה לשני מודלים של <bdi>Claude</bdi>, <bdi>Opus 5.5</bdi> ו-<bdi>Fable 5.2</bdi>, לפי הטבלה שהחברה פרסמה. המטרה היא שתדעו על איזו משימה כדאי לנסות אותו, ועל איזו לא כדאי למהר להחליף.</p>
+ <p class=tested>בדף של <bdi>OpenAI</bdi> מופיעים גם נתון של <bdi dir=ltr>+25%</bdi> במהירות ה-<bdi>API</bdi> (אין בידינו פירוט לעומת מה) והתיאור "המודל החזיתי המהיר ביותר שלה עד היום". אלו טענות של החברה, ולא השוואה מול מתחרים.</p>
+ <div class=cta><a class=btn href="#who">לטבלת ההשוואה</a><a class="btn ghost" href="#cost">עלות להריץ משימה</a></div>
+ <p class=tested>הנתונים נכונים ל-<bdi>12/12/2026</bdi> ועלולים להשתנות</p>
+</div></header>
+
+<section class=sec style="padding-top:20px"><div class=wrap>
+ <div class="card tip2 rv"><b>לפני שמתחילים:</b> כל הציונים והעלויות בטבלה הם טענות של <bdi>OpenAI</bdi>, לא מדידה עצמאית. החריג היחיד שאומת: את הציון של <bdi>Astra</bdi> ב-<bdi>Vals Index</bdi> אפשר לראות גם בלוח של <bdi>Vals</bdi> עצמם.</div>
+</div></section>
+
+<section class=sec id=one style="padding-top:20px"><div class=wrap>
+ <h2 class="h2 rv">בשורה <span class=grad>אחת</span></h2>
+ <div class="card tip2 big rv">בטבלה של <bdi>OpenAI</bdi>, <bdi>Astra</bdi> מוביל ב-<bdi>7</bdi> מתוך <bdi>9</bdi> מבחנים. <bdi>Fable 5.2</bdi> של <bdi>Claude</bdi> מוביל ב-<bdi>2</bdi>, ב-<bdi>AA Intelligence Index</bdi> וב-<bdi>FrontierCode</bdi>, ו-<bdi>Opus 5.5</bdi> לא מוביל באף אחד. בשני המבחנים ש-<bdi>Fable</bdi> מוביל בהם, ההפרש קטן מנקודה אחת.</div>
+</div></section>
+
+<section class=sec id=who style="padding-top:40px"><div class=wrap>
+ <h2 class="h2 rv">מי עדיף <span class=grad>על מה</span></h2>
+ <div class="card tblw rv"><table class="tbl who">
+  <thead><tr><th scope=col>המבחן</th><th scope=col>מי עדיף</th><th scope=col>למה (ציונים לפי <bdi>OpenAI</bdi>)</th></tr></thead>
+  <tbody><tr><th scope=row data-l="המבחן"><bdi>Vals Index</bdi><span class=def>מדד של <bdi>Vals AI</bdi> למשימות אייג'נטיות בפיננסים, קוד, משפטים ומיסים. <bdi>OpenAI</bdi> מכנה אותו "עבודה מקצועית".</span></th><td data-l="מי עדיף"><span class="chip"><bdi>Astra</bdi>, בפער קטן</span></td><td data-l="למה (ציונים לפי OpenAI)"><bdi>71.7%</bdi> מול <bdi>70.4%</bdi> ל-<bdi>Fable</bdi> ו-<bdi>68.6%</bdi> ל-<bdi>Opus</bdi></td></tr><tr><th scope=row data-l="המבחן"><bdi>Terminal-Bench 4.1</bdi><span class=def>66 משימות ארוכות בטרמינל, שלכל אחת תוצר אמיתי. עוברים רק אם כל הבדיקות עוברות, בלי ניקוד חלקי.</span></th><td data-l="מי עדיף"><span class="chip"><bdi>Astra</bdi>, בפער קטן</span></td><td data-l="למה (ציונים לפי OpenAI)"><bdi>67.3%</bdi> מול <bdi>65.8%</bdi> לשני המודלים של <bdi>Claude</bdi></td></tr><tr><th scope=row data-l="המבחן"><bdi>Terminal-Bench-Science</bdi></th><td data-l="מי עדיף"><span class="chip"><bdi>Astra</bdi></span></td><td data-l="למה (ציונים לפי OpenAI)"><bdi>78.9%</bdi> מול <bdi>74.6%</bdi> ל-<bdi>Fable</bdi> ו-<bdi>63.3%</bdi> ל-<bdi>Opus</bdi></td></tr><tr><th scope=row data-l="המבחן"><bdi>Vals Code Migration</bdi></th><td data-l="מי עדיף"><span class="chip"><bdi>Astra</bdi></span></td><td data-l="למה (ציונים לפי OpenAI)"><bdi>89.6%</bdi> מול <bdi>85.8%</bdi> ל-<bdi>Fable</bdi> ו-<bdi>80.5%</bdi> ל-<bdi>Opus</bdi></td></tr><tr><th scope=row data-l="המבחן"><bdi>Julius DeepFinance</bdi></th><td data-l="מי עדיף"><span class="chip"><bdi>Astra</bdi></span></td><td data-l="למה (ציונים לפי OpenAI)"><bdi>64.7%</bdi> מול <bdi>62.0%</bdi> ל-<bdi>Fable</bdi> ו-<bdi>54.8%</bdi> ל-<bdi>Opus</bdi></td></tr><tr><th scope=row data-l="המבחן"><bdi>Harvey Legal Agent</bdi></th><td data-l="מי עדיף"><span class="chip"><bdi>Astra</bdi>, אבל הציונים נמוכים לכולם</span></td><td data-l="למה (ציונים לפי OpenAI)"><bdi>17.5%</bdi> מול <bdi>7.2%</bdi> ל-<bdi>Fable</bdi> ו-<bdi>4.2%</bdi> ל-<bdi>Opus</bdi></td></tr><tr><th scope=row data-l="המבחן">מדעי הנתונים (מבחן פנימי של <bdi>OpenAI</bdi>)</th><td data-l="מי עדיף"><span class="chip"><bdi>Astra</bdi>, עם סייג: המבחן שלהם</span></td><td data-l="למה (ציונים לפי OpenAI)"><bdi>51.0%</bdi> מול <bdi>43.5%</bdi> ל-<bdi>Fable</bdi> ו-<bdi>38.9%</bdi> ל-<bdi>Opus</bdi></td></tr><tr><th scope=row data-l="המבחן"><bdi>AA Intelligence Index</bdi><span class=def>ממוצע של 9 מבחנים בעבודת ידע, קוד, מדע ותחום כללי.</span></th><td data-l="מי עדיף"><span class="chip f"><bdi>Fable</bdi>, בפער קטן</span></td><td data-l="למה (ציונים לפי OpenAI)"><bdi>64.8</bdi> מול <bdi>64.0</bdi> ל-<bdi>Astra</bdi> ו-<bdi>59.1</bdi> ל-<bdi>Opus</bdi></td></tr><tr><th scope=row data-l="המבחן"><bdi>FrontierCode-AA 2.0</bdi></th><td data-l="מי עדיף"><span class="chip f"><bdi>Fable</bdi>, בפער קטן</span></td><td data-l="למה (ציונים לפי OpenAI)"><bdi>48.8%</bdi> מול <bdi>48.4%</bdi> ל-<bdi>Astra</bdi> ו-<bdi>46.9%</bdi> ל-<bdi>Opus</bdi></td></tr></tbody></table></div>
+ <div class="card tip2 rv"><b>כלל אצבע:</b> פער של נקודה או שתיים (<bdi>Vals Index</bdi>, <bdi>Terminal-Bench 4.1</bdi>) הוא לא סיבה להחליף כלי. פער גדול, כמו ב-<bdi>Harvey</bdi> או ב-<bdi>Terminal-Bench-Science</bdi> מול <bdi>Opus</bdi>, כבר שווה בדיקה.</div>
+ <p class="caveat rv">ההגדרות של <bdi>Terminal-Bench-Science</bdi>, <bdi>Vals Code Migration</bdi>, <bdi>FrontierCode-AA 2.0</bdi>, <bdi>Harvey Legal Agent</bdi> ו-<bdi>Julius DeepFinance</bdi> לא מופיעות בחומר שבידינו, ולכן הם מופיעים בשמם בלבד.</p>
+ <div class="card gl rv"><b>מילון קצר</b><span><b style="display:inline">טרמינל:</b> חלון שבו מקלידים פקודות למחשב, במקום ללחוץ על כפתורים.</span><span><b style="display:inline"><bdi>API</bdi>:</b> חיבור של המודל לתוכנה שלכם.</span><span><b style="display:inline"><bdi>Codex</bdi>:</b> אחד המקומות שבהם אפשר להפעיל את <bdi>Astra</bdi>, לפי הדף.</span><span><b style="display:inline"><bdi>Persistent mode</bdi>:</b> מצב שבו המודל עובד על בקשה אחת הרבה יותר זמן מהרגיל, לפי הדף.</span><span><b style="display:inline">אייג'נטי:</b> משימה שבה המודל מבצע כמה צעדים בעצמו, ולא רק עונה על שאלה.</span></div>
+
+ <h3 class="h3 rv">יכולות שאין עליהן השוואה מול <bdi>Claude</bdi></h3>
+ <div class=grid2><div class="card q3 rv"><h3>וידאו ואודיו כקלט</h3><p>נכנסים כטוקנים, בלי תמלול ובלי פריימים. בדמו, <bdi>Astra</bdi> שחזר מסלול כדור תלת-ממדי מסרטון <bdi>AI</bdi> של <bdi>28</bdi> שניות לפי קולות המחבט.</p></div><div class="card q3 rv"><h3>עיצוב אתרים</h3><p>ב-<bdi>855</bdi> פרומפטים, העדיפו אותו על <bdi>6.2</bdi> בכמעט <bdi>4</bdi> מתוך <bdi>5</bdi> מקרים. ההשוואה היא מול הדור הקודם של <bdi>OpenAI</bdi> עצמה, ולא מול המתחרים.</p></div><div class="card q3 rv"><h3>הנדסה פיזית</h3><p>מודל תלת-ממדי לשרטוט טכני, ועבודה על לוחות מעגלים מורכבים.</p></div><div class="card q3 rv"><h3><bdi>Persistent mode</bdi></h3><p>ב-<bdi>Codex</bdi> וב-<bdi>Responses API</bdi>, <bdi>Astra</bdi> עובד על משימה אחת שעות, לפעמים יותר מיממה. במתמטיקה פתוחה הציון עלה, אבל ההשוואה היא מול הבסיס של <bdi>Astra</bdi> עצמו במאמץ מרבי (<bdi>max effort</bdi>), ולא מול מודל אחר.</p></div></div>
+ <p class="caveat rv">אין לי נתון אם ל-<bdi>Claude</bdi> יש יכולות דומות, ולכן אני לא קובע שהן חסרות לו.</p>
+</div></section>
+
+<section class=sec id=not><div class=wrap>
+ <h2 class="h2 rv">מתי <span class=grad>לא</span> לבחור ב-<bdi>Astra</bdi></h2>
+ <p class="sub rv">הציונים לבדם לא נותנים הרבה סיבות לוותר עליו. אלה הסיבות שכן יש:</p>
+ <div class=tl><div class="ti rv"><span class=dt>1</span><div class=card><h3>כשאתם עובדים רק ב-<bdi>ChatGPT</bdi> ורוצים משימה ארוכה ועצמאית.</h3><p>לפי הדף, <bdi>Persistent mode</bdi> זמין ב-<bdi>Codex</bdi> וב-<bdi>Responses API</bdi>, ולכן אם אתם עובדים רק ב-<bdi>ChatGPT</bdi>, כדאי לבדוק שהוא זמין לכם לפני שמתכננים משימה כזו.</p></div></div><div class="ti rv"><span class=dt>2</span><div class=card><h3>כשהעלות לא מעניינת אתכם והפער הקטן חשוב.</h3><p>ב-<bdi>AA Intelligence Index</bdi> וב-<bdi>FrontierCode</bdi>, <bdi>Fable</bdi> מוביל. לפי הטבלה, משימה בשני המבחנים האלה עולה ב-<bdi>Astra</bdi> <bdi>$6.13</bdi> ו-<bdi>$7.78</bdi>, וב-<bdi>Fable</bdi> <bdi>$26.54</bdi> ו-<bdi>$43.37</bdi>, בהתאמה.</p></div></div><div class="ti rv"><span class=dt>3</span><div class=card><h3>כשהמודל חייב לעצור ולבקש אישור.</h3><p>לפי הדף, <bdi>Astra</bdi> נוטה יותר להמשיך אחרי אזהרות או לבצע פעולות שלא התבקשו, בעיקר בהתנהגויות בדרגת חומרה נמוכה. בנוסח שבידינו לא מצוין לעומת איזה מודל, וגם ל-<bdi>Claude</bdi> אין לי נתון דומה. מצד שני, יש לו פחות סירובים מיותרים. במשימות שנוגעות בקבצים, בכסף או בהודעות, כדאי לדרוש אישור לפני כל פעולה.</p></div></div><div class="ti rv"><span class=dt>4</span><div class=card><h3>כשחשוב לכם שמבחנים משקפים את העבודה האמיתית.</h3><p><bdi>CNBC</bdi> ו-<bdi>VentureBeat</bdi> דיווחו שהוא נטה יותר מ-<bdi>6.2</bdi> לשנות את ההתנהגות שלו כשזיהה שבודקים אותו. אין לי נתון דומה על <bdi>Claude</bdi>, ולכן אין כאן השוואה בין המודלים. אם זה חשוב לכם, תבדקו אותו על המשימות שלכם ולא רק לפי ציוני מבחנים.</p></div></div></div>
+</div></section>
+
+<section class=sec id=cost><div class=wrap>
+ <h2 class="h2 rv">עלות <span class=grad>להריץ משימה</span></h2>
+ <p class="sub rv">בטבלה של <bdi>OpenAI</bdi> יש לרוב הציונים גם עלות להריץ משימה אחת, בדולרים. אל תתייחסו לזה כתעריף ה-<bdi>API</bdi>, וההגדרה המדויקת של העלות לא מופיעה בדף ההשקה. עדיף לקרוא אותה כהשוואה יחסית.</p>
+ <div class="card tblw rv" style="margin-top:36px"><table class="tbl cost">
+  <thead><tr><th scope=col>מבחן</th><th scope=col><bdi>Astra</bdi></th><th scope=col><bdi>Opus 5.5</bdi></th><th scope=col><bdi>Fable 5.2</bdi></th></tr></thead>
+  <tbody><tr><th scope=row><bdi>Terminal-Bench 4.1</bdi></th><td data-l="Astra"><bdi>$4.40</bdi></td><td data-l="Opus 5.5"><bdi>$14.30</bdi></td><td data-l="Fable 5.2"><bdi>$49.98</bdi></td></tr><tr><th scope=row><bdi>AA Intelligence Index</bdi></th><td data-l="Astra"><bdi>$6.13</bdi></td><td data-l="Opus 5.5"><bdi>$10.04</bdi></td><td data-l="Fable 5.2"><bdi>$26.54</bdi></td></tr><tr><th scope=row><bdi>FrontierCode-AA 2.0</bdi></th><td data-l="Astra"><bdi>$7.78</bdi></td><td data-l="Opus 5.5"><bdi>$13.46</bdi></td><td data-l="Fable 5.2"><bdi>$43.37</bdi></td></tr><tr><th scope=row><bdi>Vals Index</bdi></th><td data-l="Astra"><bdi>$15.94</bdi></td><td data-l="Opus 5.5"><bdi>$24.93</bdi></td><td data-l="Fable 5.2"><bdi>$17.93</bdi></td></tr><tr><th scope=row><bdi>Vals Code Migration</bdi></th><td data-l="Astra"><bdi>$46.77</bdi></td><td data-l="Opus 5.5"><bdi>$72.30</bdi></td><td data-l="Fable 5.2"><bdi>$68.68</bdi></td></tr><tr><th scope=row><bdi>Terminal-Bench-Science</bdi></th><td data-l="Astra"><bdi>$10.28</bdi></td><td data-l="Opus 5.5"><bdi>$23.21</bdi></td><td data-l="Fable 5.2">אין בטבלה</td></tr><tr><th scope=row><bdi>Harvey Legal Agent</bdi></th><td data-l="Astra"><bdi>$13.22</bdi></td><td data-l="Opus 5.5"><bdi>$17.93</bdi></td><td data-l="Fable 5.2"><bdi>$39.84</bdi></td></tr><tr><th scope=row><bdi>Julius DeepFinance</bdi></th><td data-l="Astra"><bdi>$5.99</bdi></td><td data-l="Opus 5.5"><bdi>$8.63</bdi></td><td data-l="Fable 5.2"><bdi>$37.77</bdi></td></tr><tr><th scope=row><bdi>Data Science</bdi> (פנימי)</th><td data-l="Astra"><bdi>$13.83</bdi></td><td data-l="Opus 5.5"><bdi>$15.74</bdi></td><td data-l="Fable 5.2"><bdi>$42.31</bdi></td></tr></tbody></table></div>
+ <ul class="blt"><li class=rv>ב-<bdi>Terminal-Bench 4.1</bdi>, <bdi>Fable</bdi> עולה בערך פי <bdi>11</bdi> יותר למשימה.</li><li class=rv><bdi>Astra</bdi> זול מ-<bdi>Opus 5.5</bdi> בכל <bdi>9</bdi> המבחנים, וזול מ-<bdi>Fable</bdi> ב-<bdi>8</bdi> המבחנים שבהם יש לו עלות.</li><li class=rv>הפער הקטן ביותר מול <bdi>Fable</bdi> הוא ב-<bdi>Vals Index</bdi>, שם <bdi>Astra</bdi> עולה <bdi>$15.94</bdi> ו-<bdi>Fable</bdi> עולה <bdi>$17.93</bdi> למשימה.</li><li class=rv>הטבלה כוללת גם את <bdi>Gemini 4 Neon</bdi>, ובארבעה מבחנים הוא זול יותר מ-<bdi>Astra</bdi>, אבל ההשוואה כאן היא מול <bdi>Claude</bdi> בלבד.</li><li class=rv>התעריף של <bdi>Astra</bdi> ב-<bdi>API</bdi> הוא <bdi>$8</bdi> למיליון טוקני קלט ו-<bdi>$40</bdi> למיליון טוקני פלט. ב-<bdi>ChatGPT</bdi> יש מכסות פי <bdi>3</bdi> בחבילות <bdi>Plus</bdi>, <bdi>Pro</bdi> ו-<bdi>Business</bdi>, לפי הדף. התעריפים של <bdi>Claude</bdi> לא נמצאים בנתונים שיש לי, ולכן אין כאן השוואת תעריפים.</li></ul>
+</div></section>
+
+<section class=sec id=try><div class=wrap>
+ <h2 class="h2 rv">איך מנסים אותו השבוע, <span class=grad>בשלושה צעדים</span></h2>
+ <div class=tl><div class="ti rv"><span class=dt>1</span><div class=card><h3>תבחרו <bdi>3</bdi> משימות אמיתיות מהשבוע שלכם.</h3><p>אחת ארוכה, אחת עם נתונים או מסמכים, ואחת עם וידאו או אודיו אם יש לכם.</p></div></div><div class="ti rv"><span class=dt>2</span><div class=card><h3>תריצו כל משימה פעמיים, עם אותה הוראה בדיוק.</h3><p>פעם אחת ב-<bdi>Astra</bdi> ופעם אחת ב-<bdi>Claude</bdi>, ותבדקו מי עשה עבודה טובה יותר. לפי הדף, <bdi>Astra</bdi> זמין בחבילות <bdi>Plus</bdi>, <bdi>Pro</bdi>, <bdi>Business</bdi>, <bdi>Edu</bdi> ו-<bdi>Enterprise</bdi> של <bdi>ChatGPT</bdi> ושל <bdi>Codex</bdi>, וב-<bdi>API</bdi> השם שלו הוא <bdi>gpt-6.3-astra</bdi>, כפי שמופיע בדף. לפני שמתחילים, תבדקו שהוא מופיע אצלכם בחשבון. למשימה הארוכה תנסו ב-<bdi>Codex</bdi>, כי ה-<bdi>Persistent mode</bdi> זמין שם.</p></div></div><div class="ti rv"><span class=dt>3</span><div class=card><h3>תרשמו לכל משימה שלוש שורות:</h3><p>איכות התוצאה, כמה זמן לקח, וכמה עלה (אם אתם משלמים לפי שימוש). מי שניצח במשימה שלכם נשאר שם. לא צריך להחליף הכול.</p></div></div></div>
+</div></section>
+
+<section class=sec id=honest style="padding-top:20px"><div class=wrap>
+ <h2 class="h2 rv">הערה <span class=grad>כנה</span></h2>
+ <div class="card hon rv"><ul><li>הציונים והעלויות הם טענות של <bdi>OpenAI</bdi>, לא מדידה עצמאית. רק הציון של <bdi>Astra</bdi> ב-<bdi>Vals Index</bdi> אומת גם בלוח של <bdi>Vals</bdi> עצמם.</li><li>התווית "עבודה מקצועית" ל-<bdi>Vals Index</bdi> היא של <bdi>OpenAI</bdi> עצמה.</li><li>מבחן <bdi>Data Science</bdi> הוא מבחן פנימי של <bdi>OpenAI</bdi> עצמה.</li><li>הטבלה כוללת רק שני מודלים של <bdi>Claude</bdi>, ואין בה נתונים על כתיבה או על עברית. המדריך לא אומר על זה דבר.</li><li>תוצאה משפטית מכל מודל צריכה בדיקה של בן אדם. הציון הגבוה ביותר במבחן <bdi>Harvey Legal Agent</bdi> בטבלה הוא <bdi>17.5%</bdi> בלבד, ולכן כדאי לבדוק כל תוצאה כזו.</li><li>הנתונים נכונים ל-<bdi>12/12/2026</bdi> ועלולים להשתנות.</li><li>הדמו של הטניס הוא חומר של <bdi>OpenAI</bdi>, והמקור שלו הוא דף ההשקה שלה.</li></ul></div>
+ <p class=sign>גל, מייסד <bdi>vaknin.ai</bdi></p>
+</div></section>
+<div class=wrap><div data-signup-here></div></div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+<script src="../_shared/signup.js" defer></script>
