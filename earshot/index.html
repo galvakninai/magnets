@@ -1,0 +1,142 @@
+<!doctype html><html lang="he" dir="rtl"><head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>earshot: אוזניים ל-Claude Code | vaknin.ai</title>
+<meta name="description" content="מדריך התקנה לכלי בקוד פתוח של Leon Lin, שמקשיב לסרטון ובונה צלילים מקוד. כולל 5 בדיקות לפני שמתקינים.">
+<meta property="og:title" content="earshot: אוזניים ל-Claude Code">
+<meta property="og:description" content="מדריך התקנה לכלי בקוד פתוח של Leon Lin, שמקשיב לסרטון ובונה צלילים מקוד. כולל 5 בדיקות לפני שמתקינים.">
+<meta property="og:url" content="https://galvakninai.github.io/magnets/earshot/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://galvakninai.github.io/magnets/earshot/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<style>
+@font-face{font-family:K;src:url(fonts/Karantina-Bold.ttf);font-weight:700;font-display:swap}@font-face{font-family:A;src:url(Assistant.ttf);font-weight:200 800;font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+bdi{unicode-bidi:isolate}bdi[dir=ltr]{direction:ltr}img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+.nw{white-space:nowrap}
+.cmdrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch;margin-bottom:8px}
+code.cmd{display:block;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;padding:12px;word-break:break-all;white-space:pre-wrap;min-width:0}
+.cp{font-weight:700;font-size:16px;padding:0 14px;min-width:76px;min-height:48px}
+.ic{font-family:ui-monospace,Menlo,monospace;font-size:.85em;padding:0 5px;white-space:nowrap}
+[data-signup-here]{padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--bg:#121110;--panel:#1B1916;--edge:#2D2A25;--hi:rgba(255,255,255,.06);--ink:#EDE8E0;--mut:#9C958A;--led:#4BE07F;--red:#FF5A43;--amb:#FFB23E}
+html{background:var(--bg)}
+body{font-family:A,system-ui,sans-serif;color:var(--ink);font-size:19px;line-height:1.55;-webkit-text-size-adjust:100%;
+ background:radial-gradient(120% 40% at 50% 0%,#24201B,transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px),var(--bg)}
+.wrap{max-width:560px;margin:0 auto}
+.rack{margin:14px 14px 0;border-radius:18px;background:linear-gradient(#1F1C18,#161411);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px #0A0908,0 20px 40px rgba(0,0,0,.45);padding:16px 14px 18px;position:relative;overflow:hidden}
+.rack .shot{position:relative;width:88%;margin:6px auto 0}
+.rack .shot img{width:100%;height:auto;filter:drop-shadow(0 24px 22px rgba(0,0,0,.55))}
+.rack .shot::before{content:"";position:absolute;inset:-12% -8%;background:radial-gradient(closest-side,rgba(255,178,62,.22),transparent 70%)}
+.rack .shot img{position:relative;animation:rise 1.2s cubic-bezier(.22,1,.36,1) .2s both}
+@keyframes rise{from{transform:translateY(18%) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.vu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.vu svg{width:100%;height:auto;border-radius:10px;background:linear-gradient(#EFE3C5,#E2D2AC);box-shadow:inset 0 0 0 2px #0C0B0A,inset 0 6px 14px rgba(0,0,0,.25)}
+.nd{transform-origin:60px 70px;animation:sw 2.6s ease-in-out infinite}
+.vu svg:last-child .nd{animation-duration:2.1s;animation-delay:-.7s}
+@keyframes sw{0%{transform:rotate(-38deg)}12%{transform:rotate(8deg)}20%{transform:rotate(-14deg)}34%{transform:rotate(22deg)}46%{transform:rotate(-6deg)}60%{transform:rotate(30deg)}72%{transform:rotate(-20deg)}86%{transform:rotate(12deg)}100%{transform:rotate(-38deg)}}
+.lead{padding:26px 20px 0}
+h1{font-family:K,A,sans-serif;font-weight:700;line-height:.86}
+h1 .en{display:block;direction:ltr;text-align:right;font-size:104px;letter-spacing:.01em;color:var(--ink)}
+h1 .he{display:block;font-size:52px;margin-top:4px;color:var(--amb)}
+.lead p{margin-top:14px;color:var(--mut);font-weight:600;font-size:19px}
+section{padding-top:52px}
+h2{font-family:K,A,sans-serif;font-weight:700;font-size:58px;line-height:.9;padding:0 20px 16px}
+h2 .x{color:var(--amb)}
+.panel{margin:0 14px;border-radius:16px;background:var(--panel);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px #0A0908;padding:6px 18px}
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:14px 1fr;column-gap:12px;padding:15px 0;border-bottom:1px solid #26231F}.rows li:last-child{border-bottom:0}
+.rows li::before{content:"";grid-row:1/3;width:9px;height:9px;border-radius:50%;margin-top:9px;background:var(--amb);box-shadow:0 0 10px rgba(255,178,62,.7)}
+.rows .m{font-weight:700;font-size:19px;line-height:1.4}.rows .s{grid-column:2;color:var(--mut);font-size:16px;font-weight:600;margin-top:3px}
+.ic{background:#0E0D0B;border:1px solid var(--edge);border-radius:5px}
+.meter{position:sticky;top:0;z-index:5;background:rgba(18,17,16,.95);padding:12px 20px;margin-bottom:8px}
+.mt{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px;margin-bottom:8px}
+.mt button{color:var(--mut);font-size:16px;font-weight:700;padding:4px 0}
+.bar{height:8px;border-radius:2px;background:#0B0A09;box-shadow:inset 0 0 0 1px #2A2723;overflow:hidden}
+.bar i{display:block;height:100%;transform:scaleX(var(--p,0));transform-origin:right;transition:transform .35s;background:repeating-linear-gradient(90deg,var(--led) 0 10px,transparent 10px 13px)}
+.desk{margin:0 14px;border-radius:16px;background:linear-gradient(#211E1A,#191714);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px #0A0908;display:grid;grid-template-columns:repeat(5,1fr);padding:16px 6px 14px}
+.fd{display:grid;justify-items:center;gap:10px;padding:0 2px}
+.fd .led{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 10px rgba(255,90,67,.8);transition:background .25s,box-shadow .25s}
+.fd.done .led{background:var(--led);box-shadow:0 0 12px rgba(75,224,127,.9)}
+.fd .tr{position:relative;width:8px;height:150px;border-radius:4px;background:#0A0908;box-shadow:inset 0 0 0 1px #2E2A25}
+.fd .tr::before{content:"";position:absolute;inset:6px -14px;background:repeating-linear-gradient(#3A3630 0 1px,transparent 1px 14px);z-index:-1}
+.fd .kn{position:absolute;left:50%;bottom:0;width:40px;height:22px;margin-left:-20px;border-radius:5px;background:linear-gradient(#5A554D,#2E2B27);box-shadow:0 4px 8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18);transition:bottom .55s cubic-bezier(.22,1,.36,1)}
+.fd .kn::after{content:"";position:absolute;left:5px;right:5px;top:10px;height:2px;background:#EDE8E0;border-radius:1px}
+.fd.done .kn{bottom:128px}
+.fd .nm{font-weight:800;font-size:16px;color:var(--ink)}
+.hint{padding:12px 20px 14px;font-size:16px;color:var(--mut);font-weight:600}
+.chk{display:grid;grid-template-columns:22px 1fr;gap:12px;width:100%;padding:15px 0;border-bottom:1px solid #26231F}.chk:last-child{border-bottom:0}
+.mk{width:12px;height:12px;border-radius:50%;margin-top:8px;background:var(--red);box-shadow:0 0 10px rgba(255,90,67,.7);transition:background .25s,box-shadow .25s}
+.chk.done .mk{background:var(--led);box-shadow:0 0 12px rgba(75,224,127,.85)}
+.ct b{display:block;font-size:19px;font-weight:800}.ct span{display:block;color:#D4CCBF;font-size:17px;font-weight:600;margin-top:3px}
+.chk.done .ct b{color:var(--mut)}
+.fd:focus-visible,.chk:focus-visible,.cp:focus-visible,.ghost:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.panel.inst{padding:20px 16px 12px}
+.step{font-family:K,A,sans-serif;font-weight:700;font-size:38px;line-height:1;color:var(--amb);margin:26px 0 6px}.step:first-child{margin-top:0}
+.inst p.t{font-weight:600;color:var(--mut);font-size:17px}
+.lbl{font-size:16px;color:var(--mut);font-weight:700;margin:14px 0 8px}
+code.cmd{background:#0B130D;color:#9CF2B7;border-radius:8px;box-shadow:inset 0 0 0 1px #1F3324,inset 0 0 22px rgba(75,224,127,.06);text-shadow:0 0 8px rgba(75,224,127,.35)}
+.cp{border-radius:8px;background:linear-gradient(#3A3631,#26231F);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 0 #0A0908;color:var(--ink)}.cp.ok{color:var(--led)}
+.note{font-size:16px;color:var(--mut);font-weight:600;margin-top:2px}
+.or{font-weight:800;color:var(--mut);font-size:16px;margin:16px 0 4px}
+.end{padding:52px 20px 0}
+.end .big{font-family:K,A,sans-serif;font-weight:700;font-size:58px;line-height:.92}.end .big .x{color:var(--amb)}
+.end .cr{margin-top:14px;color:var(--mut);font-weight:600}
+.ghost{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:18px;border-radius:10px;background:linear-gradient(#3A3631,#26231F);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 #0A0908;color:var(--ink);font-weight:800;text-decoration:none}
+footer{padding:34px 20px 36px;font-weight:700}
+</style></head><body>
+<div class="wrap">
+<header class="rack" aria-hidden="true"><div class="shot"><img src="img/hp-q34.webp" alt="" width="672" height="493"></div><div class="vu"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M18 40 A52 52 0 0 1 102 40" fill="none" stroke="#2A2520" stroke-width="1.2"/><path d="M84 25 A52 52 0 0 1 102 40" fill="none" stroke="#C8352A" stroke-width="3"/><line x1="60" y1="18" x2="60" y2="28" stroke="#2A2520" stroke-width="1.4" transform="rotate(-45 60 70)"/><line x1="60" y1="18" x2="60" y2="24" stroke="#2A2520" stroke-width="1.4" transform="rotate(-36 60 70)"/><line x1="60" y1="18" x2="60" y2="28" stroke="#2A2520" stroke-width="1.4" transform="rotate(-27 60 70)"/><line x1="60" y1="18" x2="60" y2="24" stroke="#2A2520" stroke-width="1.4" transform="rotate(-18 60 70)"/><line x1="60" y1="18" x2="60" y2="28" stroke="#2A2520" stroke-width="1.4" transform="rotate(-9 60 70)"/><line x1="60" y1="18" x2="60" y2="24" stroke="#2A2520" stroke-width="1.4" transform="rotate(0 60 70)"/><line x1="60" y1="18" x2="60" y2="28" stroke="#2A2520" stroke-width="1.4" transform="rotate(9 60 70)"/><line x1="60" y1="18" x2="60" y2="24" stroke="#2A2520" stroke-width="1.4" transform="rotate(18 60 70)"/><line x1="60" y1="18" x2="60" y2="28" stroke="#2A2520" stroke-width="1.4" transform="rotate(27 60 70)"/><line x1="60" y1="18" x2="60" y2="24" stroke="#2A2520" stroke-width="1.4" transform="rotate(36 60 70)"/><line x1="60" y1="18" x2="60" y2="28" stroke="#2A2520" stroke-width="1.4" transform="rotate(45 60 70)"/><g class="nd"><line x1="60" y1="70" x2="60" y2="20" stroke="#14110E" stroke-width="1.6"/></g><circle cx="60" cy="70" r="5" fill="#14110E"/></svg><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M18 40 A52 52 0 0 1 102 40" fill="none" stroke="#2A2520" stroke-width="1.2"/><path d="M84 25 A52 52 0 0 1 102 40" fill="none" stroke="#C8352A" stroke-width="3"/><line x1="60" y1="18" x2="60" y2="28" stroke="#2A2520" stroke-width="1.4" transform="rotate(-45 60 70)"/><line x1="60" y1="18" x2="60" y2="24" stroke="#2A2520" stroke-width="1.4" transform="rotate(-36 60 70)"/><line x1="60" y1="18" x2="60" y2="28" stroke="#2A2520" stroke-width="1.4" transform="rotate(-27 60 70)"/><line x1="60" y1="18" x2="60" y2="24" stroke="#2A2520" stroke-width="1.4" transform="rotate(-18 60 70)"/><line x1="60" y1="18" x2="60" y2="28" stroke="#2A2520" stroke-width="1.4" transform="rotate(-9 60 70)"/><line x1="60" y1="18" x2="60" y2="24" stroke="#2A2520" stroke-width="1.4" transform="rotate(0 60 70)"/><line x1="60" y1="18" x2="60" y2="28" stroke="#2A2520" stroke-width="1.4" transform="rotate(9 60 70)"/><line x1="60" y1="18" x2="60" y2="24" stroke="#2A2520" stroke-width="1.4" transform="rotate(18 60 70)"/><line x1="60" y1="18" x2="60" y2="28" stroke="#2A2520" stroke-width="1.4" transform="rotate(27 60 70)"/><line x1="60" y1="18" x2="60" y2="24" stroke="#2A2520" stroke-width="1.4" transform="rotate(36 60 70)"/><line x1="60" y1="18" x2="60" y2="28" stroke="#2A2520" stroke-width="1.4" transform="rotate(45 60 70)"/><g class="nd"><line x1="60" y1="70" x2="60" y2="20" stroke="#14110E" stroke-width="1.6"/></g><circle cx="60" cy="70" r="5" fill="#14110E"/></svg></div></header>
+<div class="lead"><h1><span class="en">earshot</span><span class="he">אוזניים <span class="nw">ל-<bdi>Claude Code</bdi></span></span></h1><p>מדריך התקנה לכלי בקוד פתוח של <bdi>Leon Lin</bdi>, שמקשיב לסרטון ובונה צלילים מקוד. כולל מה לבדוק לפני שמתקינים.</p></div>
+<section id="what"><h2>מה הוא עושה</h2><div class="panel"><ul class="rows"><li><span class="m">מקשיב לסרטון, ובודק שכל צליל נוחת על החיתוך.</span><span class="s">הפקודה <bdi dir="ltr" class="ic">timeline</bdi> בונה ציר זמן של אירועי הסאונד.</span></li><li><span class="m">בונה צלילים מקוד, בלי קבצי אודיו.</span><span class="s">כותבים לו מה צריך, למשל צליל הצלחה רך.</span></li><li><span class="m">מתחבר ל-<bdi>Claude Code</bdi> דרך <bdi>MCP</bdi> או כפלאגין.</span><span class="s">יש גם <bdi>CLI</bdi> ו-<bdi>Python</bdi>.</span></li></ul></div></section>
+<section id="need"><h2>מה צריך</h2><div class="panel"><ul class="rows"><li><span class="m"><bdi>Python 3.10</bdi> ומעלה.</span><span class="s">רץ על המעבד, בלי כרטיס גרפי.</span></li><li><span class="m"><bdi>Claude Code</bdi>.</span><span class="s">במסגרת מנוי <bdi>Claude Pro</bdi> ומעלה, בכפוף למגבלות המנוי.</span></li><li><span class="m">מקום על הדיסק.</span><span class="s">ההתקנה הבסיסית בערך 350MB. מודלי ההאזנה בערך 2.2GB.</span></li><li><span class="m"><bdi>ffmpeg</bdi>, רק לחלק מהפורמטים.</span><span class="s">כדי לכתוב <bdi>ogg</bdi>, <bdi>mp3</bdi>, <bdi>m4a</bdi> ו-<bdi>webm</bdi> ולקרוא וידאו. <bdi>wav</bdi> ו-<bdi>flac</bdi> נכתבים גם בלעדיו.</span></li></ul></div></section>
+<section id="before"><h2>5 בדיקות <span class="x">לפני שמתקינים</span></h2><div class="meter"><div class="mt"><span id="mtxt">0 מתוך 5 נבדקו</span><button id="reset">איפוס</button></div><div class="bar" id="bar"><i></i></div></div>
+<div class="desk"><button class="fd" data-k="1" aria-pressed="false" aria-label="בדיקה 1: מה יוצא לרשת"><i class="led"></i><span class="tr"><i class="kn"></i></span><span class="nm">רשת</span></button><button class="fd" data-k="2" aria-pressed="false" aria-label="בדיקה 2: מה יורד"><i class="led"></i><span class="tr"><i class="kn"></i></span><span class="nm">הורדה</span></button><button class="fd" data-k="3" aria-pressed="false" aria-label="בדיקה 3: מה רץ בהתקנה"><i class="led"></i><span class="tr"><i class="kn"></i></span><span class="nm">התקנה</span></button><button class="fd" data-k="4" aria-pressed="false" aria-label="בדיקה 4: מה הסוכן יקרא"><i class="led"></i><span class="tr"><i class="kn"></i></span><span class="nm">הסוכן</span></button><button class="fd" data-k="5" aria-pressed="false" aria-label="בדיקה 5: סביבה נפרדת"><i class="led"></i><span class="tr"><i class="kn"></i></span><span class="nm">סביבה</span></button></div>
+<p class="hint">מעלים פיידר אחרי שבודקים. נשמר במכשיר הזה.</p>
+<div class="panel"><button class="chk" data-k="1" aria-pressed="false"><span class="mk" aria-hidden="true"></span><span class="ct"><b>מה יוצא לרשת</b><span>רק ביקורת <bdi>Gemini</bdi> האופציונלית: עם מפתח משלכם, ורק כשמוסיפים <bdi dir="ltr" class="ic">--yes-upload</bdi>. בלי זה, הכול נשאר על המחשב. לפי ה-README, לא כותבים את המפתח לתוך קובץ.</span></span></button><button class="chk" data-k="2" aria-pressed="false"><span class="mk" aria-hidden="true"></span><span class="ct"><b>מה יורד</b><span>מודלי ההאזנה: שני מודלים פתוחים מ-<bdi>Hugging Face</bdi>, בגרסה נעוצה ובפורמט <bdi>safetensors</bdi>. בערך 1.1GB להורדה, ובערך 2.2GB על הדיסק.</span></span></button><button class="chk" data-k="3" aria-pressed="false"><span class="mk" aria-hidden="true"></span><span class="ct"><b>מה רץ בהתקנה</b><span>לפי קובץ ההגדרות של החבילה (<bdi>pyproject</bdi> עם <bdi>setuptools</bdi>), בזמן ההתקנה לא רץ קוד של הכלי.</span></span></button><button class="chk" data-k="4" aria-pressed="false"><span class="mk" aria-hidden="true"></span><span class="ct"><b>מה הסוכן יקרא</b><span>הפלאגין מביא איתו שני סקילים ושתי פקודות: הוראות שהסוכן שלכם יקרא ויפעל לפיהן. שווה לפתוח את התיקיות <bdi dir="ltr" class="ic">skills</bdi> ו-<bdi dir="ltr" class="ic">commands</bdi> בריפו ולקרוא לפני שמחברים.</span></span></button><button class="chk" data-k="5" aria-pressed="false"><span class="mk" aria-hidden="true"></span><span class="ct"><b>סביבה נפרדת</b><span>סביבה נפרדת (<bdi>venv</bdi>) מפרידה בין חבילות, לא בין הרשאות. הכלי רץ עם אותן הרשאות כמו המשתמש שלכם.</span></span></button></div></section>
+<section id="install"><h2>התקנה <span class="x">בשני שלבים</span></h2><div class="panel inst">
+<p class="step">שלב 1: מתקינים</p>
+<p class="t">הפקודות מה-README הרשמי, כמו שהן.</p>
+<p class="lbl">אופציונלי. לפי ה-README, גרסת המעבד של torch קטנה יותר, בעיקר בלינוקס</p><div class="cmdrow"><code class="cmd" id="c-torch">pip install torch --index-url https://download.pytorch.org/whl/cpu</code><button class="cp" data-src="c-torch">העתקה</button></div>
+<p class="lbl">ההתקנה, עם האוזניים והחיבור ל-Claude Code</p><div class="cmdrow"><code class="cmd" id="c-pip">pip install &quot;earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot&quot;</code><button class="cp" data-src="c-pip">העתקה</button></div>
+<p class="note"><strong>שימו לב:</strong> לא להריץ <bdi dir="ltr" class="ic">pip install earshot</bdi> לבד. השם <bdi dir="ltr" class="ic">earshot</bdi> ב-<bdi>PyPI</bdi> שייך לפרויקט אחר, ולכן מתקינים ישר מ-<bdi>GitHub</bdi>, בדיוק כמו בפקודות כאן.</p>
+<p class="lbl">מוריד את מודלי ההאזנה עכשיו, ולא בהאזנה הראשונה</p><div class="cmdrow"><code class="cmd" id="c-fetch">earshot doctor --fetch</code><button class="cp" data-src="c-fetch">העתקה</button></div>
+<p class="or">או עם <bdi>uv</bdi></p>
+<div class="cmdrow"><code class="cmd" id="c-uv">uv tool install &quot;earshot[mcp] @ git+https://github.com/Leonxlnx/earshot&quot;</code><button class="cp" data-src="c-uv">העתקה</button></div>
+<p class="note">בדוגמה הזו של ה-README יש רק <bdi dir="ltr" class="ic">mcp</bdi>. כדי שהכלי גם יקשיב, צריך להוסיף <bdi dir="ltr" class="ic">listen</bdi> בתוך הסוגריים.</p>
+<p class="step">שלב 2: מחברים ל-<bdi>Claude Code</bdi></p>
+<p class="lbl">דרך MCP</p><div class="cmdrow"><code class="cmd" id="c-mcp">claude mcp add earshot --scope user -e EARSHOT_THREADS=3 -- earshot mcp</code><button class="cp" data-src="c-mcp">העתקה</button></div>
+<p class="or">או כפלאגין, מתוך <bdi>Claude Code</bdi></p>
+<div class="cmdrow"><code class="cmd" id="c-plug">/plugin marketplace add Leonxlnx/earshot
+/plugin install earshot@earshot</code><button class="cp" data-src="c-plug">העתקה</button></div>
+<p class="note">הפלאגין כבר כולל את שרת ה-<bdi>MCP</bdi>, ולכן מי שמתקין אותו מדלג על <bdi dir="ltr" class="ic">claude mcp add</bdi>.</p>
+<p class="step">צליל ראשון</p>
+<p class="lbl">הדוגמה מה-README</p><div class="cmdrow"><code class="cmd" id="c-try">earshot make &quot;a soft success sound&quot; -o success.wav</code><button class="cp" data-src="c-try">העתקה</button></div>
+<p class="note">לפי ה-README, הצליל הראשון לוקח יותר זמן, כי הכלי מכין את עצמו פעם אחת. במחשב איטי, ה-README ממליץ להפעיל את <bdi>Claude Code</bdi> עם <bdi dir="ltr" class="ic">MCP_TIMEOUT=60000</bdi>.</p>
+</div></section>
+<section id="limits"><h2>איפה הוא <span class="x">עוד לא חזק</span></h2><div class="panel"><ul class="rows"><li><span class="m">לא מייצר דיבור, שירה או מנגינות.</span></li><li><span class="m">לפי היוצר, צלילים אמיתיים שנבנו מנוסחה לא עברו: צעדים, אגרופים, פיצוצים, דלתות, ורוב המוזיקה.</span><span class="s">בגלל זה, צלילים מציאותיים נלמדים היום מהקלטות.</span></li><li><span class="m">צלילי הממשק שנבנו אחרונים נמדדו, אבל עוד לא נשפטו באוזן.</span></li><li><span class="m">בקשה שנותנת שם לצליל עובדת טוב יותר מבקשה שמתארת אווירה.</span></li></ul></div></section>
+<div class="end"><p class="big">קודם שומעים. <span class="x">אחר כך מפרסמים.</span></p><p class="cr"><bdi>earshot</bdi> של <bdi>Leon Lin</bdi>, קוד פתוח ברישיון <bdi>MIT</bdi>. כל הפקודות כאן מה-README שלו.</p>
+<a class="ghost" href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener">לריפו ב-<bdi>GitHub</bdi></a></div>
+<div data-signup-here></div>
+<footer>גל · <bdi>vaknin.ai</bdi></footer>
+</div>
+<script>
+(()=>{const KEY="ozen-checks-v1",N=5;let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const mt=document.getElementById("mtxt"),bar=document.getElementById("bar");
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+function paint(){let n=0;for(let k=1;k<=N;k++){const d=!!done[k];n+=d;document.querySelectorAll('[data-k="'+k+'"]').forEach(el=>{el.classList.toggle("done",d);if(el.tagName==="BUTTON")el.setAttribute("aria-pressed",d)})}
+ bar.style.setProperty("--p",n/N);bar.classList.toggle("full",n===N);mt.textContent=n===N?"כל 5 נבדקו":n+" מתוך 5 נבדקו"}
+document.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k;done[k]=!done[k];save();paint()});
+document.getElementById("reset").onclick=()=>{done={};try{localStorage.removeItem(KEY)}catch(e){}paint()};paint();
+document.querySelectorAll("[data-src]").forEach(b=>{const L=b.textContent;b.onclick=async()=>{const el=document.getElementById(b.dataset.src);const c=el.textContent;let ok=true;
+ try{await navigator.clipboard.writeText(c)}catch(e){ok=false;const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r)}
+ b.textContent=ok?"הועתק":"סומן, העתיקו ידנית";b.classList.toggle("ok",ok);setTimeout(()=>{b.textContent=L;b.classList.remove("ok")},1600)}});})();
+</script>
+<script src="../_shared/signup.js" defer></script>
+</body></html>
