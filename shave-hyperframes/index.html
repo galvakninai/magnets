@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claude הפך לעורך הווידאו שלי · שווה או שיווק #3</title>
+<meta name="description" content="שיטת העבודה שלי, מדריך התקנה ו-5 פרומפטים מוכנים ליצירת אנימציות עם HyperFrames ו-Claude Code. שווה או שיווק #3.">
+<meta property="og:title" content="Claude הפך לעורך הווידאו שלי · שווה או שיווק #3">
+<meta property="og:description" content="שיטת העבודה שלי, מדריך התקנה ו-5 פרומפטים מוכנים ליצירת אנימציות עם HyperFrames ו-Claude Code. שווה או שיווק #3.">
+<meta property="og:url" content="https://galvakninai.github.io/magnets/shave-hyperframes/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://galvakninai.github.io/magnets/shave-hyperframes/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141518">
+<style>
+@font-face{font-family:"Assistant";src:url(fonts/Assistant-var.ttf) format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Heebo";src:url(fonts/Heebo-VariableFont_wght.ttf) format("truetype");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#141518;--panel:#1a1c20;--panel2:#1f2126;--line:#2a2d33;--line2:#3a404c;
+  --ink:#F4F1EA;--ink2:#cfd3da;--mute:#8b909a;--gold:#F2B84B;--gold-d:#B36A00;--green:#3FBF6E;--red:#E5484D;
+  --cap:"Assistant",sans-serif;--ui:"Heebo",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.6;padding-bottom:104px}
+a{color:inherit}
+/* top bar, like the editor chrome */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:rgba(20,21,24,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .dots{display:flex;gap:6px}.bar .dots i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.bar .file{font-size:13px;color:var(--ink2);direction:ltr}
+.bar .tc{margin-inline-start:auto;font-variant-numeric:tabular-nums;font-size:13px;color:var(--gold);direction:ltr}
+.wrap{max-width:1160px;margin:0 auto;padding:0 14px}
+/* viewer */
+.viewer{position:relative;margin:14px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;aspect-ratio:4/5;max-height:76vh}
+.viewer img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;filter:saturate(.95)}
+.viewer::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78) 100%)}
+.cap{position:absolute;inset-inline:0;bottom:26px;z-index:2;text-align:center;padding:0 16px}
+.cap h1{margin:0;font-family:var(--cap);font-weight:800;font-size:clamp(34px,10.4vw,64px);line-height:1.04;letter-spacing:-.01em;text-shadow:0 4px 14px rgba(0,0,0,.85),0 0 40px rgba(0,0,0,.5)}
+.cap h1 span{display:block}
+.cap h1 .h{color:var(--gold)}
+.cap h1 span{opacity:0;transform:translateY(14px);animation:in .5s cubic-bezier(.2,.8,.2,1) forwards}
+.cap h1 span:nth-child(2){animation-delay:.35s}.cap h1 span:nth-child(3){animation-delay:.7s}
+@keyframes in{to{opacity:1;transform:none}}
+.stamp{position:absolute;top:12px;right:12px;z-index:2;display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:4px;overflow:hidden;font-family:var(--cap);font-weight:800;font-size:15px;line-height:1}
+.stamp b{padding:7px 9px;background:var(--ink);color:#141518}
+.stamp em{font-style:normal;padding:7px 9px;color:var(--ink);background:rgba(0,0,0,.35)}
+.score{position:absolute;top:12px;left:12px;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;background:rgba(20,21,24,.75);border:1px solid var(--line2);font-family:var(--cap);font-weight:800;font-size:18px;direction:ltr}
+.score i{width:10px;height:10px;border-radius:50%;background:var(--green)}
+.score span{color:var(--green);font-size:15px}
+/* inspector strip */
+.insp{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:var(--panel);margin-top:-10px;padding-top:10px}
+.insp div{padding:12px 12px 13px;border-inline-start:1px solid var(--line)}
+.insp div:first-child{border-inline-start:0}
+.insp b{display:block;font-family:var(--cap);font-weight:800;font-size:19px;line-height:1.1;direction:ltr;text-align:right}
+.insp span{display:block;font-size:12px;color:var(--mute);line-height:1.35;margin-top:3px}
+.sub{font-size:18px;line-height:1.55;color:var(--ink2);margin:22px 2px 4px}
+.note{font-size:12px;color:var(--mute);margin:0 2px}
+/* sections as tracks */
+section{margin-top:44px;scroll-margin-top:60px}
+.trk{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.trk .sw{width:14px;height:28px;border-radius:3px}
+.trk h2{margin:0;font-family:var(--cap);font-weight:800;font-size:30px;line-height:1.1}
+.trk .len{margin-inline-start:auto;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;direction:ltr}
+.intro{color:var(--ink2);margin:0 0 16px}
+/* method: layer rows with real frames */
+.layers{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.layer{display:grid;grid-template-columns:54px 1fr;gap:12px;padding:12px;border-top:1px solid var(--line)}
+.layer:first-child{border-top:0}
+.layer img{width:54px;height:72px;object-fit:cover;border-radius:5px;border:1px solid var(--line2)}
+.layer h3{margin:0 0 3px;font-size:17px;font-weight:700;line-height:1.3}
+.layer h3 small{color:var(--gold);font-weight:700;margin-inline-end:6px;font-variant-numeric:tabular-nums}
+.layer p{margin:0;color:var(--ink2);font-size:15px;line-height:1.55}
+/* install */
+.step{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:10px;overflow:hidden}
+.step .hd{display:flex;align-items:center;gap:10px;padding:12px 12px 0}
+.step .hd input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid var(--line2);border-radius:5px;margin:0;flex:none;cursor:pointer;display:grid;place-items:center}
+.step .hd input:checked{background:var(--green);border-color:var(--green)}
+.step .hd input:checked::after{content:"";width:6px;height:11px;border:solid #0d1a12;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.step h3{margin:0;font-size:17px;font-weight:700}
+.step.done h3{color:var(--mute)}
+.step .bd{padding:6px 12px 12px 12px;padding-inline-start:44px}
+.step p{margin:0 0 8px;color:var(--ink2);font-size:15px}
+.code{position:relative;background:#0e0f11;border:1px solid var(--line);border-radius:7px;padding:11px 12px;padding-inline-start:84px;direction:ltr;text-align:left;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13.5px;line-height:1.6;color:#e8eaee;white-space:pre-wrap;word-break:break-word}
+.code.he{direction:rtl;text-align:right;font-family:var(--ui);font-size:15px;padding-inline-start:12px;padding-inline-end:84px}
+.cp{position:absolute;top:7px;left:7px;height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-family:var(--ui);font-size:13px;font-weight:600;cursor:pointer}
+.cp.ok{background:var(--green);border-color:var(--green);color:#0d1a12}
+.small{font-size:13px;color:var(--mute);margin:8px 0 0}
+.small code{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink2)}
+/* prompts as clips */
+.clip{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:12px;overflow:hidden}
+.clip .strip{display:flex;height:34px;border-bottom:1px solid var(--line);background:#101113}
+.clip .strip img{height:100%;width:auto;flex:1;object-fit:cover;opacity:.55;min-width:0}
+.clip .hd{padding:12px 12px 8px;display:flex;align-items:baseline;gap:10px}
+.clip h3{margin:0;font-size:18px;font-weight:700;line-height:1.3}
+.clip .use{margin-inline-start:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.clip .code{margin:0 12px 12px}
+.clip:nth-child(odd) .strip{box-shadow:inset 0 -3px 0 var(--gold)}
+.clip:nth-child(even) .strip{box-shadow:inset 0 -3px 0 var(--green)}
+footer{margin:48px 0 0;padding:22px 0 10px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+footer b{font-family:var(--cap);font-weight:800;font-size:20px}
+footer p{margin:0;color:var(--ink2);flex-basis:100%}
+footer a{color:var(--gold);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+/* fixed timeline: the signature */
+.tl{position:fixed;inset-inline:0;bottom:0;z-index:30;background:rgba(26,28,32,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+.tl .ruler{display:flex;justify-content:space-between;font-size:10px;color:var(--mute);font-variant-numeric:tabular-nums;direction:rtl;margin:0 2px 4px}
+.tl .tracks{position:relative;display:flex;gap:4px;direction:rtl}
+.tl a{flex:1;display:flex;align-items:center;gap:6px;height:38px;border-radius:5px;padding:0 6px;text-decoration:none;font-size:13px;font-weight:700;color:#141518;overflow:hidden;white-space:nowrap}
+.tl a img{height:28px;width:21px;object-fit:cover;border-radius:3px;flex:none}
+.tl a.m{background:var(--gold)}.tl a.i{background:var(--green)}.tl a.p{background:var(--ink2)}
+.tl .wave{height:12px;margin-top:4px;border-radius:3px;background:repeating-linear-gradient(90deg,#3a404c 0 2px,transparent 2px 4px);mask:linear-gradient(0deg,#000,#000);opacity:.8}
+.tl .head{position:absolute;top:-6px;bottom:-20px;width:2px;background:var(--gold);right:0;transform:translateX(0);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.tl .head::before{content:"";position:absolute;top:-5px;left:-5px;width:12px;height:10px;background:var(--gold);clip-path:polygon(0 0,100% 0,50% 100%)}
+@media (min-width:900px){
+  .top{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:start}
+  .top .side{position:sticky;top:60px}
+  .viewer{max-height:none}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+}
+@media (prefers-reduced-motion:reduce){.cap h1 span{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="file">shave-ep3 · HyperFrames</span><span class="tc" id="tc">00:00:00</span></div>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <div class="viewer">
+        <img src="img/hero.jpg" alt="גל מדבר למצלמה בסרטון שווה או שיווק #3">
+        <div class="stamp"><b id="ser"></b><em id="ep"></em></div>
+        <div class="score"><i></i><span id="verd"></span><b id="sc"></b></div>
+        <div class="cap"><h1 id="ttl"></h1></div>
+      </div>
+      <div class="insp" id="facts"></div>
+    </div>
+    <div class="side">
+      <p class="sub" id="sub"></p>
+      <p class="note" id="fnote"></p>
+    </div>
+  </div>
+  <section id="m"><div class="trk"><span class="sw" style="background:var(--gold)"></span><h2 id="mt"></h2><span class="len">V1</span></div><p class="intro" id="mi"></p><div class="layers" id="method"></div></section>
+  <section id="i"><div class="trk"><span class="sw" style="background:var(--green)"></span><h2 id="it"></h2><span class="len">V2</span></div><p class="intro" id="ii"></p><div id="install"></div></section>
+  <section id="p"><div class="trk"><span class="sw" style="background:var(--ink2)"></span><h2 id="pt"></h2><span class="len">V3</span></div><p class="intro" id="pi"></p><div id="prompts"></div></section>
+  <footer><b id="sign"></b><p id="outro"></p><a id="ig" target="_blank" rel="noopener">@vaknin.ai באינסטגרם</a></footer>
+</main>
+<nav class="tl" aria-label="ניווט בדף">
+  <div class="ruler"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:26</span></div>
+  <div class="tracks" id="tracks">
+    <a class="m" href="#m"><img src="img/f14.jpg" alt="">שיטה</a>
+    <a class="i" href="#i"><img src="img/f40.jpg" alt="">התקנה</a>
+    <a class="p" href="#p"><img src="img/f75.jpg" alt="">פרומפטים</a>
+    <span class="head" id="head"></span>
+  </div>
+  <div class="wave"></div>
+</nav>
+<script>
+// שווה או שיווק #3 - תוכן הנכס, טיוטה 2 (14/12/2026), אחרי בודק עוין. מקור אחד לכל האופציות.
+// עובדות: README של heygen-com/hyperframes, gh api, ועזרת ה-CLI של hyperframes 0.10.43 (init, transcribe, preview), נבדק 14/12/2026.
+window.C = {
+  series: "שווה או שיווק",
+  ep: "#3",
+  score: "10/10",
+  verdict: "שווה",
+  title: ["Claude הפך", "לעורך הווידאו", "שלי"],
+  titleAccent: 2,
+  sub: "שיטת העבודה שלי, מדריך התקנה ו-5 פרומפטים מוכנים ליצירת אנימציות עם HyperFrames ו-Claude Code.",
+  facts: [
+    { k: "102 אלף+", v: "כוכבים ב-GitHub" },
+    { k: "Apache 2.0", v: "קוד פתוח, בלי תשלום על רינדור" },
+    { k: "על המחשב", v: "הרינדור רץ אצלכם" }
+  ],
+  factsNote: "נבדק ב-14/12/2026, גרסה v0.10.43",
+
+  methodTitle: "שיטת העבודה",
+  methodIntro: "ככה נבנה הסרטון ששלח אתכם לכאן. אני לא מבקש מ-Claude ״סרטון״, אני בונה אותו איתו סצנה אחרי סצנה.",
+  method: [
+    { t: "תסריט בטבלה", d: "כל שורה היא משפט אחד, ולידו ״מה רואים״. ככה Claude יודע בדיוק מה לבנות בכל רגע, ולא מנחש את כל הסרטון בבת אחת." },
+    { t: "כמה כיוונים לפני שבונים", d: "לפני כל סצנה אני מבקש ממנו כמה כיוונים ויזואליים שונים, בוחר אחד, ורק אז הוא בונה." },
+    { t: "סצנה = קובץ", d: "בסרטון הזה יש 16 סצנות, וכל אחת נבנתה בקובץ משלה. טעות בסצנה 7 לא שוברת את סצנה 3." },
+    { t: "מסתכלים על פריימים", d: "לפני כל רינדור אני מבקש פריימים מהסצנה כתמונות ומסתכל עליהם בעצמי. ״נראה טוב״ של Claude זה לא בדיקה." },
+    { t: "מתקנים דבר אחד", d: "הטקסט קטן מדי? מבקשים לתקן רק אותו. לא מתחילים מחדש ולא נותנים לו ״לשפר״ את כל השאר." },
+    { t: "גרסה לכל רשת", d: "בסוף מרנדרים קובץ נפרד לאינסטגרם, לטיקטוק וליוטיוב, כל אחד לפי מה שהרשת צריכה." }
+  ],
+
+  installTitle: "מדריך התקנה",
+  installIntro: "חמישה צעדים. הפקודות מתוך ה-README הרשמי ומתוך העזרה של HyperFrames בגרסה 0.10.43.",
+  install: [
+    { t: "בודקים שיש Node, FFmpeg ו-Claude Code",
+      d: "HyperFrames צריך Node.js בגרסה 22.19 ומעלה ו-FFmpeg, ואת Claude Code מותקן. בטרמינל:",
+      code: ["node -v", "ffmpeg -version"],
+      notes: [{ p: "חסר אחד מהם? ב-Mac עם Homebrew:", code: ["brew install node ffmpeg"] }] },
+    { t: "יוצרים פרויקט",
+      d: "הפקודה יוצרת תיקייה לסרטון, אנכי כמו ריל. כשהיא שואלת אם להתקין את הסקילים של HyperFrames, מאשרים. הם נכנסים פעם אחת ועובדים בכל הפרויקטים:",
+      code: ["npx hyperframes init my-video --resolution portrait"] },
+    { t: "פותחים את Claude Code בתיקייה",
+      d: "נכנסים לתיקייה של הסרטון ומפעילים את Claude Code:",
+      code: ["cd my-video", "claude"] },
+    { t: "מבקשים את הסרטון הראשון",
+      d: "כותבים ב-Claude Code. בלי וידאו ובלי מוזיקה, כדי שהפעם הראשונה תעבוד בלי שום חיבור:",
+      code: ["/hyperframes תבנה פתיח של 5 שניות: הכותרת ״הסרטון הראשון שלי״ בעברית, נכנסת ב-fade על רקע כהה."] },
+    { t: "צופים ומרנדרים",
+      d: "פותחים חלון טרמינל נוסף, נכנסים לתיקייה (cd my-video) ומריצים. preview פותח תצוגה חיה בדפדפן ותופס את החלון, render יוצר MP4:",
+      code: ["npx hyperframes preview", "npx hyperframes render"],
+      notes: [{ p: "פעם בכמה זמן מעדכנים את הסקילים:", code: ["npx hyperframes skills update"] }] }
+  ],
+
+  promptsTitle: "5 פרומפטים ליצירת אנימציות",
+  promptsIntro: "מעתיקים ל-Claude Code מתוך תיקיית הפרויקט, מחליפים את מה שבסוגריים המרובעים, ושולחים.",
+  prompts: [
+    { t: "כותרת שנבנית מילה אחרי מילה", use: "פתיח לריל",
+      p: "/hyperframes תבנה פתיח של 4 שניות.\nכותרת בעברית, מימין לשמאל: [הכותרת שלכם].\nכל מילה נכנסת בנפרד, והמילה [המילה החשובה] בצבע [צבע].\nרקע כהה. לפני רינדור תשמור 3 פריימים כתמונות PNG ותפתח לי אותם." },
+    { t: "מונה מספרים וגרף", use: "נתון שרוצים שיזכרו",
+      p: "/hyperframes סצנה של 5 שניות:\nמונה שרץ מ-0 עד [המספר] ב-2 שניות, ומתחתיו הכיתוב [מה המספר אומר].\nאחריו גרף עמודות של [הנתונים], כל עמודה עולה בתורה.\nהספרות ברוחב שווה, כדי שהמספר לא יקפוץ בזמן שהוא רץ." },
+    { t: "כתוביות לסרטון שצילמתם", use: "עריכה של צילום קיים",
+      p: "/hyperframes יש לי סרטון: [הנתיב לקובץ].\nתתמלל אותו בעברית עם whisper, במודל large-v3 ובשפה he.\nתראה לי את התמלול כדי שאתקן שמות ומונחים, ורק אז תוסיף כתוביות: 2-4 מילים בכל פעם, והמילה החשובה בכל שורה בצבע [צבע]." },
+    { t: "מעבר בין סצנות", use: "חיבור שתי סצנות",
+      p: "/hyperframes תוסיף מעבר בין סצנה [מספר] לסצנה [מספר] מתוך הספרייה של HyperFrames.\nתציע לי 3 מעברים שמתאימים לסגנון, תשמור פריים מהאמצע של כל אחד כ-PNG ותפתח לי אותם. אני בוחר, ורק אז אתה מוסיף." },
+    { t: "תיקון נקודתי", use: "כשמשהו אחד לא יושב בסרטון קיים",
+      p: "/hyperframes בסצנה [מספר], [מה לא יושב, למשל: הטקסט קטן מדי].\nתתקן רק את זה ואל תיגע בשום דבר אחר.\nתשמור פריים לפני ואחרי כ-PNG ותפתח לי אותם." }
+  ],
+
+  copy: "להעתקה",
+  copied: "הועתק",
+  sign: "גל · vaknin.ai",
+  outro: "בניתם משהו? תייגו אותי, אני רוצה לראות.",
+  ig: "https://www.instagram.com/vaknin.ai/"
+};
+
+</script>
+<script>
+const iso=s=>esc(s).replace(/((?:\/|[A-Za-z])[\w.\-@/:]*(?:[ ](?:--?)?[A-Za-z0-9][\w.\-@/:]*)*)/g,'<bdi dir="ltr">$1</bdi>');
+const $=id=>document.getElementById(id),esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const frames=["f3","f14","f27","f40","f52","f63","f75","f84"];
+$("ser").textContent=C.series;$("ep").textContent=C.ep;$("verd").textContent=C.verdict;$("sc").textContent=C.score;
+$("ttl").innerHTML=C.title.map((w,i)=>`<span${i===C.titleAccent?' class="h"':''}>${esc(w)}</span>`).join("");
+$("sub").textContent=C.sub;$("fnote").textContent=C.factsNote;
+$("facts").innerHTML=C.facts.map(f=>`<div><b>${esc(f.k)}</b><span>${esc(f.v)}</span></div>`).join("");
+$("mt").textContent=C.methodTitle;$("mi").textContent=C.methodIntro;
+$("method").innerHTML=C.method.map((s,n)=>`<div class="layer"><img src="img/${frames[n+1]}.jpg" alt=""><div><h3><small>${n+1}</small>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></div>`).join("");
+const code=(lines,he)=>{const raw=lines.join("\n");const shown=he?esc(raw).replace(/(\/?[A-Za-z][\w.\-@/]*(?:[ ][A-Za-z0-9][\w.\-@/]*)*)/g,"<bdi dir=\"ltr\">$1</bdi>"):esc(raw);return `<div class="code${he?' he':''}" data-t="${esc(raw)}"><button class="cp" type="button">${C.copy}</button>${shown}</div>`};
+$("it").textContent=C.installTitle;$("ii").textContent=C.installIntro;
+$("install").innerHTML=C.install.map((s,n)=>`<div class="step"><div class="hd"><input type="checkbox" aria-label="סימון צעד ${n+1}"><h3>${n+1}. ${esc(s.t)}</h3></div><div class="bd"><p>${esc(s.d)}</p>${code(s.code,/[א-ת]/.test(s.code.join("")))}${(s.notes||[]).map(n=>`<p class="small">${esc(n.p)}</p>${code(n.code,false)}`).join("")}</div></div>`).join("");
+$("pt").textContent=C.promptsTitle;$("pi").textContent=C.promptsIntro;
+$("prompts").innerHTML=C.prompts.map((p,n)=>`<div class="clip"><div class="strip">${frames.slice(n,n+4).map(f=>`<img src="img/${f}.jpg" alt="">`).join("")}</div><div class="hd"><h3>${esc(p.t)}</h3><span class="use">${esc(p.use)}</span></div>${code([p.p],true)}</div>`).join("");
+$("sign").textContent=C.sign;$("outro").textContent=C.outro;$("ig").href=C.ig;
+document.addEventListener("click",e=>{const b=e.target.closest(".cp");if(!b)return;const t=b.parentElement.dataset.t;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()})
+  .finally(()=>{b.textContent=C.copied;b.classList.add("ok");setTimeout(()=>{b.textContent=C.copy;b.classList.remove("ok")},1600)})});
+document.addEventListener("change",e=>{if(e.target.matches(".step input"))e.target.closest(".step").classList.toggle("done",e.target.checked)});
+// playhead follows scroll, timecode maps to the video's 86s
+const head=$("head"),tr=$("tracks"),tc=$("tc");
+function tick(){const max=document.documentElement.scrollHeight-innerHeight;const r=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+  head.style.transform=`translateX(${-r*(tr.clientWidth-2)}px)`;const s=Math.round(r*86.84*30),f=s%30,sec=Math.floor(s/30);
+  tc.textContent=`00:${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}:${String(f).padStart(2,"0")}`.slice(3)}
+addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick();
+</script>
+</body>
+</html>
