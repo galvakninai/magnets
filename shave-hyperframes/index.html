@@ -25,16 +25,16 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.6;padding-bottom:104px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.6;padding-bottom:128px}
 a{color:inherit}
 /* top bar, like the editor chrome */
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:rgba(20,21,24,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:rgba(20,21,24,.98);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar .dots{display:flex;gap:6px}.bar .dots i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
 .bar .file{font-size:13px;color:var(--ink2);direction:ltr}
 .bar .tc{margin-inline-start:auto;font-variant-numeric:tabular-nums;font-size:13px;color:var(--gold);direction:ltr}
 .wrap{max-width:1160px;margin:0 auto;padding:0 14px}
 /* viewer */
-.viewer{position:relative;margin:14px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;aspect-ratio:4/5;max-height:76vh}
+.viewer{position:relative;margin:14px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#000;aspect-ratio:4/5;max-height:max(240px,calc(100svh - 350px));width:100%}
 .viewer img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;filter:saturate(.95)}
 .viewer::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78) 100%)}
 .cap{position:absolute;inset-inline:0;bottom:26px;z-index:2;text-align:center;padding:0 16px}
@@ -44,17 +44,17 @@ a{color:inherit}
 .cap h1 span{opacity:0;transform:translateY(14px);animation:in .5s cubic-bezier(.2,.8,.2,1) forwards}
 .cap h1 span:nth-child(2){animation-delay:.35s}.cap h1 span:nth-child(3){animation-delay:.7s}
 @keyframes in{to{opacity:1;transform:none}}
-.stamp{position:absolute;top:12px;right:12px;z-index:2;display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:4px;overflow:hidden;font-family:var(--cap);font-weight:800;font-size:15px;line-height:1}
-.stamp b{padding:7px 9px;background:var(--ink);color:#141518}
-.stamp em{font-style:normal;padding:7px 9px;color:var(--ink);background:rgba(0,0,0,.35)}
-.score{position:absolute;top:12px;left:12px;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;background:rgba(20,21,24,.75);border:1px solid var(--line2);font-family:var(--cap);font-weight:800;font-size:18px;direction:ltr}
+.stamp{position:absolute;top:12px;right:12px;z-index:2;display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:4px;overflow:hidden;font-family:var(--cap);font-weight:800;font-size:clamp(12px,3.8vw,15px);line-height:1}
+.stamp b{padding:7px clamp(6px,2vw,9px);background:var(--ink);color:#141518}
+.stamp em{font-style:normal;padding:7px clamp(6px,2vw,9px);color:var(--ink);background:rgba(0,0,0,.35)}
+.score{position:absolute;top:12px;left:12px;z-index:2;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;background:rgba(20,21,24,.75);border:1px solid var(--line2);font-family:var(--cap);font-weight:800;font-size:clamp(14px,4.4vw,18px);direction:ltr}
 .score i{width:10px;height:10px;border-radius:50%;background:var(--green)}
 .score span{color:var(--green);font-size:15px}
 /* inspector strip */
 .insp{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:var(--panel);margin-top:-10px;padding-top:10px}
-.insp div{padding:12px 12px 13px;border-inline-start:1px solid var(--line)}
+.insp div{padding:12px 10px 13px;border-inline-start:1px solid var(--line)}
 .insp div:first-child{border-inline-start:0}
-.insp b{display:block;font-family:var(--cap);font-weight:800;font-size:19px;line-height:1.1;direction:ltr;text-align:right}
+.insp b{display:block;font-family:var(--cap);font-weight:800;font-size:clamp(14px,4.6vw,18px);line-height:1.1;white-space:nowrap}
 .insp span{display:block;font-size:12px;color:var(--mute);line-height:1.35;margin-top:3px}
 .sub{font-size:18px;line-height:1.55;color:var(--ink2);margin:22px 2px 4px}
 .note{font-size:12px;color:var(--mute);margin:0 2px}
@@ -85,14 +85,14 @@ section{margin-top:44px;scroll-margin-top:60px}
 .step p{margin:0 0 8px;color:var(--ink2);font-size:15px}
 .code{position:relative;background:#0e0f11;border:1px solid var(--line);border-radius:7px;padding:11px 12px;padding-inline-start:84px;direction:ltr;text-align:left;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13.5px;line-height:1.6;color:#e8eaee;white-space:pre-wrap;word-break:break-word}
 .code.he{direction:rtl;text-align:right;font-family:var(--ui);font-size:15px;padding-inline-start:12px;padding-inline-end:84px}
-.cp{position:absolute;top:7px;left:7px;height:30px;padding:0 10px;border-radius:6px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-family:var(--ui);font-size:13px;font-weight:600;cursor:pointer}
+.cp{position:absolute;top:5px;left:5px;height:40px;min-width:72px;padding:0 10px;border-radius:6px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-family:var(--ui);font-size:13px;font-weight:600;cursor:pointer}
 .cp.ok{background:var(--green);border-color:var(--green);color:#0d1a12}
 .small{font-size:13px;color:var(--mute);margin:8px 0 0}
 .small code{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink2)}
 /* prompts as clips */
 .clip{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:12px;overflow:hidden}
-.clip .strip{display:flex;height:34px;border-bottom:1px solid var(--line);background:#101113}
-.clip .strip img{height:100%;width:auto;flex:1;object-fit:cover;opacity:.55;min-width:0}
+.clip .strip{display:flex;height:46px;border-bottom:1px solid var(--line);background:#101113}
+.clip .strip img{height:100%;width:auto;flex:1;object-fit:cover;object-position:50% 30%;opacity:.6;min-width:0}
 .clip .hd{padding:12px 12px 8px;display:flex;align-items:baseline;gap:10px}
 .clip h3{margin:0;font-size:18px;font-weight:700;line-height:1.3}
 .clip .use{margin-inline-start:auto;font-size:12px;color:var(--mute);white-space:nowrap}
@@ -104,10 +104,10 @@ footer b{font-family:var(--cap);font-weight:800;font-size:20px}
 footer p{margin:0;color:var(--ink2);flex-basis:100%}
 footer a{color:var(--gold);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 /* fixed timeline: the signature */
-.tl{position:fixed;inset-inline:0;bottom:0;z-index:30;background:rgba(26,28,32,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+.tl{position:fixed;inset-inline:0;bottom:0;z-index:30;background:rgba(26,28,32,.985);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
 .tl .ruler{display:flex;justify-content:space-between;font-size:10px;color:var(--mute);font-variant-numeric:tabular-nums;direction:rtl;margin:0 2px 4px}
 .tl .tracks{position:relative;display:flex;gap:4px;direction:rtl}
-.tl a{flex:1;display:flex;align-items:center;gap:6px;height:38px;border-radius:5px;padding:0 6px;text-decoration:none;font-size:13px;font-weight:700;color:#141518;overflow:hidden;white-space:nowrap}
+.tl a{flex:1;display:flex;align-items:center;gap:6px;height:44px;border-radius:5px;padding:0 6px;text-decoration:none;font-size:13px;font-weight:700;color:#141518;overflow:hidden;white-space:nowrap}
 .tl a img{height:28px;width:21px;object-fit:cover;border-radius:3px;flex:none}
 .tl a.m{background:var(--gold)}.tl a.i{background:var(--green)}.tl a.p{background:var(--ink2)}
 .tl .wave{height:12px;margin-top:4px;border-radius:3px;background:repeating-linear-gradient(90deg,#3a404c 0 2px,transparent 2px 4px);mask:linear-gradient(0deg,#000,#000);opacity:.8}
@@ -120,6 +120,14 @@ footer a{color:var(--gold);font-weight:700;text-decoration:none;display:inline-f
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 }
 @media (prefers-reduced-motion:reduce){.cap h1 span{animation:none;opacity:1;transform:none}}
+.jump{display:flex;gap:8px;margin:14px 2px 0}
+.jump a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;font-weight:700;text-decoration:none;font-size:15px}
+.jump a:first-child{background:var(--gold);color:#1d1d1b}.jump a:last-child{border:1px solid var(--line2);color:var(--ink)}
+.code:not(.he){white-space:pre;overflow-x:auto;font-variant-ligatures:none;padding-inline-start:92px}
+.code.he{padding-inline-end:92px}
+.ph{color:var(--gold);font-weight:700}
+.cp.bad{background:var(--panel2);border-color:var(--gold);color:var(--gold)}
+html{scroll-padding-top:56px}
 </style>
 </head>
 <body>
@@ -134,16 +142,17 @@ footer a{color:var(--gold);font-weight:700;text-decoration:none;display:inline-f
         <div class="cap"><h1 id="ttl"></h1></div>
       </div>
       <div class="insp" id="facts"></div>
+      <div class="jump"><a href="#p">לפרומפטים</a><a href="#i">למדריך ההתקנה</a></div>
     </div>
     <div class="side">
       <p class="sub" id="sub"></p>
       <p class="note" id="fnote"></p>
     </div>
   </div>
-  <section id="m"><div class="trk"><span class="sw" style="background:var(--gold)"></span><h2 id="mt"></h2><span class="len">V1</span></div><p class="intro" id="mi"></p><div class="layers" id="method"></div></section>
-  <section id="i"><div class="trk"><span class="sw" style="background:var(--green)"></span><h2 id="it"></h2><span class="len">V2</span></div><p class="intro" id="ii"></p><div id="install"></div></section>
-  <section id="p"><div class="trk"><span class="sw" style="background:var(--ink2)"></span><h2 id="pt"></h2><span class="len">V3</span></div><p class="intro" id="pi"></p><div id="prompts"></div></section>
-  <footer><b id="sign"></b><p id="outro"></p><a id="ig" target="_blank" rel="noopener">@vaknin.ai באינסטגרם</a></footer>
+  <section id="m"><div class="trk"><span class="sw" style="background:var(--gold)"></span><h2 id="mt"></h2></div><p class="intro" id="mi"></p><div class="layers" id="method"></div></section>
+  <section id="i"><div class="trk"><span class="sw" style="background:var(--green)"></span><h2 id="it"></h2></div><p class="intro" id="ii"></p><div id="install"></div></section>
+  <section id="p"><div class="trk"><span class="sw" style="background:var(--ink2)"></span><h2 id="pt"></h2></div><p class="intro" id="pi"></p><div id="prompts"></div></section>
+  <footer><b id="sign"></b><p id="outro"></p><a id="ig" target="_blank" rel="noopener"><bdi dir="ltr">@vaknin.ai</bdi>&nbsp;באינסטגרם</a></footer>
 </main>
 <nav class="tl" aria-label="ניווט בדף">
   <div class="ruler"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:26</span></div>
@@ -167,7 +176,7 @@ window.C = {
   titleAccent: 2,
   sub: "שיטת העבודה שלי, מדריך התקנה ו-5 פרומפטים מוכנים ליצירת אנימציות עם HyperFrames ו-Claude Code.",
   facts: [
-    { k: "102 אלף+", v: "כוכבים ב-GitHub" },
+    { k: "מעל 102 אלף", v: "כוכבים ב-GitHub" },
     { k: "Apache 2.0", v: "קוד פתוח, בלי תשלום על רינדור" },
     { k: "על המחשב", v: "הרינדור רץ אצלכם" }
   ],
@@ -188,7 +197,7 @@ window.C = {
   installIntro: "חמישה צעדים. הפקודות מתוך ה-README הרשמי ומתוך העזרה של HyperFrames בגרסה 0.10.43.",
   install: [
     { t: "בודקים שיש Node, FFmpeg ו-Claude Code",
-      d: "HyperFrames צריך Node.js בגרסה 22.19 ומעלה ו-FFmpeg, ואת Claude Code מותקן. בטרמינל:",
+      d: "HyperFrames צריך Node.js בגרסה 22.19 ומעלה ו-FFmpeg, וגם Claude Code מותקן אצלכם. בטרמינל:",
       code: ["node -v", "ffmpeg -version"],
       notes: [{ p: "חסר אחד מהם? ב-Mac עם Homebrew:", code: ["brew install node ffmpeg"] }] },
     { t: "יוצרים פרויקט",
@@ -239,20 +248,25 @@ $("sub").textContent=C.sub;$("fnote").textContent=C.factsNote;
 $("facts").innerHTML=C.facts.map(f=>`<div><b>${esc(f.k)}</b><span>${esc(f.v)}</span></div>`).join("");
 $("mt").textContent=C.methodTitle;$("mi").textContent=C.methodIntro;
 $("method").innerHTML=C.method.map((s,n)=>`<div class="layer"><img src="img/${frames[n+1]}.jpg" alt=""><div><h3><small>${n+1}</small>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></div>`).join("");
-const code=(lines,he)=>{const raw=lines.join("\n");const shown=he?esc(raw).replace(/(\/?[A-Za-z][\w.\-@/]*(?:[ ][A-Za-z0-9][\w.\-@/]*)*)/g,"<bdi dir=\"ltr\">$1</bdi>"):esc(raw);return `<div class="code${he?' he':''}" data-t="${esc(raw)}"><button class="cp" type="button">${C.copy}</button>${shown}</div>`};
+const code=(lines,he)=>{const raw=lines.join("\n");const shown=he?esc(raw).replace(/(\/?[A-Za-z][\w.\-@/]*(?:[ ][A-Za-z0-9][\w.\-@/]*)*)/g,"<bdi dir=\"ltr\">$1</bdi>").replace(/\[[^\]]+\]/g,"<span class=\"ph\">$&</span>"):esc(raw);return `<div class="code${he?' he':''}" data-t="${esc(raw)}"><button class="cp" type="button">${C.copy}</button>${shown}</div>`};
 $("it").textContent=C.installTitle;$("ii").textContent=C.installIntro;
 $("install").innerHTML=C.install.map((s,n)=>`<div class="step"><div class="hd"><input type="checkbox" aria-label="סימון צעד ${n+1}"><h3>${n+1}. ${esc(s.t)}</h3></div><div class="bd"><p>${esc(s.d)}</p>${code(s.code,/[א-ת]/.test(s.code.join("")))}${(s.notes||[]).map(n=>`<p class="small">${esc(n.p)}</p>${code(n.code,false)}`).join("")}</div></div>`).join("");
 $("pt").textContent=C.promptsTitle;$("pi").textContent=C.promptsIntro;
 $("prompts").innerHTML=C.prompts.map((p,n)=>`<div class="clip"><div class="strip">${frames.slice(n,n+4).map(f=>`<img src="img/${f}.jpg" alt="">`).join("")}</div><div class="hd"><h3>${esc(p.t)}</h3><span class="use">${esc(p.use)}</span></div>${code([p.p],true)}</div>`).join("");
 $("sign").textContent=C.sign;$("outro").textContent=C.outro;$("ig").href=C.ig;
-document.addEventListener("click",e=>{const b=e.target.closest(".cp");if(!b)return;const t=b.parentElement.dataset.t;
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()})
-  .finally(()=>{b.textContent=C.copied;b.classList.add("ok");setTimeout(()=>{b.textContent=C.copy;b.classList.remove("ok")},1600)})});
+function fallbackCopy(t){const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:-9999px;opacity:0";document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>fallbackCopy(t));return Promise.resolve(fallbackCopy(t))}
+document.addEventListener("click",e=>{const b=e.target.closest(".cp");if(!b)return;const box=b.parentElement,t=box.dataset.t;
+  copyText(t).then(ok=>{if(ok){b.textContent=C.copied;b.classList.add("ok")}else{const r=document.createRange();r.selectNodeContents(box);r.setStartAfter(b);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent="סמנו והעתיקו";b.classList.add("bad")}
+  setTimeout(()=>{b.textContent=C.copy;b.classList.remove("ok","bad")},2200)})});
 document.addEventListener("change",e=>{if(e.target.matches(".step input"))e.target.closest(".step").classList.toggle("done",e.target.checked)});
 // playhead follows scroll, timecode maps to the video's 86s
 const head=$("head"),tr=$("tracks"),tc=$("tc");
+const secs=["m","i","p"].map(id=>document.getElementById(id)),clips=[...tr.querySelectorAll("a")];
 function tick(){const max=document.documentElement.scrollHeight-innerHeight;const r=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
-  head.style.transform=`translateX(${-r*(tr.clientWidth-2)}px)`;const s=Math.round(r*86.84*30),f=s%30,sec=Math.floor(s/30);
+  const y=scrollY+innerHeight*.35,tb=tr.getBoundingClientRect();let k=-1;secs.forEach((el,n)=>{if(y>=el.offsetTop)k=n});
+  let x=tb.right;if(k>=0){const el=secs[k],f=Math.min(1,Math.max(0,(y-el.offsetTop)/el.offsetHeight)),cb=clips[k].getBoundingClientRect();x=cb.right-f*cb.width}
+  head.style.transform=`translateX(${Math.min(0,x-tb.right)}px)`;const s=Math.round(r*86.84*30),f=s%30,sec=Math.floor(s/30);
   tc.textContent=`00:${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}:${String(f).padStart(2,"0")}`.slice(3)}
 addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);tick();
 </script>
