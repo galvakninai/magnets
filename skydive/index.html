@@ -1,0 +1,214 @@
+<!doctype html><html lang=he dir=rtl><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>מדריך הפעלה ל-Skydive | vaknin.ai</title>
+<link rel=canonical href="https://galvakninai.github.io/magnets/skydive/">
+<meta property=og:url content="https://galvakninai.github.io/magnets/skydive/"><meta property=og:type content=website><meta name=twitter:card content=summary_large_image>
+<meta name=description content="מדריך בעברית ל-Skydive של OpenAI: מה צריך, איך מפעילים, אילו הרשאות לתת, קיצורי המקלדת וכמה שעות בשבוע יש בכל מנוי.">
+<meta property=og:title content="מדריך הפעלה ל-Skydive | vaknin.ai"><meta property=og:image content="https://galvakninai.github.io/magnets/skydive/og.jpg"><meta property=og:locale content=he_IL><meta property=og:description content="מה צריך, איך מפעילים, אילו הרשאות לתת, קיצורי המקלדת וכמה שעות בשבוע יש בכל מנוי."><meta property=og:image:width content=1080><meta property=og:image:height content=1080><meta property=og:image:alt content="גל ורובוט ליד מחשב נייד, והכיתוב: העובד החדש שלי, Skydive"><meta name=twitter:image content="https://galvakninai.github.io/magnets/skydive/og.jpg">
+<meta name=theme-color content="#d9ecf5">
+<link rel=preconnect href="https://fonts.googleapis.com"><link rel=preconnect href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@500;600&display=swap" rel=stylesheet>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{direction:rtl;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.cp bdi{white-space:normal}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+main{display:grid;gap:var(--gap);padding:0 18px 40px;max-width:720px;margin:0 auto}
+h1{text-wrap:balance}h2{text-wrap:balance}
+ul,ol{list-style:none}
+.checks li{position:relative;padding-inline-start:30px;margin-top:12px}
+.checks li:before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:16px;height:16px;border-radius:50%;background:var(--ok)}
+.checks li.no:before{background:var(--nobg);box-shadow:inset 0 0 0 2px var(--no)}
+.steps{counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-inline-start:46px;margin-top:16px;min-height:34px}
+.steps li:before{content:counter(s);position:absolute;inset-inline-start:0;top:-2px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.keys{display:inline-flex;align-items:center;gap:4px;direction:ltr;white-space:nowrap;vertical-align:middle}
+kbd{font:600 14px/1 var(--latin);padding:7px 10px;border-radius:8px;min-width:30px;text-align:center}
+.plus{opacity:.6;font-size:13px}
+.perms li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}
+.perms li:last-child{border:0}
+.pn{font-weight:700}.pd{grid-column:1;opacity:.8;font-size:15px}
+.tag{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+.kbd-list div{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
+.kbd-list div:last-child{border:0}
+.x2,.mouse{font-weight:700;font-size:15px}
+.hours{width:100%;border-collapse:collapse;margin-top:6px}
+.hours th{text-align:start;font-size:14px;font-weight:600;opacity:.75;padding:8px 0}
+.hours td{padding:12px 0;border-top:1px solid var(--line)}
+.hours td b{font-size:22px}
+.hours td:first-child{width:58%;padding-inline-end:12px}
+.hours small{display:block;font-size:14px;opacity:.8}
+.warn{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:15px}
+.note{font-size:15px;opacity:.85;margin-bottom:6px}
+.tasks{display:grid;gap:12px;margin-top:10px}
+.tasks li{display:grid;gap:8px}
+.td{font-weight:600}
+.cp{all:unset;cursor:pointer;direction:ltr;text-align:left;font:500 15px/1.45 var(--latin);padding:12px 14px;border-radius:12px;min-height:44px;box-sizing:border-box;transition:transform .15s,background .2s}
+.cp:active{transform:scale(.98)}
+.cp:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.cp.ok{position:relative}.cp.ok:after{content:attr(data-msg);position:absolute;top:-10px;left:12px;font:700 12px Heebo;padding:3px 8px;border-radius:999px;background:var(--ok);color:#06231a}
+.cover{margin:0 auto 26px;width:min(100%,400px);aspect-ratio:3/4;border-radius:22px;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.foot{max-width:720px;margin:0 auto;padding:10px 22px 56px;font-size:14px;text-align:center}
+.foot p+p{margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--latin:Inter,Heebo,sans-serif;--focus:#5b6cff;--ok:#3ccf9b;--no:#e0567a;--nobg:#fff;--line:rgba(30,40,80,.1);--gap:18px}
+body{font:400 17px/1.6 Heebo,sans-serif;color:#17203a;background:#cfe3f3}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;background:
+ radial-gradient(40% 35% at 15% 10%,#8fe0ea 0,transparent 70%),radial-gradient(45% 40% at 90% 20%,#c9b6f7 0,transparent 70%),
+ radial-gradient(45% 40% at 20% 75%,#ffc9a8 0,transparent 70%),radial-gradient(50% 45% at 85% 85%,#9fd0ff 0,transparent 70%),#e8eef9;
+ filter:saturate(1.1);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(4deg)}}
+.hero{padding:64px 22px 34px;text-align:center}
+.by{font-weight:600;font-size:15px;color:#3b4766}
+h1{font-weight:800;font-size:clamp(38px,10vw,64px);line-height:1.05;letter-spacing:-.02em;margin-top:14px}
+h1 bdi{font-family:Inter;letter-spacing:-.04em}
+.lede{max-width:520px;margin:16px auto 0;font-size:18px;color:#2c3757}
+.hero{padding-top:28px}.cover{box-shadow:0 30px 60px -24px rgba(40,60,120,.55);border:6px solid rgba(255,255,255,.85)}
+.toc a{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);color:#17203a}
+.card{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.95);border-radius:16px;box-shadow:0 20px 50px -20px rgba(40,60,120,.35);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:rgba(245,247,252,.9);border-bottom:1px solid var(--line);direction:ltr}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{flex:1;text-align:center;font-size:13px;font-weight:600;color:#5a6482;margin-right:45px;direction:rtl}
+.body{padding:20px 20px 24px}
+h2{font-size:24px;font-weight:800;margin-bottom:6px}
+.steps li:before{background:linear-gradient(135deg,#7fd6e6,#b9a4f3);color:#fff}
+kbd{background:#fff;border:1px solid #d5dbea;box-shadow:0 2px 0 #c7cee0;color:#17203a}
+.tag{background:#eef0f6;color:#3b4766}.tag.must{background:#17203a;color:#fff}
+.warn{background:linear-gradient(135deg,rgba(255,201,168,.45),rgba(201,182,247,.45))}
+.cp{background:#f3f5fb;border:1px solid #e1e6f2;color:#17203a}.cp:hover{background:#e9eefa}
+.foot{color:#2c3757}
+.checks li{padding-inline-start:0}.checks li:before{display:none}
+.checks li{padding-bottom:12px;border-bottom:1px solid var(--line)}.checks li:last-child{border:0;padding-bottom:0}
+.checks li.no{color:#8a2340}
+.steps li{padding-inline-start:30px}.steps li:before{background:none;color:#5b6cff;width:auto;height:auto;font-size:20px;font-weight:800;top:-1px;display:block}
+.tag,.tag.must{background:none;padding:0;border-radius:0;font-size:14px;color:#5a6482}.tag.must{color:#17203a}
+.warn{background:#f4f6fb;border-radius:10px}
+.cp.ok:after{position:static;display:block;background:none;color:#17663f;padding:4px 0 0;font:600 13px Heebo;text-align:right;direction:rtl}
+</style>
+<body class="opt-A">
+
+<header class=hero>
+  <div class=hero-in>
+    <figure class=cover><img src="cover.jpg" width=810 height=1080 alt="גל ורובוט ליד מחשב נייד, והכיתוב: העובד החדש שלי, Skydive" fetchpriority=high></figure>
+    <p class=by>מדריך עצמאי של גל, <bdi>vaknin.ai</bdi></p>
+    <h1>מדריך הפעלה ל-<bdi>Skydive</bdi></h1>
+    <p class=lede>מה צריך, איך מפעילים, אילו הרשאות לתת, קיצורי המקלדת, וכמה שעות בשבוע יש לכם בכל מנוי.</p>
+  </div>
+</header>
+
+<main>
+<section id=need class=card>
+  <div class=bar><i></i><i></i><i></i><span>לפני שמתחילים</span></div>
+  <div class=body>
+  <h2>מה צריך</h2>
+  <ul class=checks>
+    <li><b>מק</b> עם אפליקציית <bdi>ChatGPT</bdi> למחשב. אין גרסת ווב, <bdi>iOS</bdi> או אנדרואיד. לפי <bdi>OpenAI</bdi>, גרסת <bdi>Windows</bdi> בדרך.</li>
+    <li><b>מנוי <bdi>Pro</bdi></b> (<bdi>100</bdi>, <bdi>200</bdi> או <bdi>500</bdi>) מחוץ ל-<bdi>EEA</bdi>, בריטניה ושוויץ, <b>או מנוי <bdi>Business Premium</bdi></b> בכל מקום.</li>
+    <li class=no>לא זמין ב-<bdi>Plus</bdi> ולא ב-<bdi>Business Standard</bdi>.</li>
+  </ul>
+  </div>
+</section>
+
+<section id=start class=card>
+  <div class=bar><i></i><i></i><i></i><span>הפעלה</span></div>
+  <div class=body>
+  <h2>הפעלה בארבעה צעדים</h2>
+  <ol class=steps>
+    <li><b>מעדכנים</b> את אפליקציית <bdi>ChatGPT</bdi> במק לגרסה האחרונה.</li>
+    <li><b>מוצאים</b> את <bdi>Skydive</bdi> בתחתית הסרגל הצדדי, ליד הפרופיל שלכם.</li>
+    <li><b>מאשרים</b> את ההרשאות שהוא מבקש (הסעיף הבא).</li>
+    <li><b>זוכרים</b> את קיצור ברירת המחדל: <span class=keys><kbd>Control</kbd><span class=plus>+</span><kbd>Space</kbd></span></li>
+  </ol>
+  </div>
+</section>
+
+<section id=perm class=card>
+  <div class=bar><i></i><i></i><i></i><span>הרשאות</span></div>
+  <div class=body>
+  <h2>אילו הרשאות לתת</h2>
+  <p class=note><bdi>Skydive</bdi> מבקש שלוש הרשאות במק. המיקרופון הוא רשות.</p>
+  <ul class=perms>
+    <li><span class=pn><bdi>Screen Recording</bdi></span><span class=pd>הקלטת מסך</span></li>
+    <li><span class=pn><bdi>Accessibility</bdi></span><span class=pd>נגישות</span></li>
+    <li><span class=pn>מיקרופון</span><span class=pd>רשות</span></li>
+  </ul>
+  </div>
+</section>
+
+<section id=keys class=card>
+  <div class=bar><i></i><i></i><i></i><span>קיצורי מקלדת</span></div>
+  <div class=body>
+  <h2>קיצורי המקלדת</h2>
+  <dl class=kbd-list>
+    <div><dt><span class=keys><kbd>Control</kbd><span class=plus>+</span><kbd>Space</kbd></span></dt><dd>קיצור ברירת המחדל של <bdi>Skydive</bdi></dd></div>
+    <div><dt><span class=keys><kbd>Command</kbd><span class=plus>+</span><kbd>D</kbd></span></dt><dd>מעבר בין קול להקלדה, באותה שיחה</dd></div>
+    <div><dt><span class=keys><kbd>Esc</kbd></span> <span class=x2>פעמיים, בתוך שנייה</span></dt><dd>עצירה. אפשר גם ללחוץ <bdi>Stop</bdi></dd></div>
+  </dl>
+  <p class=note>ובכל רגע, הזזת העכבר מחזירה לכם את השליטה.</p>
+  </div>
+</section>
+
+<section id=hours class=card>
+  <div class=bar><i></i><i></i><i></i><span>שעות בשבוע</span></div>
+  <div class=body>
+  <h2>כמה שעות בשבוע יש לכם</h2>
+  <table class=hours>
+    <thead><tr><th>מנוי</th><th>שעות בשבוע</th></tr></thead>
+    <tbody>
+      <tr><td><bdi>Pro 100</bdi></td><td><b>5</b></td></tr>
+      <tr><td><bdi>Pro 200</bdi></td><td><b>10</b></td></tr>
+      <tr><td><bdi>Pro 500</bdi></td><td><b>25</b><small>במצב <bdi>Fastest</bdi>: <bdi>2.7</bdi></small></td></tr>
+      <tr><td><bdi>Business Premium</bdi></td><td><b>5</b></td></tr>
+    </tbody>
+  </table>
+  <p class=warn><b>מה מוריד מהן:</b> המספרים נכונים רק אם כל המכסה הולכת ל-<bdi>Skydive</bdi>. המכסה משותפת עם <bdi>ChatGPT Work</bdi> ו-<bdi>Codex</bdi>, אז כל שימוש בהם מוריד מהשעות. ומצב <bdi>Fastest</bdi> שורף אותן מהר יותר: ב-<bdi>Pro 500</bdi> נשארות <bdi>2.7</bdi> שעות במקום <bdi>25</bdi>.</p>
+  </div>
+</section>
+
+<section id=try class=card>
+  <div class=bar><i></i><i></i><i></i><span>5 משימות</span></div>
+  <div class=body>
+  <h2>5 משימות ראשונות לנסות</h2>
+  <p class=note>כולן מתוך ריל ההשקה של <bdi>OpenAI</bdi>, שם דיברו איתו באנגלית. "this" ו-"that" מתייחסים למה שפתוח אצלכם על המסך. לחיצה מעתיקה את המשפט.</p>
+  <ol class=tasks>
+    <li><span class=td>להציג את היומן</span><button class=cp data-t="Let me see my calendar."><bdi lang=en>Let me see my calendar.</bdi></button></li>
+    <li><span class=td>להפוך מתכון לרשימת מצרכים</span><button class=cp data-t="Can you read this recipe and make it a list with all the ingredients?"><bdi lang=en>Can you read this recipe and make it a list with all the ingredients?</bdi></button></li>
+    <li><span class=td>לפתוח את המייל</span><button class=cp data-t="Can you open up my email?"><bdi lang=en>Can you open up my email?</bdi></button></li>
+    <li><span class=td>להניח מסלול על מפת גבהים</span><button class=cp data-t="Can you overlay this on top of that elevation map?"><bdi lang=en>Can you overlay this on top of that elevation map?</bdi></button></li>
+    <li><span class=td>הקלטת מסך של שלוש שניות, ואז לצרף אותה לתשובה במייל</span><button class=cp data-t="Take this and make a three-second screen recording. And then attach it to a reply to Kate's email."><bdi lang=en>Take this and make a three-second screen recording. And then attach it to a reply to Kate's email.</bdi></button></li>
+  </ol>
+  </div>
+</section>
+
+<section id=privacy class=card>
+  <div class=bar><i></i><i></i><i></i><span>פרטיות</span></div>
+  <div class=body>
+  <h2>מה כדאי לדעת על פרטיות</h2>
+  <ul class=checks>
+    <li>לפי <bdi>OpenAI</bdi>, וידאו ואודיו מ-<bdi>Skydive</bdi> לא נשמרים ולא משמשים לאימון.</li>
+    <li>אם בדיקת בטיחות מסמנת משהו, עלולים להישמר תמליל, תקציר טקסט של המסך ורישום של הפעולות.</li>
+    <li>לפני שליחת הודעה או מחיקה לצמיתות, הוא עוצר לכמה שניות.</li>
+  </ul>
+  </div>
+</section>
+</main>
+
+<footer class=foot>
+  <p>המדריך עצמאי ולא קשור ל-<bdi>OpenAI</bdi>. הנתונים מהמקורות הרשמיים, נכון ל-<bdi>15/12/2026</bdi>, ומשפטי הדוגמה מריל ההשקה של <bdi>OpenAI</bdi>. המקורות:
+  <a href="https://openai.com/index/meet-skydive/" rel=noopener>הבלוג של <bdi>OpenAI</bdi></a> ו<a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel=noopener>דף העזרה</a>.</p>
+  <p class=sig>גל, <bdi>vaknin.ai</bdi></p>
+</footer>
+
+<p class=sr aria-live=polite id=live></p><script>
+{const live=document.getElementById('live');
+function fb(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+ let ok=false;try{await navigator.clipboard.writeText(b.dataset.t);ok=true}catch(e){ok=fb(b.dataset.t)}
+ b.dataset.msg=ok?'הועתק':'לא הצלחתי להעתיק. לחצו לחיצה ארוכה על המשפט';b.classList.add('ok');live.textContent=b.dataset.msg;
+ setTimeout(()=>b.classList.remove('ok'),ok?1400:4000)}))}
+</script>
+</body></html>

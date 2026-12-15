@@ -1,7 +1,7 @@
 <!doctype html><html lang=he dir=rtl><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>מדריך הפעלה ל-Skydive | vaknin.ai</title>
 <meta name=description content="מדריך בעברית ל-Skydive של OpenAI: מה צריך, איך מפעילים, אילו הרשאות לתת, קיצורי המקלדת וכמה שעות בשבוע יש בכל מנוי.">
-<meta property=og:title content="מדריך הפעלה ל-Skydive | vaknin.ai"><meta property=og:image content="https://galvakninai.github.io/magnets/skydive/og.jpg"><meta property=og:locale content=he_IL>
+<meta property=og:title content="מדריך הפעלה ל-Skydive | vaknin.ai"><meta property=og:image content="https://galvakninai.github.io/magnets/skydive/og.jpg"><meta property=og:locale content=he_IL><meta property=og:description content="מה צריך, איך מפעילים, אילו הרשאות לתת, קיצורי המקלדת וכמה שעות בשבוע יש בכל מנוי."><meta property=og:image:width content=1080><meta property=og:image:height content=1080><meta property=og:image:alt content="גל ורובוט ליד מחשב נייד, והכיתוב: העובד החדש שלי, Skydive"><meta name=twitter:image content="https://galvakninai.github.io/magnets/skydive/og.jpg">
 <meta name=theme-color content="#d9ecf5">
 <link rel=preconnect href="https://fonts.googleapis.com"><link rel=preconnect href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@500;600&display=swap" rel=stylesheet>
@@ -14,8 +14,6 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
 main{display:grid;gap:var(--gap);padding:0 18px 40px;max-width:720px;margin:0 auto}
 h1{text-wrap:balance}h2{text-wrap:balance}
-.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
-.toc a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
 ul,ol{list-style:none}
 .checks li{position:relative;padding-inline-start:30px;margin-top:12px}
 .checks li:before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:16px;height:16px;border-radius:50%;background:var(--ok)}
@@ -26,7 +24,7 @@ ul,ol{list-style:none}
 .keys{display:inline-flex;align-items:center;gap:4px;direction:ltr;white-space:nowrap;vertical-align:middle}
 kbd{font:600 14px/1 var(--latin);padding:7px 10px;border-radius:8px;min-width:30px;text-align:center}
 .plus{opacity:.6;font-size:13px}
-.perms li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.perms li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}
 .perms li:last-child{border:0}
 .pn{font-weight:700}.pd{grid-column:1;opacity:.8;font-size:15px}
 .tag{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
@@ -37,6 +35,8 @@ kbd{font:600 14px/1 var(--latin);padding:7px 10px;border-radius:8px;min-width:30
 .hours th{text-align:start;font-size:14px;font-weight:600;opacity:.75;padding:8px 0}
 .hours td{padding:12px 0;border-top:1px solid var(--line)}
 .hours td b{font-size:22px}
+.hours td:first-child{width:58%;padding-inline-end:12px}
+.hours small{display:block;font-size:14px;opacity:.8}
 .warn{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:15px}
 .note{font-size:15px;opacity:.85;margin-bottom:6px}
 .tasks{display:grid;gap:12px;margin-top:10px}
@@ -44,9 +44,11 @@ kbd{font:600 14px/1 var(--latin);padding:7px 10px;border-radius:8px;min-width:30
 .td{font-weight:600}
 .cp{all:unset;cursor:pointer;direction:ltr;text-align:left;font:500 15px/1.45 var(--latin);padding:12px 14px;border-radius:12px;min-height:44px;box-sizing:border-box;transition:transform .15s,background .2s}
 .cp:active{transform:scale(.98)}
-.cp.ok{position:relative}.cp.ok:after{content:"הועתק";position:absolute;top:-10px;left:12px;font:700 12px Heebo;padding:3px 8px;border-radius:999px;background:var(--ok);color:#06231a}
-.cover{margin:0 auto 26px;width:min(100%,400px);aspect-ratio:4/5;border-radius:22px;overflow:hidden}
+.cp:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.cp.ok{position:relative}.cp.ok:after{content:attr(data-msg);position:absolute;top:-10px;left:12px;font:700 12px Heebo;padding:3px 8px;border-radius:999px;background:var(--ok);color:#06231a}
+.cover{margin:0 auto 26px;width:min(100%,400px);aspect-ratio:3/4;border-radius:22px;overflow:hidden}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .foot{max-width:720px;margin:0 auto;padding:10px 22px 56px;font-size:14px;text-align:center}
 .foot p+p{margin-top:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -77,18 +79,22 @@ kbd{background:#fff;border:1px solid #d5dbea;box-shadow:0 2px 0 #c7cee0;color:#1
 .warn{background:linear-gradient(135deg,rgba(255,201,168,.45),rgba(201,182,247,.45))}
 .cp{background:#f3f5fb;border:1px solid #e1e6f2;color:#17203a}.cp:hover{background:#e9eefa}
 .foot{color:#2c3757}
+.checks li{padding-inline-start:0}.checks li:before{display:none}
+.checks li{padding-bottom:12px;border-bottom:1px solid var(--line)}.checks li:last-child{border:0;padding-bottom:0}
+.checks li.no{color:#8a2340}
+.steps li{padding-inline-start:30px}.steps li:before{background:none;color:#5b6cff;width:auto;height:auto;font-size:20px;font-weight:800;top:-1px;display:block}
+.tag,.tag.must{background:none;padding:0;border-radius:0;font-size:14px;color:#5a6482}.tag.must{color:#17203a}
+.warn{background:#f4f6fb;border-radius:10px}
+.cp.ok:after{position:static;display:block;background:none;color:#17663f;padding:4px 0 0;font:600 13px Heebo;text-align:right;direction:rtl}
 </style>
 <body class="opt-A">
 
 <header class=hero>
   <div class=hero-in>
-    <figure class=cover><img src="../../cover.jpg" width=864 height=1080 alt="גל ליד רובוט, והכיתוב: העובד החדש שלי, Skydive" fetchpriority=high></figure>
+    <figure class=cover><img src="../../cover.jpg" width=810 height=1080 alt="גל ורובוט ליד מחשב נייד, והכיתוב: העובד החדש שלי, Skydive" fetchpriority=high></figure>
     <p class=by>מדריך עצמאי של גל, <bdi>vaknin.ai</bdi></p>
     <h1>מדריך הפעלה ל-<bdi>Skydive</bdi></h1>
     <p class=lede>מה צריך, איך מפעילים, אילו הרשאות לתת, קיצורי המקלדת, וכמה שעות בשבוע יש לכם בכל מנוי.</p>
-    <nav class=toc aria-label="תוכן המדריך">
-      <a href="#need">מה צריך</a><a href="#start">הפעלה</a><a href="#perm">הרשאות</a><a href="#keys">קיצורים</a><a href="#hours">שעות</a><a href="#try">משימה ראשונה</a>
-    </nav>
   </div>
 </header>
 
@@ -108,11 +114,12 @@ kbd{background:#fff;border:1px solid #d5dbea;box-shadow:0 2px 0 #c7cee0;color:#1
 <section id=start class=card>
   <div class=bar><i></i><i></i><i></i><span>הפעלה</span></div>
   <div class=body>
-  <h2>הפעלה בשלושה צעדים</h2>
+  <h2>הפעלה בארבעה צעדים</h2>
   <ol class=steps>
     <li><b>מעדכנים</b> את אפליקציית <bdi>ChatGPT</bdi> במק לגרסה האחרונה.</li>
     <li><b>מוצאים</b> את <bdi>Skydive</bdi> בתחתית הסרגל הצדדי, ליד הפרופיל שלכם.</li>
-    <li><b>מאשרים</b> את ההרשאות (הסעיף הבא), ומשם הקיצור <span class=keys><kbd>Control</kbd><span class=plus>+</span><kbd>Space</kbd></span>.</li>
+    <li><b>מאשרים</b> את ההרשאות שהוא מבקש (הסעיף הבא).</li>
+    <li><b>זוכרים</b> את קיצור ברירת המחדל: <span class=keys><kbd>Control</kbd><span class=plus>+</span><kbd>Space</kbd></span></li>
   </ol>
   </div>
 </section>
@@ -121,11 +128,11 @@ kbd{background:#fff;border:1px solid #d5dbea;box-shadow:0 2px 0 #c7cee0;color:#1
   <div class=bar><i></i><i></i><i></i><span>הרשאות</span></div>
   <div class=body>
   <h2>אילו הרשאות לתת</h2>
-  <p class=note>במק: הגדרות המערכת &gt; פרטיות ואבטחה.</p>
+  <p class=note><bdi>Skydive</bdi> מבקש שלוש הרשאות במק. המיקרופון הוא רשות.</p>
   <ul class=perms>
-    <li><span class=pn><bdi>Screen Recording</bdi></span><span class=pd>הקלטת מסך</span><span class="tag must">חובה</span></li>
-    <li><span class=pn><bdi>Accessibility</bdi></span><span class=pd>נגישות</span><span class="tag must">חובה</span></li>
-    <li><span class=pn>מיקרופון</span><span class=pd>רק אם רוצים לדבר אליו</span><span class=tag>רשות</span></li>
+    <li><span class=pn><bdi>Screen Recording</bdi></span><span class=pd>הקלטת מסך</span></li>
+    <li><span class=pn><bdi>Accessibility</bdi></span><span class=pd>נגישות</span></li>
+    <li><span class=pn>מיקרופון</span><span class=pd>רשות</span></li>
   </ul>
   </div>
 </section>
@@ -137,9 +144,9 @@ kbd{background:#fff;border:1px solid #d5dbea;box-shadow:0 2px 0 #c7cee0;color:#1
   <dl class=kbd-list>
     <div><dt><span class=keys><kbd>Control</kbd><span class=plus>+</span><kbd>Space</kbd></span></dt><dd>קיצור ברירת המחדל של <bdi>Skydive</bdi></dd></div>
     <div><dt><span class=keys><kbd>Command</kbd><span class=plus>+</span><kbd>D</kbd></span></dt><dd>מעבר בין קול להקלדה, באותה שיחה</dd></div>
-    <div><dt><span class=keys><kbd>Esc</kbd></span> <span class=x2>פעמיים בתוך שנייה</span></dt><dd>עצירה. אפשר גם ללחוץ <bdi>Stop</bdi></dd></div>
-    <div><dt><span class=mouse>מזיזים את העכבר</span></dt><dd>לוקחים בחזרה את השליטה</dd></div>
+    <div><dt><span class=keys><kbd>Esc</kbd></span> <span class=x2>פעמיים, בתוך שנייה</span></dt><dd>עצירה. אפשר גם ללחוץ <bdi>Stop</bdi></dd></div>
   </dl>
+  <p class=note>ובכל רגע, הזזת העכבר מחזירה לכם את השליטה.</p>
   </div>
 </section>
 
@@ -152,25 +159,25 @@ kbd{background:#fff;border:1px solid #d5dbea;box-shadow:0 2px 0 #c7cee0;color:#1
     <tbody>
       <tr><td><bdi>Pro 100</bdi></td><td><b>5</b></td></tr>
       <tr><td><bdi>Pro 200</bdi></td><td><b>10</b></td></tr>
-      <tr><td><bdi>Pro 500</bdi></td><td><b>25</b> <small>(במצב <bdi>Fastest</bdi>: <bdi>2.7</bdi>)</small></td></tr>
+      <tr><td><bdi>Pro 500</bdi></td><td><b>25</b><small>במצב <bdi>Fastest</bdi>: <bdi>2.7</bdi></small></td></tr>
       <tr><td><bdi>Business Premium</bdi></td><td><b>5</b></td></tr>
     </tbody>
   </table>
-  <p class=warn><b>מה מוריד מהן:</b> המספרים נכונים רק אם כל המכסה הולכת ל-<bdi>Skydive</bdi>. המכסה משותפת עם <bdi>ChatGPT Work</bdi> ו-<bdi>Codex</bdi>, אז כל שימוש בהם מוריד מהשעות.</p>
+  <p class=warn><b>מה מוריד מהן:</b> המספרים נכונים רק אם כל המכסה הולכת ל-<bdi>Skydive</bdi>. המכסה משותפת עם <bdi>ChatGPT Work</bdi> ו-<bdi>Codex</bdi>, אז כל שימוש בהם מוריד מהשעות. ומצב <bdi>Fastest</bdi> שורף אותן מהר יותר: ב-<bdi>Pro 500</bdi> נשארות <bdi>2.7</bdi> שעות במקום <bdi>25</bdi>.</p>
   </div>
 </section>
 
 <section id=try class=card>
-  <div class=bar><i></i><i></i><i></i><span>משימה ראשונה</span></div>
+  <div class=bar><i></i><i></i><i></i><span>5 משימות</span></div>
   <div class=body>
   <h2>5 משימות ראשונות לנסות</h2>
-  <p class=note>כולן מתוך ריל ההשקה של <bdi>OpenAI</bdi>, שם דיברו איתו באנגלית. לחיצה מעתיקה את המשפט.</p>
+  <p class=note>כולן מתוך ריל ההשקה של <bdi>OpenAI</bdi>, שם דיברו איתו באנגלית. "this" ו-"that" מתייחסים למה שפתוח אצלכם על המסך. לחיצה מעתיקה את המשפט.</p>
   <ol class=tasks>
-    <li><span class=td>לפתוח את היומן</span><button class=cp data-t="Let me see my calendar."><bdi>Let me see my calendar.</bdi></button></li>
-    <li><span class=td>מתכון בכתב יד שמוחזק מול המצלמה, לרשימת מצרכים</span><button class=cp data-t="Can you read this recipe and make it a list with all the ingredients?"><bdi>Can you read this recipe and make it a list with all the ingredients?</bdi></button></li>
-    <li><span class=td>לפתוח את המייל ולגלול בו</span><button class=cp data-t="Can you open up my email?"><bdi>Can you open up my email?</bdi></button></li>
-    <li><span class=td>להניח מסלול טיול על מפת גבהים</span><button class=cp data-t="Can you overlay this on top of that elevation map?"><bdi>Can you overlay this on top of that elevation map?</bdi></button></li>
-    <li><span class=td>הקלטת מסך של שלוש שניות, ואז לצרף אותה לתשובה במייל</span><button class=cp data-t="Take this and make a three-second screen recording."><bdi>Take this and make a three-second screen recording.</bdi></button></li>
+    <li><span class=td>להציג את היומן</span><button class=cp data-t="Let me see my calendar."><bdi lang=en>Let me see my calendar.</bdi></button></li>
+    <li><span class=td>להפוך מתכון לרשימת מצרכים</span><button class=cp data-t="Can you read this recipe and make it a list with all the ingredients?"><bdi lang=en>Can you read this recipe and make it a list with all the ingredients?</bdi></button></li>
+    <li><span class=td>לפתוח את המייל</span><button class=cp data-t="Can you open up my email?"><bdi lang=en>Can you open up my email?</bdi></button></li>
+    <li><span class=td>להניח מסלול על מפת גבהים</span><button class=cp data-t="Can you overlay this on top of that elevation map?"><bdi lang=en>Can you overlay this on top of that elevation map?</bdi></button></li>
+    <li><span class=td>הקלטת מסך של שלוש שניות, ואז לצרף אותה לתשובה במייל</span><button class=cp data-t="Take this and make a three-second screen recording. And then attach it to a reply to Kate's email."><bdi lang=en>Take this and make a three-second screen recording. And then attach it to a reply to Kate's email.</bdi></button></li>
   </ol>
   </div>
 </section>
@@ -189,14 +196,17 @@ kbd{background:#fff;border:1px solid #d5dbea;box-shadow:0 2px 0 #c7cee0;color:#1
 </main>
 
 <footer class=foot>
-  <p>המדריך עצמאי ולא קשור ל-<bdi>OpenAI</bdi>. כל הנתונים מהמקורות הרשמיים, נכון ל-<bdi>15/12/2026</bdi>:
+  <p>המדריך עצמאי ולא קשור ל-<bdi>OpenAI</bdi>. הנתונים מהמקורות הרשמיים, נכון ל-<bdi>15/12/2026</bdi>, ומשפטי הדוגמה מריל ההשקה של <bdi>OpenAI</bdi>. המקורות:
   <a href="https://openai.com/index/meet-skydive/" rel=noopener>הבלוג של <bdi>OpenAI</bdi></a> ו<a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" rel=noopener>דף העזרה</a>.</p>
   <p class=sig>גל, <bdi>vaknin.ai</bdi></p>
 </footer>
 
-<script>
+<p class=sr aria-live=polite id=live></p><script>
+{const live=document.getElementById('live');
+function fb(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
 document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(b.dataset.t)}catch(e){const r=document.createRange();r.selectNodeContents(b);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}
- b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1400)}));
+ let ok=false;try{await navigator.clipboard.writeText(b.dataset.t);ok=true}catch(e){ok=fb(b.dataset.t)}
+ b.dataset.msg=ok?'הועתק':'לא הצלחתי להעתיק. לחצו לחיצה ארוכה על המשפט';b.classList.add('ok');live.textContent=b.dataset.msg;
+ setTimeout(()=>b.classList.remove('ok'),ok?1400:4000)}))}
 </script>
 </body></html>
