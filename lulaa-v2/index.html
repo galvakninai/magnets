@@ -1,0 +1,510 @@
+<!doctype html><html lang=he dir=rtl><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>הלולאה: לוח ניסויים ופרומפט | vaknin.ai</title>
+<meta name="description" content="לוח ניסויים ופרומפט שמנהל את הלולאה של קרפתי על העסק שלכם: שינוי אחד, מדידה, ושומרים רק מה שהשתפר. בלי קוד.">
+<meta property="og:title" content="הלולאה: לוח ניסויים ופרומפט | vaknin.ai">
+<meta property="og:description" content="שינוי אחד, מדידה, ושומרים רק מה שהשתפר. לוח ניסויים ופרומפט ל-Claude, על העסק שלכם.">
+<meta property="og:url" content="https://galvakninai.github.io/magnets/lulaa-v2/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://galvakninai.github.io/magnets/lulaa-v2/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<script>if(matchMedia('(min-aspect-ratio:1/1) and (min-width:900px)').matches)window.LULAA_FRAMES='prev'/* desktop set still rendering: remove this line when frames/d lands */</script>
+<!-- vaknin.ai web magnet "הלולאה" v2 (11/12): direction 4 (650) + 3D scroll (Blender stairs sequence, frames/), Duet decision colours.
+     Sits at the repo root next to _shared (signup.js). The prompt in <pre id=promptText> is PROMPT-v2.md verbatim.
+     v1 (lulaa/) stays as is. Board logic from v1 with the 7 fixes of PAGE-REVIEW-1112.md. -->
+<style>
+@font-face{font-family:A;src:url(Assistant.ttf);font-weight:200 800}
+:root{--ink:#111113;--ink2:#3A3A3F;--mist:#6E6E73;--soft:#F5F5F7;--soft2:#EBEBEF;--hair:rgba(0,0,0,.08);
+ --pch:#EBC9B7;--lav:#CBCADB;--sag:#BCD1CA;--pchI:#7F4429;--lavI:#4F4A86;--sagI:#2F5E50;--duet:linear-gradient(90deg,#BCD1CA,#CBCADB 50%,#EBC9B7)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:#fff;scroll-behavior:smooth}
+body{color:var(--ink);font:500 17px/1.55 A,system-ui,sans-serif;direction:rtl;-webkit-font-smoothing:antialiased;overflow-x:clip;background:#fff}
+a{color:inherit}
+[hidden]{display:none!important}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--lavI);outline-offset:3px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border:0;border-radius:14px;cursor:pointer;text-decoration:none;
+ background:var(--ink);color:#fff;font:800 17px/1 A;transition:transform .15s,background .2s}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.sm{min-height:46px;padding:0 18px;font-size:16px;border-radius:12px}
+.btn:active,.cp:active,.x:active{transform:scale(.97)}
+.btn[disabled]{opacity:.45;cursor:default}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.top{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 max(22px,calc((100% - 1036px)/2));
+ background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em;direction:ltr}
+.logo span{color:var(--mist);font-weight:600}
+.top a.to{font-weight:800;font-size:16px;text-decoration:none;min-height:44px;min-width:64px;display:inline-flex;align-items:center;justify-content:flex-end}
+.d{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 10px;border-radius:8px;font:800 14.5px/1 A;white-space:nowrap}
+.d-keep{background:var(--sag);color:var(--sagI)}.d-back{background:var(--pch);color:var(--pchI)}.d-mid{background:var(--lav);color:var(--lavI)}.d-wip{background:var(--soft2);color:var(--ink2)}
+.h2{font-weight:800;font-size:clamp(34px,6.6vw,60px);letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+.sub{color:var(--ink2);font-size:18px;margin-top:10px;max-width:48ch}
+.sec{padding:72px 0 0}
+
+/* hero */
+.hero{padding:clamp(18px,4vw,48px) 22px 0}
+.hero h1{font-weight:800;font-size:clamp(38px,9.6vw,92px);line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+.hero h1 span{color:var(--sagI)}
+.hero .who{font-weight:700;font-size:clamp(17px,2.2vw,22px);color:var(--ink2);margin-top:12px;max-width:44ch}
+.hero .lede{font-size:clamp(17px,2vw,20px);color:var(--ink2);margin-top:6px;max-width:44ch}
+
+/* 3D scroll */
+.track{position:relative;height:360vh;margin-top:6px}
+.stage{position:sticky;top:56px;height:calc(100svh - 56px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px 14px 14px}
+.ctr{text-align:center;min-height:4.6em}
+.num{font-weight:800;font-size:clamp(46px,11vw,96px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;transition:color .3s}
+.cap{font-weight:700;font-size:clamp(16px,2.2vw,20px);color:var(--ink2);margin-top:6px}
+.cv{position:relative;width:min(100%,calc((100svh - 220px) * .8));aspect-ratio:4/5}
+.cv canvas{width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+@media(min-aspect-ratio:1/1) and (min-width:900px){.cv{width:min(100%,calc((100svh - 240px) * 16 / 9));aspect-ratio:16/9}}
+.prog{width:min(100%,320px);height:4px;border-radius:2px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ink)}
+.after{padding:10px 22px 0;text-align:center}
+.after p{font-weight:800;font-size:clamp(24px,4.4vw,40px);letter-spacing:-.025em;line-height:1.15;text-wrap:balance}
+
+/* how */
+.how4{display:grid;grid-template-columns:1fr;gap:12px;margin-top:30px}
+@media(min-width:860px){.how4{grid-template-columns:repeat(4,1fr)}}
+.hs{background:var(--soft);border-radius:22px;padding:20px 20px 22px}
+.hs b.no{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-size:17px;font-weight:800;margin-bottom:10px}
+.hs h3{font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.hs p{color:var(--ink2);font-size:16.5px;margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ex{max-width:760px;margin:22px auto 0;background:#fff;border:1px solid var(--soft2);border-radius:22px;padding:16px 20px 8px}
+.ex .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:17px;padding-bottom:8px}
+.ex .hd span:last-child{color:var(--ink2);font-weight:700;font-size:15px}
+.er{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1px solid var(--hair);padding:12px 0;font-size:16px;font-weight:700}
+.er .m{grid-column:1;color:var(--mist);font-size:15px;font-weight:600}
+.er .d{grid-row:1/3;grid-column:2}
+
+/* board */
+.flow{display:grid;grid-template-columns:1fr;gap:10px;margin-top:26px}
+@media(min-width:760px){.flow{grid-template-columns:repeat(3,1fr)}}
+.fl{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:18px;padding:14px 16px}
+.fl b.no{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:15px}
+.fl p{font-size:16px;font-weight:600;line-height:1.4;color:var(--ink2)}
+.fl p b{display:block;font-size:17px;font-weight:800;color:var(--ink)}
+.flow-note{margin-top:10px;font-size:16px;color:var(--ink2)}
+.flow-note b{color:var(--ink)}
+.boardc{scroll-margin-top:68px;margin-top:22px;background:#fff;border:1px solid var(--soft2);border-radius:26px;padding:20px;position:relative;overflow:hidden}
+.boardc:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--duet)}
+.meta{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.meta{grid-template-columns:1fr 1fr}.meta .full{grid-column:1/-1}}
+.meta label,.paste label{display:block;font-weight:800;font-size:16px}
+.fld{display:block;width:100%;margin-top:6px;background:var(--soft);color:var(--ink);border:0;border-radius:12px;padding:12px 14px;font:600 16.5px/1.45 A;direction:rtl;transition:box-shadow .2s,background .2s}
+textarea.fld{resize:vertical}
+.fld:focus{outline:0;background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.fld::placeholder{color:#6E6E73}
+.bhd{display:none}
+.grid{margin-top:20px}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;background:var(--soft);border-radius:18px;padding:14px;margin-top:10px}
+.r .num{grid-row:1;grid-column:1;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.r .x{grid-row:1;grid-column:2;justify-self:end;width:44px;height:44px;border:0;border-radius:12px;background:#fff;color:var(--pchI);font:800 22px/1 A;cursor:pointer}
+.r .fw,.r .fm,.r .fd{grid-column:1/-1}
+.r label small{display:block;color:var(--ink2);font-weight:700;font-size:14px}
+.r .fld{background:#fff;margin-top:3px}
+.r select.fld{width:100%;appearance:none;-webkit-appearance:none;cursor:pointer;font-weight:800;min-height:46px;padding:0 14px 0 34px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23111113' stroke-opacity='.55' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:11px;background-position:left 12px center}
+.r[data-d="נשאר"] select{color:var(--sagI);background-color:var(--sag)}.r[data-d="חזר"] select{color:var(--pchI);background-color:var(--pch)}
+.r[data-d="לא חד-משמעי"] select{color:var(--lavI);background-color:var(--lav)}.r[data-d="בתהליך"] select{color:var(--ink2);background-color:var(--soft2)}
+@media(min-width:900px){
+ .bhd{display:grid;color:var(--ink2);font-weight:800;font-size:14.5px;padding:0 0 8px}
+ .bhd,.r{grid-template-columns:34px minmax(0,2.5fr) minmax(0,1.15fr) minmax(0,.75fr) minmax(0,.75fr) minmax(0,1.3fr) 44px;gap:10px}
+ .r{background:transparent;border-radius:0;border-top:1px solid var(--hair);padding:10px 0;margin-top:0}
+ .r .num{grid-row:auto;grid-column:auto;margin-top:6px}.r .x{grid-row:auto;grid-column:auto;justify-self:auto;background:var(--soft)}
+ .r .fw,.r .fm,.r .fd{grid-column:auto}
+ .r label small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .r .fld{background-color:var(--soft);margin-top:0}
+ .r .fld:focus{background-color:#fff}
+}
+.empty{margin-top:20px;border:2px dashed #D2D2D7;border-radius:20px;padding:24px 18px;text-align:center}
+.empty b{display:block;font-size:20px;font-weight:800}
+.empty p{color:var(--ink2);font-size:16.5px;margin:6px auto 14px;max-width:460px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.bar .sp{flex:1}
+.link{min-height:44px;padding:0 6px;border:0;background:none;cursor:pointer;color:var(--ink2);font:700 15.5px A;text-decoration:underline;text-underline-offset:3px}
+.confirm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 8px 8px 14px;border-radius:14px;background:var(--pch);color:var(--pchI);font-weight:800;font-size:15.5px}
+.confirm .btn{background:var(--pchI)}
+.confirm .btn.alt{background:#fff;color:var(--ink)}
+.toast{position:fixed;z-index:40;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(17,17,19,.18);display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:15.5px}
+.toast button{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:#fff;color:var(--ink);font:800 15px A;cursor:pointer}
+.copyrow{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.hint{color:var(--ink2);font-size:15.5px;margin-top:10px}
+.stat{min-height:1.5em;font-weight:800;font-size:15.5px;margin-top:10px;color:var(--sagI)}
+.stat.bad{color:var(--pchI)}
+.stat button{border:0;background:none;color:var(--ink);font:800 15.5px A;cursor:pointer;text-decoration:underline;margin-inline-start:8px;min-height:44px}
+.save{margin-top:14px;background:var(--soft);color:var(--ink2);border-radius:16px;padding:12px 16px;font-weight:700;font-size:15.5px}
+.save b{font-weight:800}
+.manual{display:none;margin-top:14px;background:var(--soft);border-radius:18px;padding:14px}
+.manual.on{display:block}
+.manual textarea{min-height:140px}
+.paste{margin-top:22px;background:var(--soft);border-radius:22px;padding:20px}
+.paste h3{font-size:21px;font-weight:800;letter-spacing:-.015em}
+.paste p.dd{color:var(--ink2);font-size:16px;margin-top:2px}
+.paste textarea{min-height:130px;margin-top:10px;background:#fff}
+.promptc{margin-top:26px;background:var(--soft);border-radius:24px;padding:16px}
+.promptc .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 12px;font-weight:800;font-size:18px}
+.cp{border:0;cursor:pointer;min-height:44px;padding:0 16px;border-radius:12px;background:var(--ink);color:#fff;font:800 15px A}
+.cp.ok{background:var(--sag);color:var(--sagI)}
+pre.prompt.short{max-height:380px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.more{margin-top:10px}
+pre.prompt{white-space:pre-wrap;word-break:break-word;font:600 15.5px/1.75 A;direction:rtl;text-align:right;background:#fff;color:var(--ink2);border-radius:16px;padding:18px}
+.tips{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+@media(min-width:760px){.tips{grid-template-columns:1fr 1fr}.tips .wide{grid-column:1/-1}}
+.tp{background:var(--soft);border-radius:22px;padding:20px}
+.tp h3{display:flex;align-items:center;gap:10px;font-size:19.5px;font-weight:800;line-height:1.25}
+.tp h3 i{flex:none;width:14px;height:14px;border-radius:50%}
+.tp p{color:var(--ink2);font-size:16.5px;margin-top:6px}
+.grid3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.req{text-align:center;background:var(--soft);border-radius:22px;padding:26px 20px}
+.req img,.req svg{width:52px;height:52px;border-radius:24%;display:block;margin:0 auto 12px}
+.req .big{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.req p{color:var(--ink2);font-size:16px;margin-top:8px}
+.faq{max-width:780px;margin-top:28px;display:grid;gap:10px}
+.faq details{background:var(--soft);border-radius:18px}
+.faq summary{list-style:none;cursor:pointer;min-height:56px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:26px;line-height:1;transition:transform .25s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details>div{padding:0 20px 18px;color:var(--ink2);font-size:16.5px}
+.end{padding:90px 0 70px}
+.end .h2{font-size:clamp(36px,8vw,72px)}
+.sign{color:var(--mist);margin-top:44px;font-size:16px}
+/* signup strip, light variant for this page only (Gal 11/12: no twin on a full colour block). The shared file stays as is. */
+body .vk-su{color:var(--ink)}
+body .vk-su .vk-in{background:var(--soft);overflow:visible}
+body .vk-su .vk-in:before{content:"";position:absolute;inset:0 22px auto 22px;height:4px;border-radius:0 0 4px 4px;background:var(--duet)}
+body .vk-su .vk-bg{display:none}
+body .vk-su img.vk-cut{filter:drop-shadow(0 8px 14px rgba(17,17,19,.12))}
+body .vk-su .vk-cp b,body .vk-su .vk-done{color:var(--ink)}
+body .vk-su .vk-cp span{color:var(--ink2)}
+body .vk-su form{background:#fff;border:1px solid var(--soft2);-webkit-backdrop-filter:none;backdrop-filter:none}
+body .vk-su input[type=text],body .vk-su input[type=email]{background:var(--soft)}
+body .vk-su .vk-go{background:var(--ink);color:#fff}
+body .vk-su .vk-ok{color:var(--ink2)}
+body .vk-su .vk-ok input{accent-color:var(--ink)}
+body .vk-su .vk-ok a{display:inline-block;padding:14px 0;margin:-14px 0}
+body .vk-su .vk-msg{color:var(--pchI)}
+body .vk-su .vk-go:focus-visible,body .vk-su input:focus-visible,body .vk-su .vk-ok a:focus-visible{outline-color:var(--lavI)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.track{height:auto}.stage{position:relative;top:0;height:auto;min-height:70svh}}
+</style>
+
+<nav class=top><span class=logo>vaknin<span>.ai</span></span><a class=to href="#board">ללוח</a></nav>
+
+<header class="wrap hero">
+ <h1>650 ניסויים ביומיים.<br><span>רק כ-20 הצליחו.</span></h1>
+ <p class=who>זה הסוכן של אנדריי קרפתי, ממייסדי OpenAI וכיום <span class=nw>ב-Anthropic</span>. וזו בדיוק השיטה.</p>
+ <p class=lede>לוח ניסויים ופרומפט שמריצים את אותה לולאה על העסק שלכם. בלי לכתוב שורת קוד.</p>
+ <div class=acts><a class=btn href="#board">ללוח הניסויים</a><a class="btn alt" href="#prompt">לפרומפט</a></div>
+</header>
+
+<section class=track id=story aria-label="650 ניסויים: רובם חוזרים, כ-20 נשארים ובונים מדרגות">
+ <div class=stage>
+  <div class=ctr aria-live=off><div class=num id=snum>650</div><div class=cap id=scap>כל חרוז כאן הוא ניסוי אחד</div></div>
+  <div class=cv><canvas id=scv width=1080 height=1350 role=img aria-label="חרוזים לבנים. רובם נצבעים באפרסק ונשארים על הרצפה, כ-20 בצבע מרווה עולים מדרגה מעל מדרגה"></canvas></div>
+  <div class=prog aria-hidden=true><i id=sprog></i></div>
+ </div>
+</section>
+<div class="wrap after"><p>אותה לולאה, על העסק שלכם.</p></div>
+
+<section class=sec id=how><div class=wrap>
+ <h2 class=h2>ככה זה עובד</h2>
+ <p class=sub>ארבעה צעדים שחוזרים על עצמם.</p>
+ <div class=how4>
+  <div class=hs><b class=no>1</b><h3>שינוי אחד</h3><p>כותרת במודעה, מחיר, הצעה בדף או הודעה ללקוחות. כל השאר נשאר בדיוק אותו דבר.</p></div>
+  <div class=hs><b class=no>2</b><h3>מדידה</h3><p>מדד אחד שקשור לכסף: הזמנות, מכירות, או פניות שאתם יודעים כמה מהן קונות. באותה דרך ובאותה תקופה כמו קודם.</p></div>
+  <div class=hs><b class=no>3</b><h3>נשאר או חזר</h3><p>השתפר בבירור? נשאר, והוא הגרסה הטובה ביותר מעכשיו. לא השתפר? חוזרים לגרסה הקודמת. ההבדל קטן מדי? לא חד-משמעי, וממשיכים לבדוק.</p>
+   <div class=chips><span class="d d-keep">נשאר</span><span class="d d-back">חזר</span><span class="d d-mid">לא חד-משמעי</span><span class="d d-wip">בתהליך</span></div><p style="font-size:15px;margin-top:8px">ניסוי שעוד רץ מסומן "בתהליך".</p></div>
+  <div class=hs><b class=no>4</b><h3>הניסוי הבא</h3><p>בונים אותו על הגרסה הטובה ביותר עד עכשיו, ומשנים בה דבר אחד חדש.</p></div>
+ </div>
+ <div class=ex>
+  <div class=hd><span>ככה נראים שלושה ניסויים בלוח</span></div>
+  <div class=er><span>1. כותרת חדשה במודעה</span><span class="d d-keep">נשאר</span><span class=m>הזמנות בשבוע: 10 לפני, 14 אחרי</span></div>
+  <div class=er><span>2. מחיר חדש בדף</span><span class="d d-back">חזר</span><span class=m>הזמנות בשבוע: 14 לפני, 9 אחרי</span></div>
+  <div class=er><span>3. הודעה חדשה ללקוחות</span><span class="d d-mid">לא חד-משמעי</span><span class=m>הזמנות בשבוע: 14 לפני, 15 אחרי. ההבדל קטן, ממשיכים לבדוק</span></div>
+ </div>
+</div></section>
+
+<section class=sec id=board><div class=wrap>
+ <h2 class=h2>לוח הניסויים</h2>
+ <p class=sub>רושמים כאן כל ניסוי, מעתיקים ל-Claude, ומדביקים חזרה את הלוח המעודכן.</p>
+ <div class=flow>
+  <div class=fl><b class=no>1</b><p><b>העתיקו ל-Claude</b>הפרומפט והלוח יוצאים ביחד. בפעם הראשונה Claude ישאל כמה שאלות על העסק. עונים לו, והוא מציע ניסוי.</p></div>
+  <div class=fl><b class=no>2</b><p><b>הריצו את הניסוי</b>Claude מציע שינוי אחד, אתם מיישמים ומודדים.</p></div>
+  <div class=fl><b class=no>3</b><p><b>הדביקו את הלוח שחזר</b>בסוף כל תשובה Claude מחזיר טבלה. מדביקים אותה למטה, והלוח מתעדכן.</p></div>
+ </div>
+ <p class=flow-note><b>חזרתם עם תוצאה?</b> דווחו ל-Claude באותה שיחה. בשיחה חדשה, העתיקו שוב מכאן.</p>
+
+ <div class=boardc>
+  <div class=meta>
+   <label>העסק<input class=fld id=biz placeholder="למשל: חנות פרחים" autocomplete=off></label>
+   <label>המדד שמשפרים<input class=fld id=met placeholder="למשל: הזמנות בשבוע" autocomplete=off></label>
+   <label class=full>הגרסה הטובה ביותר כרגע<textarea class=fld id=best rows=2 placeholder="הנוסח, ההצעה או המחיר שעובדים הכי טוב היום"></textarea></label>
+  </div>
+  <div class=grid>
+   <div class=bhd aria-hidden=true><span>#</span><span>מה שינינו</span><span>מדד</span><span>לפני</span><span>אחרי</span><span>החלטה</span><span></span></div>
+   <div id=rows></div>
+   <div class=empty id=empty><b>הלוח עוד ריק</b><p>כאן נרשם כל ניסוי: מה שינינו, מה מדדנו ומה החלטנו. אפשר להתחיל ידנית, או להעתיק את הלוח הריק ל-Claude והוא ישאל אתכם כמה שאלות.</p><button class="btn sm" id=addFirst type=button>הוספת ניסוי ראשון</button></div>
+  </div>
+  <div id=undoBox role=status aria-live=polite></div>
+  <div class=bar id=bar>
+   <button class="btn alt sm" id=add type=button>+ ניסוי חדש</button>
+   <span class=sp></span>
+   <button class=link id=clear type=button>ניקוי הלוח</button>
+  </div>
+  <div class=bar id=confirm hidden><div class=confirm><span>למחוק את כל הלוח? אי אפשר לבטל.</span><button class="btn sm" id=yes type=button>כן, למחוק</button><button class="btn alt sm" id=no type=button>ביטול</button></div></div>
+  <div class=stat id=clearStat role=status aria-live=polite></div>
+ </div>
+
+ <div class=copyrow><button class=btn id=copyAll type=button>העתיקו ל-Claude</button><button class="btn alt" id=copyBoard type=button>העתיקו רק את הלוח</button><a class="btn alt" href="https://claude.ai/new" target=_blank rel=noopener>פתיחת צ'אט חדש</a></div>
+ <div class=stat id=copyStat role=status aria-live=polite></div>
+ <p class=hint>"העתיקו ל-Claude" מעתיק את הפרומפט המלא ואת הלוח. אם הלוח ריק, יועתק "(ריק)" ו-Claude יתחיל בשאלות.</p>
+ <p class=save><b>שמרו עותק של הלוח אצלכם.</b> הוא נשמר רק בדפדפן הזה, ו-Safari מוחק נתונים של אתר שלא ביקרתם בו כשבוע. ניסוי שרץ יותר משבוע? "העתיקו רק את הלוח" ושמרו בפתק, או השאירו את הטבלה ש-Claude מחזיר בשיחה.<br><b>הגעתם מאינסטגרם?</b> הדפדפן של אינסטגרם שומר בנפרד מ-Safari. פתחו את הדף בדפדפן מהתפריט של אינסטגרם (שלוש הנקודות), ואת Claude באפליקציה שלו.</p>
+ <div class=manual id=manual><label for=manualT style="font-weight:800">ההעתקה האוטומטית נחסמה בדפדפן. העתיקו מכאן ידנית:</label><textarea class=fld id=manualT readonly></textarea></div>
+
+ <div class=paste>
+  <h3>הדביקו את הלוח ש-Claude החזיר</h3>
+  <p class=dd>אפשר להדביק את כל התשובה, גם עם טקסט מסביב. הדף מוצא את הטבלה ומעדכן את השורות.</p>
+  <label for=pin class=sr>הלוח ש-Claude החזיר</label>
+  <textarea class=fld id=pin placeholder="| # | מה שינינו | מדד | לפני | אחרי | החלטה |"></textarea>
+  <div class=bar><button class="btn sm" id=pgo type=button>עדכון הלוח</button><span class=stat id=pstat role=status aria-live=polite style="margin:0"></span></div>
+ </div>
+</div></section>
+
+<section class=sec id=prompt><div class=wrap>
+ <h2 class=h2>הפרומפט</h2>
+ <p class=sub>הוא מנהל את הלולאה: שואל, מציע שינוי אחד, מחליט לפי המדד ומחזיר את הלוח. עובד בצ'אט רגיל.</p>
+ <div class=promptc>
+  <div class=ph><span>הפרומפט המלא</span><button class=cp id=cpPrompt type=button>העתקת הפרומפט</button></div>
+  <pre class="prompt short" id=promptText>אתה מנהל הניסויים של העסק שלי. אנחנו עובדים בשיטת הלולאה: משנים דבר אחד בכל פעם, מודדים, ושומרים רק מה שהשתפר. לא השתפר? חוזרים לגרסה הקודמת.
+
+## איך אתה עובד
+1. **אם לוח הניסויים למטה ריק**, שאל אותי עד 5 שאלות קצרות, בהודעה אחת, ואל תציע שינוי לפני שעניתי:
+   - מה העסק ומי הלקוחות.
+   - איזה מדד אחד הכי חשוב לי עכשיו (למשל פניות, הזמנות, מכירות) ומה המספר הנוכחי בו, באיזו תקופה.
+   - מה אני יכול לשנות (למשל כותרת במודעה, ההצעה בדף, הודעה ללקוחות, מחיר), ואיך זה נראה היום. בקש את הטקסט המדויק.
+   - כמה זמן אני יכול לתת לכל ניסוי, וכמה פניות או הזמנות יש לי בערך בשבוע.
+2. **הצעת ניסוי:** שינוי אחד בלבד, ספציפי ומוכן ליישום (הטקסט המדויק או הפעולה המדויקת). לפני שאני מתחיל, כתוב:
+   - מה משתנה ומה נשאר בדיוק אותו דבר.
+   - איך מודדים: המדד, התקופה, ומה יחשב שיפור.
+   - אם אפשר, להריץ את שתי הגרסאות במקביל (למשל חצי מהלקוחות מקבלים כל גרסה) ולא אחת אחרי השנייה. אם אי אפשר, תגיד מה עלול לעוות את ההשוואה (עונה, חגים, מבצע, שינוי במקור הלקוחות).
+3. **כשאני מדווח תוצאה:** תחליט לפי המדד בלבד:
+   - השתפר בבירור: **נשאר**. זו הגרסה הטובה ביותר החדשה.
+   - לא השתפר או ירד: **חזר**. חוזרים לגרסה הטובה ביותר הקודמת.
+   - ההבדל קטן, או שיש מעט מדי נתונים כדי לדעת: **לא חד-משמעי**. אל תכריז על ניצחון. הצע להאריך את הניסוי או לחזור עליו.
+4. **הניסוי הבא** תמיד יוצא מהגרסה הטובה ביותר עד עכשיו, ומשנה בה דבר אחד חדש. אל תחזור על שינוי שכבר נכשל.
+
+## כללים
+- שינוי אחד בכל ניסוי. אם אני רוצה לשנות כמה דברים ביחד, תזכיר לי שאז לא נדע מה עבד.
+- אל תמציא מספרים, נתוני שוק או תוצאות. אם חסר לך מידע, שאל.
+- כל חישוב (אחוזים, חלוקה בין גרסאות, כמה זמן צריך): הראה את החשבון בשורה אחת, ובדוק אותו לפני שאתה כותב.
+- אל תבטיח תוצאה. ניסוי יכול להיכשל, וזה חלק מהשיטה.
+- שינוי מחיר או הצעה ללקוחות: רק משהו הוגן וחוקי, שלא מטעה לקוחות. אם יש סיכון, תגיד.
+- כתוב בעברית, קצר וברור. בלי מונחים סטטיסטיים (סטיית תקן, מובהקות): הסבר במילים פשוטות כמה ההבדל גדול ואם אפשר לסמוך עליו.
+
+## בסוף כל תשובה
+החזר את הלוח המעודכן בטבלה, עם העמודות: # · מה שינינו · מדד · לפני · אחרי · החלטה (נשאר / חזר / לא חד-משמעי / בתהליך).
+מתחת לטבלה, שורה אחת: "הגרסה הטובה ביותר כרגע:" ותיאור קצר שלה.
+אני אדביק את הלוח הזה בפעם הבאה, ככה לא מאבדים את הרצף.
+
+## לוח הניסויים שלי
+[הדביקו כאן את הלוח. בפעם הראשונה: ריק]</pre>
+  <button class="btn alt sm more" id=more type=button aria-controls=promptText aria-expanded=false>הצגת הפרומפט המלא</button>
+ </div>
+ <p class=hint>את השורה האחרונה ממלאים בלוח. הכפתור "העתיקו ל-Claude" למעלה עושה את זה בשבילכם.</p>
+</div></section>
+
+<section class=sec><div class=wrap>
+ <h2 class=h2>איך לא לטעות</h2>
+ <div class=tips>
+  <div class=tp><h3><i style="background:var(--ink)"></i>שינוי אחד בכל ניסוי</h3><p>אם שני דברים משתנים ביחד, לא תדעו מה עבד. רוצים לשנות הרבה? עושים כמה ניסויים, אחד אחרי השני.</p></div>
+  <div class=tp><h3><i style="background:var(--ink)"></i>מדד שקשור לכסף</h3><p>הזמנות ומכירות, לא לייקים. לייק לא משלם חשבונות.</p></div>
+  <div class=tp><h3><i style="background:var(--ink)"></i>זמן וכמות מספיקים</h3><p>תנו לכל ניסוי מספיק זמן ומספיק הזמנות לפני שמחליטים. כשאפשר, הריצו את שתי הגרסאות במקביל: חצי מהלקוחות רואים כל גרסה.</p></div>
+  <div class=tp><h3><i style="background:var(--lav)"></i>"לא חד-משמעי" זו תוצאה</h3><p>הבדל קטן או מעט נתונים? לא מכריזים על ניצחון. מאריכים את הניסוי או חוזרים עליו.</p></div>
+  <div class="tp wide"><h3><i style="background:var(--ink)"></i>פניות הן לא לקוחות</h3><p>יותר פניות לא תמיד אומר יותר לקוחות. מודדים פניות? בדקו כמה מהן הגיעו בפועל לקנות, ורק אז החליטו.</p></div>
+ </div>
+</div></section>
+
+<section class=sec><div class=wrap>
+ <h2 class=h2>מה צריך</h2>
+ <p class=sub>חשבון Claude וצ'אט רגיל. בלי התקנות, בלי הגדרות ובלי קוד: הלוח הוא טבלה בדף הזה, ומעתיקים ומדביקים.</p>
+</div></section>
+
+<section class=sec id=faq><div class=wrap>
+ <h2 class=h2>שאלות</h2>
+ <div class=faq>
+  <details><summary><span>איפה הלוח נשמר?</span></summary><div>בדפדפן שלכם, במכשיר הזה. הוא לא נשלח לשום מקום. מכשיר אחר, דפדפן שנוקה, או Safari אחרי כשבוע בלי ביקור, יתחילו מלוח ריק. לכן Claude מחזיר את הלוח בסוף כל תשובה, ויש כפתור "העתיקו רק את הלוח". שמרו אותו גם אצלכם.</div></details>
+  <details><summary><span>צריך לדעת סטטיסטיקה?</span></summary><div>לא. הפרומפט מורה ל-Claude להסביר במילים פשוטות כמה ההבדל גדול ואם אפשר לסמוך עליו.</div></details>
+  <details><summary><span>Claude עלול להמציא מספרים?</span></summary><div>הפרומפט אוסר עליו להמציא מספרים ומורה להראות כל חישוב בשורה אחת. את המספרים של העסק אתם מביאים, ואת ההחלטה אתם מאשרים. בדקו כל חישוב שמשפיע על כסף.</div></details>
+  <details><summary><span>מה אם כמעט אין לי הזמנות?</span></summary><div>אז הניסויים יהיו איטיים, והלוח יראה את זה: הרבה "לא חד-משמעי". זה מידע. תנו לכל ניסוי יותר זמן, או בחרו מדד שקורה בתדירות גבוהה יותר.</div></details>
+ </div>
+</div></section>
+
+<section class=end><div class=wrap>
+ <h2 class=h2>מתחילים בהעתקה אחת.<br><span style="color:var(--sagI)">ממשיכים בניסוי אחד.</span></h2>
+ <div class=acts><a class=btn href="#board">ללוח הניסויים</a><a class="btn alt" href="#prompt">לפרומפט</a></div>
+ <div data-signup-here></div>
+ <p class=sign>גל · vaknin.ai</p>
+</div></section>
+
+<script>
+/* 3D scroll: frames rendered in Blender (stairs story). Phone 4:5 set, desktop 16:9 set. */
+(()=>{
+const cv=document.getElementById('scv'),x=cv.getContext('2d'),track=document.getElementById('story');
+const num=document.getElementById('snum'),cap=document.getElementById('scap'),prog=document.getElementById('sprog');
+const mq=matchMedia('(min-aspect-ratio:1/1) and (min-width:900px)');let wide=mq.matches;
+const SETS={m:{n:90,dir:'frames/m/',w:720,h:900},d:{n:90,dir:'frames/d/',w:1280,h:720},prev:{n:36,dir:'frames/prev/',w:432,h:540}};
+const qf=new URLSearchParams(location.search).get('f');
+let set=SETS[qf||window.LULAA_FRAMES||(wide?'d':'m')]||SETS.prev;
+cv.width=set.w;cv.height=set.h;
+if(set.w<set.h&&wide){const b=cv.parentNode;b.style.aspectRatio=set.w+'/'+set.h;b.style.width='min(100%,calc((100svh - 220px) * .8))'}
+const ease=k=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tries={};const imgs=new Array(set.n);let last=-1;
+function load(i){if(imgs[i])return imgs[i];const im=new Image();im.decoding='async';im.src=set.dir+String(i).padStart(3,'0')+'.webp';im.onload=()=>{if(i===want)paint(true)};im.onerror=()=>{if((tries[i]=(tries[i]||0)+1)<4){imgs[i]=null;setTimeout(()=>load(i),1500)}};imgs[i]=im;return im}
+let want=0;
+function paint(force){let i=want;while(i>=0){const im=imgs[i];if(im&&im.complete&&im.naturalWidth){if(i!==last||force){x.clearRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);last=i}return}i--}}
+load(0);
+// progressive preload: every 6th first, then the rest
+const order=[];for(let i=0;i<set.n;i+=6)order.push(i);for(let i=0;i<set.n;i++)if(i%6)order.push(i);
+let oi=0;(function pre(){const b=order.slice(oi,oi+6);oi+=6;b.forEach(load);if(oi<order.length)setTimeout(pre,120)})();
+function text(t){let n,c,col='';
+ if(t<.12){n='650';c='כל חרוז כאן הוא ניסוי אחד'}
+ else if(t<.5){n=String(Math.round(650-630*Math.min(1,(t-.12)/.38)));c='ניסויים שעוד לא נכשלו'}
+ else if(t<.66){n='כ-20';c='נשארו. כל השאר חזרו';col='var(--sagI)'}
+ else{n='כ-20';c='נשארו, כל אחד מדרגה מעל הקודם';col='var(--sagI)'}
+ if(num.textContent!==n)num.textContent=n;if(cap.textContent!==c)cap.textContent=c;num.style.color=col}
+let raf=0;
+function tick(){raf=0;const r=track.getBoundingClientRect(),h=r.height-innerHeight;let t=Math.max(0,Math.min(1,-r.top/h/.88));
+ if(reduce)t=1;
+ want=Math.round(t*(set.n-1));paint();text(t);prog.style.width=(t*100).toFixed(1)+'%'}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(tick)});
+mq.addEventListener('change',()=>{if(!window.LULAA_FRAMES&&!qf)location.reload()});
+tick();
+})();
+
+/* board (from v1, with fixes 1-7 of PAGE-REVIEW-1112.md) */
+(()=>{
+const $=id=>document.getElementById(id);
+const PROMPT=$('promptText').textContent;
+const PH='[הדביקו כאן את הלוח. בפעם הראשונה: ריק]';
+const KEY='vaknin-lulaa-board-v2';
+const DECS=['בתהליך','נשאר','חזר','לא חד-משמעי'];
+const blank=()=>({biz:'',met:'',best:'',rows:[]});
+let S=blank();
+const str=v=>typeof v==='string'?v:(v==null?'':String(v));
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.rows))S={biz:str(j.biz),met:str(j.met),best:str(j.best),rows:j.rows.filter(r=>r&&typeof r==='object').map(r=>({what:str(r.what),metric:str(r.metric),before:str(r.before),after:str(r.after),dec:DECS.includes(r.dec)?r.dec:'בתהליך'}))}}catch(e){}
+let saveT;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},120)}
+function saveNow(){clearTimeout(saveT);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const newRow=()=>({what:'',metric:'',before:'',after:'',dec:'בתהליך'});
+function fieldHtml(cls,lab,k,i,tag,ph){const a='aria-label="'+lab+' '+(i+1)+'"'+(ph?' placeholder="'+ph.replace(/"/g,'&quot;')+'"':'');
+ return '<label class="'+cls+'"><small>'+lab+'</small>'+(tag==='ta'?'<textarea class=fld rows=2 data-k='+k+' '+a+'></textarea>':'<input class=fld data-k='+k+' '+a+' autocomplete=off>')+'</label>'}
+const grow=el=>{el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px'};
+const growAll=()=>document.querySelectorAll('#rows textarea,#best').forEach(grow);
+addEventListener('resize',growAll);
+const boardEmpty=()=>!S.rows.length&&!S.biz&&!S.met&&!S.best;
+function syncClear(){$('clear').disabled=boardEmpty();$('clear').style.opacity=boardEmpty()?.4:1;$('copyBoard').disabled=boardEmpty()}
+function render(focusLast){
+ const box=$('rows');box.textContent='';
+ S.rows.forEach((r,i)=>{
+  const d=document.createElement('div');d.className='r';d.dataset.i=i;d.dataset.d=r.dec;
+  d.innerHTML='<span class=num>'+(i+1)+'</span>'+fieldHtml('fw','מה שינינו','what',i,'ta')+fieldHtml('fm','מדד','metric',i,'',S.met?'כמו למעלה':'')+fieldHtml('fb','לפני','before',i)+fieldHtml('fa','אחרי','after',i)
+   +'<label class=fd><small>החלטה</small><select class=fld data-k=dec aria-label="החלטה '+(i+1)+'">'+DECS.map(v=>'<option>'+v+'</option>').join('')+'</select></label>'
+   +'<button class=x type=button aria-label="מחיקת ניסוי '+(i+1)+'">×</button>';
+  d.querySelectorAll('[data-k]').forEach(el=>el.value=r[el.dataset.k]);
+  box.appendChild(d)});
+ $('empty').hidden=S.rows.length>0;
+ document.querySelector('.bhd').style.display=S.rows.length?'':'none';
+ $('add').hidden=!S.rows.length;
+ syncClear();growAll();
+ if(focusLast){const t=box.querySelector('.r:last-child textarea');t&&t.focus({preventScroll:false})}}
+function syncMeta(){$('biz').value=S.biz;$('met').value=S.met;$('best').value=S.best;grow($('best'))}
+[['biz','biz'],['met','met'],['best','best']].forEach(([id,k])=>$(id).addEventListener('input',e=>{if(id==='best')grow(e.target);S[k]=e.target.value;syncClear();save()}));
+$('met').addEventListener('change',()=>document.querySelectorAll('#rows [data-k=metric]').forEach(el=>{el.placeholder=S.met?'כמו למעלה':'';el.title=S.met?'כמו למעלה: '+S.met:''}));
+addEventListener('pagehide',saveNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});
+$('rows').addEventListener('input',e=>{const el=e.target,row=el.closest('.r');if(!row||!el.dataset.k)return;if(el.tagName==='TEXTAREA')grow(el);const r=S.rows[+row.dataset.i];r[el.dataset.k]=el.value;if(el.dataset.k==='dec')row.dataset.d=el.value;save()});
+$('rows').addEventListener('change',e=>{const el=e.target,row=el.closest('.r');if(row&&el.dataset.k==='dec'){S.rows[+row.dataset.i].dec=el.value;row.dataset.d=el.value;save()}});
+let undoT;const gone=[];
+function toast(){const box=$('undoBox');box.innerHTML='';if(!gone.length)return;const t=document.createElement('div');t.className='toast';
+ t.append(gone.length===1?'ניסוי '+(gone[0].i+1)+' נמחק.':gone.length+' ניסויים נמחקו.');const u=document.createElement('button');u.type='button';u.textContent=gone.length===1?'ביטול':'ביטול המחיקה האחרונה';
+ u.onclick=()=>{const g=gone.pop();S.rows.splice(Math.min(g.i,S.rows.length),0,g.r);saveNow();render();toast();if(gone.length)armUndo();const r=document.querySelectorAll('#rows .r')[g.i];r&&r.querySelector('textarea').focus()};t.append(u);box.append(t);return u}
+function armUndo(){clearTimeout(undoT);undoT=setTimeout(()=>{gone.length=0;$('undoBox').innerHTML=''},10000)}
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;const i=+b.closest('.r').dataset.i;gone.push({i,r:S.rows.splice(i,1)[0]});saveNow();render();
+ const u=toast();u&&u.focus({preventScroll:true});armUndo()});
+const addRow=()=>{S.rows.push(newRow());saveNow();render(true)};
+$('add').onclick=addRow;$('addFirst').onclick=addRow;
+$('clear').onclick=()=>{if(boardEmpty())return;$('bar').hidden=true;$('confirm').hidden=false;$('no').focus()};
+$('no').onclick=()=>{$('confirm').hidden=true;$('bar').hidden=false;$('clear').focus()};
+$('yes').onclick=()=>{gone.length=0;$('undoBox').innerHTML='';S=blank();saveNow();syncMeta();render();$('confirm').hidden=true;$('bar').hidden=false;stat($('clearStat'),'הלוח נוקה.');$('addFirst').focus({preventScroll:true})};
+$('more').onclick=()=>{const pr=$('promptText'),open=pr.classList.toggle('short');$('more').textContent=open?'הצגת הפרומפט המלא':'קיפול הפרומפט';$('more').setAttribute('aria-expanded',String(!open))};
+function stat(el,t,bad){el.textContent=t;el.classList.toggle('bad',!!bad)}
+
+const esc=s=>String(s||'').replace(/\s*\n\s*/g,' ').replace(/\|/g,'\\|').trim()||'-';
+function boardText(){
+ const head=[];if(S.biz.trim())head.push('עסק: '+S.biz.trim());if(S.met.trim())head.push('מדד: '+S.met.trim());
+ let t='';
+ if(S.rows.length){t='| # | מה שינינו | מדד | לפני | אחרי | החלטה |\n|---|---|---|---|---|---|\n'+S.rows.map((r,i)=>'| '+(i+1)+' | '+[r.what,r.metric||S.met,r.before,r.after].map(esc).join(' | ')+' | '+r.dec+' |').join('\n')}
+ else t='(ריק)';
+ const out=[];if(head.length)out.push(head.join('\n'));out.push(t);if(S.best.trim())out.push('הגרסה הטובה ביותר כרגע: '+S.best.trim().replace(/\s*\n\s*/g,' '));
+ return out.join('\n\n')}
+function composed(){const i=PROMPT.indexOf(PH),b=boardText();return i<0?PROMPT+'\n'+b:PROMPT.slice(0,i)+b+PROMPT.slice(i+PH.length)}
+window.__lulaa={composed,boardText,parse:t=>parseReply(t),state:()=>S};
+
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ try{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}}
+async function doCopy(t,b,label,okMsg){const ok=await copyText(t);
+ $('manual').classList.toggle('on',!ok);if(!ok){$('manualT').value=t;$('manualT').focus();$('manualT').select()}
+ stat($('copyStat'),ok?okMsg:'');b.textContent=ok?'הועתק':'העתיקו ידנית מהתיבה';setTimeout(()=>{b.textContent=label},2200)}
+$('copyAll').onclick=()=>doCopy(composed(),$('copyAll'),'העתיקו ל-Claude','הועתק. עכשיו מדביקים בצ\'אט.');
+$('copyBoard').onclick=()=>doCopy(boardText(),$('copyBoard'),'העתיקו רק את הלוח','הלוח הועתק. שמרו אותו בפתק או בשיחה.');
+$('cpPrompt').onclick=async()=>{const b=$('cpPrompt'),ok=await copyText(PROMPT);b.textContent=ok?'הועתק':'סמנו והעתיקו ידנית';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='העתקת הפרומפט';b.classList.remove('ok')},1800)};
+
+function splitRow(line){let s=line.trim().replace(/^>\s*/,'');if(s[0]==='|')s=s.slice(1);if(/[^\\]\|$/.test(s)||s==='|')s=s.slice(0,-1);
+ const out=[];let c='';for(let i=0;i<s.length;i++){const ch=s[i];if(ch==='\\'&&s[i+1]==='|'){c+='|';i++}else if(ch==='|'){out.push(c.trim());c=''}else c+=ch}out.push(c.trim());return out}
+const clean=s=>s.replace(/<br\s*\/?>/gi,' ').replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
+const emptyCell=s=>/^[-\u2013\u2014]*$/.test(s)?'':s;
+function normDec(s){const t=s.replace(/[*"'`]/g,'');if(/לא\s*חד/.test(t))return 'לא חד-משמעי';if(/נשאר/.test(t))return 'נשאר';if(/חזר/.test(t))return 'חזר';return 'בתהליך'}
+function parseReply(txt){
+ const lines=txt.split(/\r?\n/),tables=[];let cur=null;
+ for(const l of lines){if(/^\s*(>\s*)?\|/.test(l)){(cur=cur||[]).push(l)}else if(cur){tables.push(cur);cur=null}}
+ if(cur)tables.push(cur);
+ let rows=null;
+ for(const t of tables.reverse()){
+  const cells=t.map(splitRow);const hi=cells.findIndex(c=>c.some(v=>/שינינו/.test(v)));
+  let idx={what:1,metric:2,before:3,after:4,dec:5},data;
+  if(hi>=0){const h=cells[hi].map(v=>clean(v).replace(/\s/g,''));
+   const f=(re)=>h.findIndex(v=>re.test(v));
+   idx={what:f(/שינינו/),metric:f(/^מדד$/),before:f(/^לפני$/),after:f(/^אחרי$/),dec:f(/החלטה/)};
+   data=cells.slice(hi+1)}
+  else{if(!cells.some(c=>c.length>=6))continue;data=cells.slice(1)}
+  if(Object.values(idx).some(v=>v<0))continue;
+  data=data.filter(c=>!c.every(v=>/^:?-{1,}:?$/.test(v.trim())||v===''));
+  rows=data.map(c=>({what:emptyCell(clean(c[idx.what]||'')),metric:emptyCell(clean(c[idx.metric]||'')),before:emptyCell(clean(c[idx.before]||'')),after:emptyCell(clean(c[idx.after]||'')),dec:normDec(c[idx.dec]||'')})).filter(r=>r.what||r.metric||r.before||r.after);
+  break}
+ const line=re=>{let m=null;for(const l of lines){const v=l.match(re);if(v)m=v[1]}return m};
+ const tail=s=>s==null?null:clean(s).replace(/\.$/,'').trim();
+ const best=tail(line(/^[\s>#*_-]*הגרסה הטובה ביותר כרגע\s*\**\s*[:：]\s*\**\s*(.+)$/));
+ let biz=line(/^[\s>#*_-]*עסק\s*\**\s*[:：]\s*\**\s*(.+)$/),met=line(/^[\s>#*_-]*מדד\s*\**\s*[:：]\s*\**\s*(.+)$/);
+ if(biz&&/\sמדד\s*[:：]/.test(biz)){const p=biz.split(/\sמדד\s*[:：]\s*/);biz=p[0];met=met||p.slice(1).join(' ')}
+ return {rows,best,biz:tail(biz),met:tail(met)}}
+let undo=null;
+$('pgo').onclick=()=>{const el=$('pstat'),r=parseReply($('pin').value);
+ if(!r.rows||!r.rows.length){stat(el,'לא נמצאה טבלה עם העמודות # · מה שינינו · מדד · לפני · אחרי · החלטה. הדביקו את התשובה של Claude עם הטבלה.',true);return}
+ gone.length=0;$('undoBox').innerHTML='';undo=JSON.stringify(S);S.rows=r.rows;if(r.best)S.best=r.best;if(r.biz&&!S.biz.trim())S.biz=r.biz;if(r.met&&!S.met.trim())S.met=r.met;
+ saveNow();syncMeta();render();$('pin').value='';
+ el.classList.remove('bad');el.innerHTML='';el.append('הלוח עודכן: '+r.rows.length+' שורות'+(r.best?' והגרסה הטובה ביותר.':'.'));
+ const b=document.createElement('button');b.type='button';b.textContent='ביטול העדכון';b.onclick=()=>{S=JSON.parse(undo);saveNow();syncMeta();render();stat(el,'העדכון בוטל.')};el.append(b);
+ document.querySelector('.boardc').scrollIntoView({behavior:'smooth',block:'start'})};
+syncMeta();render();
+})();
+</script>
+
+<script src="../_shared/signup.js" defer></script>
