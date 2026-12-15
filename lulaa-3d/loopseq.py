@@ -49,8 +49,8 @@ def mat(name, color, rough=.5, transm=0, coat=0, coat_r=.1):
 
 
 WHITE = mat("white", "#FBFBFC", rough=.32, transm=.35, coat=1, coat_r=.04)
-KEEP = mat("keep", "#86B8A6", rough=.28, transm=.25, coat=1, coat_r=.04)
-BACK = mat("back", "#E8BFA9", rough=.4, transm=.1, coat=.6, coat_r=.15)
+KEEP = mat("keep", "#5E9483", rough=.3, transm=.05, coat=1, coat_r=.04)  # v3b: darker, opaque, reads on a phone
+BACK = mat("back", "#D9967A", rough=.45, transm=0, coat=.4, coat_r=.2)  # v3b: was #E8BFA9 + transm, rendered ~1.33:1 vs white
 STEP = mat("step", "#FAFAFB", rough=.5, coat=.6, coat_r=.15)
 CW_ = mat("cardw", "#FBFBFC", rough=.35, coat=1, coat_r=.05)
 CB_ = mat("cardb", "#E8BFA9", rough=.4, coat=.8, coat_r=.1)
@@ -142,7 +142,7 @@ if STORY == "stairs":
         if i in KEEPERS:
             k = KL.index(i); x = (k - 9.5) * .3; h = .12 + k * .16
             st = obj(CUBE, (x, 0, 0), (.3, .5, .0001), STEP)
-            items.append(("k", o, p, Vector((x, 0, h + r0 * 1.4)), st, h))
+            items.append(("k", o, p, Vector((x, 0, h + r0 * 1.75)), st, h))
         else:
             while True:
                 q = Vector((rnd.uniform(-6, 6), rnd.uniform(-2.5, 4.5), 0))
@@ -161,7 +161,7 @@ if STORY == "stairs":
                 rise = ease((t - d) / .12) * .5
                 mv = ease((t - .58 - (KL.index(i) / 20) * .2) / .2)
                 base = p + Vector((0, 0, r0 + rise))
-                o.location = base.lerp(q, mv); s = r0 * lerp(1, 1.4, ease((t - d) / .12)); o.scale = (s, s, s)
+                o.location = base.lerp(q, mv); s = r0 * lerp(1, 1.75, ease((t - d) / .12)); o.scale = (s, s, s)
                 g = ease((t - .55 - (KL.index(i) / 20) * .2) / .2) * h
                 st.scale = (.3, .5, max(g, .0001)); st.location = (st.location.x, 0, g / 2); st.hide_render = g < .003
             else:
