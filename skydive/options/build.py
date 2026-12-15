@@ -303,4 +303,5 @@ for k, (name, theme_color, font, css) in THEMES.items():
 FINAL = OUT.parent / 'index.html'
 html = (OUT / 'A' / 'index.html').read_text(encoding='utf8').replace('../../cover.jpg', 'cover.jpg')
 html = html.replace('<meta name=description', '<link rel=canonical href="https://galvakninai.github.io/magnets/skydive/">\n<meta property=og:url content="https://galvakninai.github.io/magnets/skydive/"><meta property=og:type content=website><meta name=twitter:card content=summary_large_image>\n<meta name=description',1)
+html = html.replace('</body>', '<script src="../_shared/signup.js" defer></script>\n</body>', 1)
 FINAL.write_text(html, encoding='utf8'); print('final', len(html))
