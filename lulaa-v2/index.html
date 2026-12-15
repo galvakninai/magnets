@@ -1,5 +1,6 @@
 <!doctype html><html lang=he dir=rtl><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>הלולאה: לוח ניסויים ופרומפט | vaknin.ai</title>
+<meta name="claude:search" content="דף מגנט בעברית: לוח ניסויים ופרומפט ל-Claude שמריצים את הלולאה על עסק קטן, שינוי אחד, מדידה ושמירה רק של מה שהשתפר. בראש הדף גלילה תלת-ממדית לבנה שבה 650 חרוזים, רובם נצבעים באפרסק וכ-20 במרווה עולים במדרגות, עם מונה שיורד. לוח שאפשר למלא, להעתיק ולהדביק חזרה.">
 <meta name="description" content="לוח ניסויים ופרומפט שמנהל את הלולאה של קרפתי על העסק שלכם: שינוי אחד, מדידה, ושומרים רק מה שהשתפר. בלי קוד.">
 <meta property="og:title" content="הלולאה: לוח ניסויים ופרומפט | vaknin.ai">
 <meta property="og:description" content="שינוי אחד, מדידה, ושומרים רק מה שהשתפר. לוח ניסויים ופרומפט ל-Claude, על העסק שלכם.">
@@ -10,7 +11,6 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<script>if(matchMedia('(min-aspect-ratio:1/1) and (min-width:900px)').matches)window.LULAA_FRAMES='prev'/* desktop set still rendering: remove this line when frames/d lands */</script>
 <!-- vaknin.ai web magnet "הלולאה" v2 (11/12): direction 4 (650) + 3D scroll (Blender stairs sequence, frames/), Duet decision colours.
      Sits at the repo root next to _shared (signup.js). The prompt in <pre id=promptText> is PROMPT-v2.md verbatim.
      v1 (lulaa/) stays as is. Board logic from v1 with the 7 fixes of PAGE-REVIEW-1112.md. -->
@@ -358,9 +358,9 @@ body .vk-su .vk-go:focus-visible,body .vk-su input:focus-visible,body .vk-su .vk
 const cv=document.getElementById('scv'),x=cv.getContext('2d'),track=document.getElementById('story');
 const num=document.getElementById('snum'),cap=document.getElementById('scap'),prog=document.getElementById('sprog');
 const mq=matchMedia('(min-aspect-ratio:1/1) and (min-width:900px)');let wide=mq.matches;
-const SETS={m:{n:90,dir:'frames/m/',w:720,h:900},d:{n:90,dir:'frames/d/',w:1280,h:720},prev:{n:36,dir:'frames/prev/',w:432,h:540}};
+const SETS={m:{n:90,dir:'frames/m/',w:720,h:900},d:{n:90,dir:'frames/d/',w:1280,h:720}};
 const qf=new URLSearchParams(location.search).get('f');
-let set=SETS[qf||window.LULAA_FRAMES||(wide?'d':'m')]||SETS.prev;
+let set=SETS[qf||window.LULAA_FRAMES||(wide?'d':'m')]||SETS.m;
 cv.width=set.w;cv.height=set.h;
 if(set.w<set.h&&wide){const b=cv.parentNode;b.style.aspectRatio=set.w+'/'+set.h;b.style.width='min(100%,calc((100svh - 220px) * .8))'}
 const ease=k=>{k=Math.max(0,Math.min(1,k));return k*k*(3-2*k)};
