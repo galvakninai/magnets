@@ -78,18 +78,23 @@ h2{font-size:25px;font-weight:800;line-height:1.25;margin-bottom:8px}
 .cp:hover{background:#efe7d8}
 .cp:active{transform:scale(.98)}
 .cp:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.cp.ok:after,.codebtn.ok:after{content:attr(data-msg);display:block;font:600 14px Heebo;padding-top:4px;color:var(--ok)}
-.codebtn.ok:after{color:#7fd6a4;text-align:center}
+.cp.ok:after,.codebtn.ok:after{content:attr(data-msg);position:absolute;top:-20px;left:4px;font:600 13px Heebo;color:var(--ok);white-space:nowrap}
+.codebtn.ok:after{color:#7fd6a4}
 
 .foot{max-width:720px;margin:0 auto;padding:10px 22px 56px;font-size:14px;text-align:center;color:var(--ink2)}
 .foot p+p{margin-top:8px}
+.sig{font-weight:600;color:var(--ink)}
+.jump{margin-top:14px;font-weight:600}.jump a{color:var(--goldd)}
+.cp,.codebtn{position:relative;-webkit-user-select:text;user-select:text}
+.cp.ok{border-color:var(--ok)}
 </style>
 <body>
 
 <header class=hero>
   <p class=by>מדריך עצמאי של גל, <bdi>vaknin.ai</bdi></p>
   <h1><span class=n>10</span> משימות ששווה לבקש מ-<bdi>Muse</bdi></h1>
-  <p class=lede>הסוכן של מטא הגיע לישראל, והוא יושב בתוך הוואטסאפ. ריכזתי לכם 10 בקשות להעתקה, את הקוד שלי למיליארד טוקנים, ואיך נרשמים בלי לפספס אותו.</p>
+  <p class=lede>הסוכן של מטא הגיע לישראל, והוא יושב בתוך הוואטסאפ. ריכזתי לכם 10 בקשות להעתקה, את הקוד שלי למיליארד טוקנים, ואיך נרשמים בלי לפספס את הבונוס.</p>
+  <p class=jump><a href="#tasks">ישר ל-10 הבקשות</a></p>
 </header>
 
 <main>
@@ -97,10 +102,11 @@ h2{font-size:25px;font-weight:800;line-height:1.25;margin-bottom:8px}
   <div class=body>
   <p class=kick>הקוד שלי</p>
   <h2>מיליארד טוקנים לשנינו</h2>
-  <p class=note>עם הקוד הזה גם אתם וגם אני מקבלים מיליארד טוקנים. זה פי 10 מהמכסה השבועית החינמית, שהיא עד 100 מיליון טוקנים.</p>
+  <p class=note>עם הקוד הזה גם אתם וגם אני מקבלים מיליארד טוקנים, כמו עשר מכסות שבועיות חינמיות. המכסה החינמית היא עד 100 מיליון טוקנים בשבוע, לפי פואנטה.</p>
   <button class=codebtn data-t="51BPHK" aria-label="העתקת הקוד 51BPHK"><span class=c>51BPHK</span><span class=h>לחיצה מעתיקה את הקוד</span></button>
-  <p class=warn><b>יש לכם 48 שעות.</b> את הקוד מזינים עד 48 שעות מההרשמה, ומספר המימושים שלו מוגבל. אז קודם מעתיקים אותו, ורק אחר כך נרשמים.</p>
-  <p class=disc>גילוי נאות: גם אני מקבל טוקנים על כל מי שנכנס עם הקוד.</p>
+  <p class=warn><b>48 השעות מתחילות ברגע ההרשמה.</b> עד אז אפשר להזין את הקוד, ומספר המימושים שלו מוגבל. אז קודם מעתיקים אותו, ורק אחר כך נרשמים.</p>
+  <p class=disc>הקוד לא עובד? ייתכן שנגמרו המימושים שלו. כתבו לי בפרטי.</p>
+  <p class=disc>גילוי נאות: גם אני מקבל טוקנים על כל מי שנכנס עם הקוד. תנאי הבונוס הרשמיים לא פורסמו, והם יכולים להשתנות.</p>
   </div>
 </section>
 
@@ -109,8 +115,8 @@ h2{font-size:25px;font-weight:800;line-height:1.25;margin-bottom:8px}
   <p class=kick>הרשמה</p>
   <h2>איך נרשמים ומזינים את הקוד</h2>
   <ul class=checks>
-    <li>מגיל 18 ומעלה, באייפון, באנדרואיד, ב-<bdi>muse.ai</bdi> ובוואטסאפ. הפריסה הדרגתית, אז ייתכן שהוא עוד לא מופיע אצלכם.</li>
-    <li class=no>וואטסאפ ביזנס לא נתמך. נרשמים מוואטסאפ רגיל.</li>
+    <li>זמין לבני 18 ומעלה: באייפון, באנדרואיד, ב-<bdi>muse.ai</bdi> ובוואטסאפ. הפריסה הדרגתית, אז ייתכן שהוא עוד לא מופיע אצלכם.</li>
+    <li class=no><bdi>WhatsApp Business</bdi> לא נתמך. נרשמים מוואטסאפ רגיל.</li>
   </ul>
   <ol class=steps>
     <li><b>לוחצים</b> על סמל <bdi>Muse</bdi> בלשונית הצ'אטים בוואטסאפ. ההרשמה מוואטסאפ עובדת רק מהטלפון הראשי.</li>
@@ -120,7 +126,7 @@ h2{font-size:25px;font-weight:800;line-height:1.25;margin-bottom:8px}
       <span class=path><small>באפליקציה</small><bdi>Settings &gt; Redeem referral code</bdi></span>
     </li>
   </ol>
-  <p class=note style="margin-top:14px">לחיצה על קישור לבדה לא מספיקה. צריך להזין את הקוד באחד משני המקומות.</p>
+  <p class=note style="margin-top:14px">גם אם קיבלתם קישור הזמנה, צריך להזין את הקוד ידנית באחד משני המקומות.</p>
   </div>
 </section>
 
@@ -130,7 +136,7 @@ h2{font-size:25px;font-weight:800;line-height:1.25;margin-bottom:8px}
   <h2>שתי הגדרות לפני המשימה הראשונה</h2>
   <ul class=set>
     <li><b>"תמיד לשאול"</b>
-      <span class=note>ככה הוא מבקש אישור לפני כל פעולה. אישור קבוע נותנים רק למשימה שכבר הוכיחה את עצמה.</span>
+      <span class=note>ככה הוא שואל אתכם לפני שהוא פועל. אישור קבוע נותנים רק למשימה שכבר הוכיחה את עצמה.</span>
       <span class=path><bdi>Settings &gt; Permissions &gt; Always ask</bdi></span></li>
     <li><b>כיבוי האימון על השיחות שלכם</b>
       <span class=note>לפי <bdi>HWzone</bdi>, השימוש בשיחות לאימון המודלים פועל כברירת מחדל.</span>
@@ -143,9 +149,9 @@ h2{font-size:25px;font-weight:800;line-height:1.25;margin-bottom:8px}
   <div class=body>
   <p class=kick>10 משימות</p>
   <h2>10 בקשות להעתקה</h2>
-  <p class=note>כתבתי את הנוסחים בעצמי, והם עוד לא נוסו. מה שמסומן "לבדוק קודם" אולי לא יעבוד אצלכם. לחיצה על בקשה מעתיקה אותה.</p>
+  <p class=note>כתבתי את הנוסחים בעצמי, והם עוד לא נוסו. מה שמסומן "לבדוק קודם" אולי לא יעבוד אצלכם. לחיצה על בקשה מעתיקה אותה. החליפו את הפרטים (תאריך, תקציב, מי ומה) לשלכם.</p>
   <ol class=tasks>
-    <li><span class=td>ערב שלם מריל ששמרתם</span><span class=tm><span class=chk>לבדוק קודם.</span> כל שלב הוכרז, אבל את השרשרת המלאה עוד לא ראינו עובדת.</span>
+    <li><span class=td>ערב שלם מריל ששמרתם</span><span class=tm><span class=chk>לבדוק קודם.</span> מצריך חיבור אינסטגרם. כל שלב הוכרז, אבל את השרשרת המלאה עוד לא ראינו עובדת.</span>
       <button class=cp data-t="מצא את המסעדה מהריל האחרון ששמרתי, תבדוק שולחן לשניים ליום חמישי ב-20:00, ותכין מונית לשם. תשאל אותי לפני כל הזמנה">מצא את המסעדה מהריל האחרון ששמרתי, תבדוק שולחן לשניים ליום חמישי ב-20:00, ותכין מונית לשם. תשאל אותי לפני כל הזמנה</button></li>
     <li><span class=td>הכנה לפגישה הבאה</span><span class=tm>מצריך חיבור של מייל ויומן.</span>
       <button class=cp data-t="תכין אותי לפגישה הבאה ביומן: מי משתתף, מה סיכמנו במייל, ושלוש שאלות שכדאי לי לשאול">תכין אותי לפגישה הבאה ביומן: מי משתתף, מה סיכמנו במייל, ושלוש שאלות שכדאי לי לשאול</button></li>
@@ -153,14 +159,14 @@ h2{font-size:25px;font-weight:800;line-height:1.25;margin-bottom:8px}
       <button class=cp data-t="תעקוב אחרי המחיר של הטיסה שהזמנתי. אם הוא יורד ביותר מ-200 שקל, תעדכן אותי ותבדוק אם מגיע לי זיכוי">תעקוב אחרי המחיר של הטיסה שהזמנתי. אם הוא יורד ביותר מ-200 שקל, תעדכן אותי ותבדוק אם מגיע לי זיכוי</button></li>
     <li><span class=td>מה עבד באינסטגרם שלכם</span><span class=tm><span class=chk>לבדוק קודם.</span> מצריך חיבור אינסטגרם.</span>
       <button class=cp data-t="תעבור על נתוני האינסטגרם שלי מ-30 הימים האחרונים. אילו שלושה פוסטים עבדו הכי טוב, ומה משותף להם?">תעבור על נתוני האינסטגרם שלי מ-30 הימים האחרונים. אילו שלושה פוסטים עבדו הכי טוב, ומה משותף להם?</button></li>
-    <li><span class=td>סדר בשמורים באינסטגרם</span><span class=tm>מצריך חיבור אינסטגרם. את זה לא מצאנו אצל סוכנים אחרים.</span>
+    <li><span class=td>סידור השמורים באינסטגרם</span><span class=tm>מצריך חיבור אינסטגרם. את זה לא מצאנו אצל סוכנים אחרים.</span>
       <button class=cp data-t="תעבור על השמורים שלי באינסטגרם ותחלק אותם לחמישה נושאים. מה שמרתי ואף פעם לא חזרתי אליו?">תעבור על השמורים שלי באינסטגרם ותחלק אותם לחמישה נושאים. מה שמרתי ואף פעם לא חזרתי אליו?</button></li>
     <li><span class=td>ריל של מתכון לרשימת קניות</span><span class=tm>מצריך חיבור אינסטגרם.</span>
       <button class=cp data-t="קח את המתכון האחרון ששמרתי באינסטגרם ותכין לי רשימת קניות לארבעה אנשים">קח את המתכון האחרון ששמרתי באינסטגרם ותכין לי רשימת קניות לארבעה אנשים</button></li>
-    <li><span class=td>מתנה ב-<bdi>BUYME</bdi></span><span class=tm><span class=chk>לבדוק קודם.</span> <bdi>BUYME</bdi> שותפה של <bdi>Muse</bdi>, אבל לא פורסם מה בדיוק החיבור יודע לעשות.</span>
+    <li><span class=td>מתנה ב-<bdi>BUYME</bdi></span><span class=tm><span class=chk>לבדוק קודם.</span> <bdi>BUYME</bdi> שותפה של <bdi>Muse</bdi>, אבל לא פורסם מה בדיוק החיבור יודע לעשות. ובמבחן קניות של אתר אחד הצליחו רק 3 מתוך 7 בקשות.</span>
       <button class=cp data-t="לאחותי יש יום הולדת ביום ראשון. תציע שלוש מתנות ב-BUYME עד 250 שקל לפי מה שהיא אוהבת, ותחכה לאישור שלי">לאחותי יש יום הולדת ביום ראשון. תציע שלוש מתנות ב-<bdi>BUYME</bdi> עד 250 שקל לפי מה שהיא אוהבת, ותחכה לאישור שלי</button></li>
-    <li><span class=td>בעל מקצוע במידרג</span><span class=tm><span class=chk>לבדוק קודם.</span> גם מידרג שותפה, ומה החיבור יודע לעשות עוד לא פורסם.</span>
-      <button class=cp data-t="הדוד שלי דולף. תמצא במידרג שלושה אינסטלטורים באזור שלי עם דירוג גבוה ותשווה ביניהם">הדוד שלי דולף. תמצא במידרג שלושה אינסטלטורים באזור שלי עם דירוג גבוה ותשווה ביניהם</button></li>
+    <li><span class=td>בעל מקצוע במידרג</span><span class=tm><span class=chk>לבדוק קודם.</span> גם מידרג שותפה, ועוד לא בדקנו מה החיבור עושה בפועל.</span>
+      <button class=cp data-t="דוד המים שלי דולף. תמצא במידרג שלושה אינסטלטורים באזור שלי עם דירוג גבוה ותשווה ביניהם">דוד המים שלי דולף. תמצא במידרג שלושה אינסטלטורים באזור שלי עם דירוג גבוה ותשווה ביניהם</button></li>
     <li><span class=td>תאריכים מהמיילים של בית הספר</span><span class=tm>מצריך חיבור של מייל ויומן.</span>
       <button class=cp data-t="תעבור על המיילים מבית הספר מהחודש האחרון ותרשום כל תאריך שאני צריך לזכור. תראה לי לפני שאתה מוסיף ליומן">תעבור על המיילים מבית הספר מהחודש האחרון ותרשום כל תאריך שאני צריך לזכור. תראה לי לפני שאתה מוסיף ליומן</button></li>
     <li><span class=td>לשאול אותו מה להעביר אליו</span><span class=tm>מתאים כשאין לכם עדיין רעיון.</span>
@@ -169,10 +175,15 @@ h2{font-size:25px;font-weight:800;line-height:1.25;margin-bottom:8px}
   </div>
 </section>
 </main>
+<div data-signup-here></div>
 
 <footer class=foot>
   <p>המדריך עצמאי, ומטא לא קשורה אליו. הנתונים מדיווחים בעיתונות ומחשבון <bdi>meta.ai</bdi> ב-<bdi>Threads</bdi>, נכון ל-<bdi>18/12/2026</bdi>. המקורות:
   <a href="https://www.poenta.co.il/article/muse-facebook-israel/" rel=noopener>פואנטה</a>,
+  <a href="https://www.poenta.co.il/article/ai-personal-assistants-comparison/" rel=noopener>ההשוואה של פואנטה</a>,
+  <a href="https://www.ynet.co.il/digital/technews/article/s1pnmwwbxg" rel=noopener><bdi>ynet</bdi></a>,
+  <a href="https://www.gadgety.co.il/375233/muse-in-israel" rel=noopener>גאדג'טי</a>,
+  <a href="https://www.aiagentslibrary.com/blog/meta-muse-prompts/" rel=noopener><bdi>AI Agents Library</bdi></a>,
   <a href="https://htmag.co.il/meta-muse.html" rel=noopener><bdi>HTmag</bdi></a>,
   <a href="https://hwzone.co.il/main-tech/ai/meta-brings-muse-to-israel/" rel=noopener><bdi>HWzone</bdi></a>,
   <a href="https://learnaiwithmariah.com/guides/meta-muse-6-things-to-try/" rel=noopener><bdi>Learn AI with Mariah</bdi></a>
@@ -183,9 +194,11 @@ h2{font-size:25px;font-weight:800;line-height:1.25;margin-bottom:8px}
 <p class=sr aria-live=polite id=live></p><script>
 {const live=document.getElementById('live');
 function fb(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
+document.querySelectorAll('.cp').forEach(b=>b.setAttribute('aria-label','העתקת הבקשה: '+b.dataset.t));
 document.querySelectorAll('.cp,.codebtn').forEach(b=>b.addEventListener('click',async()=>{
  let ok=false;try{await navigator.clipboard.writeText(b.dataset.t);ok=true}catch(e){ok=fb(b.dataset.t)}
- b.dataset.msg=ok?'הועתק':'לא הצלחתי להעתיק. לחצו לחיצה ארוכה על הטקסט';b.classList.add('ok');live.textContent=b.dataset.msg;
+ b.dataset.msg=ok?'הועתק':'סימנתי את הטקסט, העתיקו ידנית';b.classList.add('ok');live.textContent='';setTimeout(()=>live.textContent=b.dataset.msg,50);
+ if(!ok){const r=document.createRange();r.selectNodeContents(b.querySelector('.c')||b);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
  setTimeout(()=>b.classList.remove('ok'),ok?1400:4000)}))}
 </script>
 <script src="../_shared/signup.js" defer></script>
