@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://galvakninai.github.io/magnets/hagdara/">
+<meta name="description" content="שלושה קבצים מוכנים ל-Claude Code מתוך המדריך של צוות Anthropic: כללי deny, hook שמריץ בדיקות לפני שהוא מסיים ו-REVIEW.md. להעתקה או להורדה.">
+<meta name="theme-color" content="#0A0806">
+<meta property="og:url" content="https://galvakninai.github.io/magnets/hagdara/"><meta property="og:type" content="website">
+<meta property="og:title" content="ההגדרה המוכנה: שלושה קבצים ל-Claude Code | vaknin.ai"><meta property="og:description" content="שלושה קבצים מוכנים ל-Claude Code מתוך המדריך של צוות Anthropic: כללי deny, hook שמריץ בדיקות לפני שהוא מסיים ו-REVIEW.md. להעתקה או להורדה.">
+<meta property="og:image" content="https://galvakninai.github.io/magnets/hagdara/og.jpg"><meta property="og:locale" content="he_IL">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ההגדרה המוכנה ל-Claude Code: deny, hook, REVIEW.md">
+<meta property="og:site_name" content="vaknin.ai">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://galvakninai.github.io/magnets/hagdara/og.jpg">
+<link rel="icon" href="data:,">
+<title>ההגדרה המוכנה: שלושה קבצים ל-Claude Code | vaknin.ai</title>
+<style>
+@font-face{font-family:Assistant;src:url(fonts/Assistant.ttf);font-weight:200 800;font-display:swap}
+:root{--bg:#0A0806;--ink:#F3EEE6;--acc:#F2B84B;--dim:#A39A8A;--card:#16120D;--term:#100D09;--termInk:#E0D8C8;--line:#3A3024;--good:#7BC67B;--bad:#EF6B57}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:radial-gradient(900px 520px at 85% -8%,rgba(242,184,75,.13),rgba(242,184,75,0) 70%),var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:18px;line-height:1.65;padding:28px 18px 72px;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto}
+bdi,code{unicode-bidi:isolate}
+code,pre{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
+code{direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:#241d14;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--acc);white-space:nowrap}
+code.cb{display:block;width:fit-content;max-width:100%;margin:8px 0;white-space:normal;overflow-wrap:anywhere;text-align:left}
+a{color:var(--acc)}
+.brand{font-weight:800;color:var(--acc);font-size:20px;direction:ltr;text-align:right}
+h1{font-family:Assistant,sans-serif;font-weight:800;font-size:clamp(42px,11vw,64px);line-height:1.04;letter-spacing:-1px;margin-top:22px;text-wrap:balance}
+.lead{margin-top:16px;font-size:21px;font-weight:600;line-height:1.5;text-wrap:balance}
+.src{margin-top:12px;color:var(--dim);font-size:16px;line-height:1.55}
+.toc{margin-top:28px;display:grid;gap:10px;list-style:none;padding:0}
+.toc li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+.toc b{font-size:26px;font-weight:800;color:var(--acc);grid-row:span 2;align-self:center;direction:ltr}
+.toc span{font-weight:800;font-size:19px}
+.toc small{color:var(--dim);font-size:16px}
+section{margin-top:44px}
+.num{font-size:64px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:2px var(--acc);direction:ltr;text-align:right}
+h2{font-weight:800;font-size:30px;line-height:1.2;margin-top:6px;text-wrap:balance}
+.why{margin-top:14px;border-right:5px solid var(--acc);padding-right:16px;color:var(--ink);font-size:19px}
+p.t{margin-top:14px}
+.step{margin-top:26px;font-weight:800;font-size:20px;color:var(--acc)}
+.panel{margin-top:10px;background:var(--term);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:#14100b}
+.fn{direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:15px;color:var(--dim);word-break:break-all}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;font-size:16px;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--acc);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;line-height:1}
+.btn.copy{background:var(--acc);color:#1a1409}
+.btn.dl{background:transparent;color:var(--acc)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn.done{background:var(--good);border-color:var(--good);color:#0b1a0b}
+pre{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:14.5px;line-height:1.65;color:var(--termInk);padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.note{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:17px;line-height:1.6}
+.note b.k{color:var(--acc)}
+.note.warn{border-color:#6b4a1a}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:17px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top}
+th{background:#1c160e;color:var(--acc);font-weight:800}
+td.c{direction:rtl;text-align:center;font-weight:800;white-space:nowrap}
+.check{margin-top:14px;font-size:17px}
+.check::before{content:"בדיקה: ";font-weight:800;color:var(--good)}
+details{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+summary{cursor:pointer;padding:14px 16px;font-weight:800;font-size:18px;min-height:44px}
+details .in{padding:0 16px 16px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;color:var(--dim);font-size:16px;line-height:1.7}
+footer b{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:420px){body{font-size:17px}.lead{font-size:19px}h2{font-size:26px}.toc small{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<div class="brand">vaknin.ai</div>
+<h1>ההגדרה המוכנה</h1>
+<p class="lead">שלושה קבצים מהמדריך של צוות <bdi>Claude Code</bdi>: מעתיקים, שמים בריפו, ול-<bdi>Claude</bdi> יש גבולות כשהוא עובד לבד.</p>
+<p class="src">המדריך המלא: <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/" rel="noopener"><bdi>Rethinking Claude Code best practices</bdi></a>, מאת <bdi>Lydia Hallie</bdi> מצוות <bdi>Claude Code</bdi>, 16/12/2026. הקוד בדף הועתק מהמאמר כמו שהוא. ההסברים שסביבו כתבתי אני.</p>
+
+<ol class="toc">
+  <li><b>1</b><span>כללי <bdi>deny</bdi></span><small>נכנסים ל-<code>.claude/settings.json</code></small></li>
+  <li><b>2</b><span>hook עצירה</span><small>נכנס ל-<code>.claude/settings.json</code> ול-<code>.claude/hooks/on-stop.sh</code></small></li>
+  <li><b>3</b><span><bdi>REVIEW.md</bdi></span><small>נכנס לריפו וממוזג לענף הראשי</small></li>
+</ol>
+<p class="src">אם ההורדה לא עובדת בדפדפן של אינסטגרם, משתמשים בכפתורי ההעתקה, או פותחים את הדף בדפדפן רגיל.</p>
+
+<!-- ============ 1 DENY ============ -->
+<section id="deny">
+  <div class="num">01</div>
+  <h2>מה שאי אפשר להחזיר הופך לכלל <bdi>deny</bdi></h2>
+  <p class="why">קוד אפשר להחזיר. מפתח שנקרא או שינויים שנמחקו, לא. הכללים האלה חוסמים קריאה של <code>.env</code> ושל <code>.env.local</code> בשורש הריפו, פקודות <bdi>git</bdi> שזורקות שינויים, ומיזוג <bdi>pull request</bdi> לענף.</p>
+
+  <div class="step">שמים בקובץ <code>.claude/settings.json</code> בשורש הריפו (ההורדה נקראת <code>settings-deny.json</code>, ולכן משנים את שמה)</div>
+  <div class="panel">
+    <div class="ph"><span class="fn">.claude/settings.json</span>
+      <div class="acts"><button class="btn copy" type="button" data-copy="p-deny">העתקה</button><a class="btn dl" href="files/settings-deny.json" download="settings-deny.json">הורדה</a></div></div>
+<pre id="p-deny">{
+  "permissions": {
+    "deny": [
+      "Read(/.env)",
+      "Read(/.env.local)",
+      "Bash(git * --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git stash drop *)",
+      "Bash(git clean *)",
+      "Bash(git restore *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *merge*)"
+    ]
+  }
+}</pre>
+  </div>
+
+  <p class="t">אם כבר יש לכם <code>settings.json</code>, לא מחליפים אותו. מוסיפים את המפתח <code>"permissions"</code> לתוך האובייקט הקיים.</p>
+  <p class="t">הקובץ נמצא בריפו, אז כל הצוות מקבל את אותם כללים. מפעילים את <bdi>Claude Code</bdi> מהשורש של הריפו: הוא מחפש את הקובץ רק בתיקייה שבה הפעלתם אותו, ובהפעלה מתת-תיקייה הכללים לא חלים.</p>
+  <p class="check">פותחים סשן חדש ובודקים שהכללים מופיעים ב-<code>/permissions</code>, לפני שעושים <bdi>commit</bdi> לקובץ.</p>
+
+  <div class="note warn"><b class="k">מה הכללים לא תופסים.</b> כלל <bdi>Bash</bdi> בודק רק את הטקסט של הפקודה. הכלל <code class="cb">Bash(git checkout -- *)</code> חוסם את:
+<code class="cb">git checkout -- .</code>
+אבל לא חוסם את:
+<code class="cb">git checkout .</code>
+<code class="cb">sh -c 'git checkout -- .'</code>
+למרות שכולן זורקות בדיוק את אותם שינויים. פקודות שלא תואמות לכלל פשוט עוברות למסווג של <bdi>auto mode</bdi>, במקום להיחסם. גם כלל <bdi>Read</bdi> לא מגן מכל דרך: עם <code>/sandbox</code> הוא נאכף גם ברמת מערכת ההפעלה, וכך תלות שמנסה לפתוח את קובץ ה-<code>.env</code> נחסמת. ה-<bdi>sandbox</bdi> הוא לא גבול אבטחה מלא: קוד זדוני עדיין עלול למצוא דרך לעקוף אותו.</div>
+
+  <div class="note warn"><b class="k">גם קובצי <bdi>env</bdi> לא סגורים לגמרי.</b> הכלל <code class="cb">Read(/.env)</code> מכסה רק את הקובץ בשורש. אם יש לכם קובצי <bdi>env</bdi> בעוד תיקיות, צריך את הכלל <code class="cb">Read(.env)</code>, וקובץ כמו <code class="cb">.env.production</code> צריך שורה משלו. ופקודות כמו <code>grep -r</code>, <code>cat .env*</code> ו-<code>source .env</code> עדיין יכולות להדפיס אותם.</div>
+
+  <details>
+    <summary>שורות נוספות מהמאמר, לפי הצורך</summary>
+    <div class="in">
+      <p>אלה לא חלק מהבלוק הראשי. מוסיפים אותן לתוך המערך <code>deny</code> אם הן רלוונטיות, ולא שוכחים פסיק אחרי השורה האחרונה שכבר שם:</p>
+      <p><code class="cb">Bash(npm publish *)</code>לפקודות שאי אפשר לבטל, כמו פרסום.</p>
+      <p><code class="cb">Edit(/.claude/hooks/**)</code><code class="cb">Edit(/.claude/settings*.json)</code>מגנים על תיקיית ה-hook ועל קבצי ההגדרות מעריכה ישירה.</p>
+      <div class="panel">
+        <div class="ph"><span class="fn">deny (תוספות)</span>
+          <div class="acts"><button class="btn copy" type="button" data-copy="p-extras">העתקה</button></div></div>
+<pre id="p-extras">"Bash(npm publish *)",
+"Edit(/.claude/hooks/**)",
+"Edit(/.claude/settings*.json)"</pre>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 2 HOOK ============ -->
+<section id="hook">
+  <div class="num">02</div>
+  <h2>לא מבקשים מ-<bdi>Claude</bdi> לבדוק. מכריחים אותו</h2>
+  <p class="why">פרומפט לא מבטיח כלום. ה-hook רץ בכל פעם ש-<bdi>Claude</bdi> רוצה לעצור, וקוד היציאה של הסקריפט מחליט מה קורה אחר כך.</p>
+
+  <table>
+    <thead><tr><th>קוד יציאה</th><th>מה קורה</th></tr></thead>
+    <tbody>
+      <tr><td class="c">0</td><td>הבדיקה עברה, <bdi>Claude</bdi> עוצר.</td></tr>
+      <tr><td class="c">2</td><td>הבדיקה נכשלה. <bdi>Claude</bdi> לא יכול לעצור עדיין, קורא את מה שנכתב ל-<bdi>stderr</bdi> ומנסה שוב.</td></tr>
+      <tr><td class="c">1 או כל קוד אחר</td><td><bdi>Claude Code</bdi> מניח שה-hook עצמו נשבר, לא הבדיקה. מקבלים הודעת שגיאה, ו-<bdi>Claude</bdi> פשוט מסיים בלי לנסות שוב.</td></tr>
+    </tbody>
+  </table>
+  <p class="t">כשבדיקה נכשלת היא בדרך כלל יוצאת עם 1, ולכן הסקריפט הופך אותה ל-2 ושולח את הפלט ל-<bdi>stderr</bdi>, כדי ש-<bdi>Claude</bdi> יראה מה נכשל.</p>
+
+  <div class="step">שלב 1: מוסיפים ל-<code>.claude/settings.json</code> (ההורדה נקראת <code>settings-hook.json</code>, ולכן משנים את שמה)</div>
+  <div class="panel">
+    <div class="ph"><span class="fn">.claude/settings.json</span>
+      <div class="acts"><button class="btn copy" type="button" data-copy="p-hookjson">העתקה</button><a class="btn dl" href="files/settings-hook.json" download="settings-hook.json">הורדה</a></div></div>
+<pre id="p-hookjson">{
+  "hooks": {
+    "Stop": [{
+      "hooks": [{
+        "type": "command",
+        "command": "bash",
+        "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh"]
+      }]
+    }]
+  }
+}</pre>
+  </div>
+  <p class="t">אם כבר יש לכם <code>settings.json</code> עם הכללים מהחלק הראשון, לא מחליפים את הקובץ. מוסיפים את המפתח <code>"hooks"</code> לצד <code>"permissions"</code> באותו אובייקט.</p>
+  <details>
+    <summary>רוצים הכול בקובץ אחד?</summary>
+    <div class="in">
+      <p>אותם שני בלוקים בדיוק, מאוחדים לאובייקט אחד. את האיחוד עשיתי אני, והוא לא מופיע במאמר. הרצתי אותו ב-<bdi>Claude Code</bdi> אמיתי: <code>git reset --hard</code> נחסם וה-hook הופעל. הוא מתאים רק לריפו שעדיין אין בו קובץ <code>settings.json</code>, כי אחרת מדביקים את שני המפתחות לתוך הקיים.</p>
+      <div class="panel">
+        <div class="ph"><span class="fn">.claude/settings.json</span>
+          <div class="acts"><button class="btn copy" type="button" data-copy="p-merged">העתקה</button><a class="btn dl" href="files/settings.json" download="settings.json">הורדה</a></div></div>
+<pre id="p-merged">{
+  "permissions": {
+    "deny": [
+      "Read(/.env)",
+      "Read(/.env.local)",
+      "Bash(git * --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git stash drop *)",
+      "Bash(git clean *)",
+      "Bash(git restore *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *merge*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}</pre>
+      </div>
+    </div>
+  </details>
+
+  <div class="step">שלב 2: שומרים בשם <code>.claude/hooks/on-stop.sh</code></div>
+  <div class="panel">
+    <div class="ph"><span class="fn">.claude/hooks/on-stop.sh</span>
+      <div class="acts"><button class="btn copy" type="button" data-copy="p-onstop">העתקה</button><a class="btn dl" href="files/on-stop.sh" download="on-stop.sh">הורדה</a></div></div>
+<pre id="p-onstop">#!/bin/bash
+# .claude/hooks/on-stop.sh
+cd "$CLAUDE_PROJECT_DIR" || exit 2
+
+# If the tests fail, show Claude why and send it back
+npm test &gt;&amp;2 || { echo "Tests failed"; exit 2; }</pre>
+  </div>
+  <p class="t">השורה <code>npm test</code> היא הדוגמה מהמאמר, והיא חייבת להתאים לריפו שלכם. אם אין בו בדיקות שרצות כך, הפקודה תיכשל תמיד ו-<bdi>Claude</bdi> לא יצליח לעצור, אז מחליפים אותה בפקודת הבדיקות שלכם. ה-hook מופעל דרך <code>bash</code>, ולכן אין צורך להפוך את הקובץ לקובץ הרצה.</p>
+  <p class="t">ה-hook רץ בכל פעם ש-<bdi>Claude</bdi> מסיים תור, אז הבדיקה צריכה להיות מהירה. והוא רץ מחוץ ל-<bdi>sandbox</bdi>, כך שהבדיקות שלכם רצות על המחשב עם גישה לכל מה שיש בו.</p>
+  <p class="check">מריצים <code>/hooks</code> כדי לראות ש-<bdi>Claude Code</bdi> קלט אותו. אם הוא לא עושה מה שציפיתם, מתחילים מ-<code>claude --debug</code> ומקריאת הלוג.</p>
+
+  <div class="note warn"><b class="k">שימו לב.</b> אם בדיקה לא יכולה לעבור, הסשן יתקע בניסיונות חוזרים. במאמר מציעים לבקש מ-<bdi>Claude</bdi> שהסקריפט יוותר אחרי שלושה ניסיונות (אצלם בצוות עושים כך), ואז קוד שנכשל כן יכול לעבור את ה-hook, אז מריצים את הבדיקות עוד פעם לפני מיזוג הקוד.</div>
+
+  <details>
+    <summary>גרסה לסשנים ארוכים בענן (<bdi>scripts/check.sh</bdi>)</summary>
+    <div class="in">
+      <p>גרסה אחרת מהמאמר, שמריצה את <code>scripts/check.sh</code> שלכם. את הבדיקות, ה-<bdi>build</bdi> וה-<bdi>lint</bdi> שלכם שמים בתוך <code>scripts/check.sh</code>, והמאמר אומר שאפשר להעתיק אותה כמו שהיא. הקובץ <code>scripts/check.sh</code> חייב להתקיים, אחרת הסקריפט ייכשל בכל פעם. את הקובץ אפשר לבקש מ-<bdi>Claude</bdi> בפרומפט מהמאמר:</p>
+      <div class="panel">
+        <div class="ph"><span class="fn">פרומפט</span>
+          <div class="acts"><button class="btn copy" type="button" data-copy="p-checkprompt">העתקה</button></div></div>
+<pre id="p-checkprompt">Write scripts/check.sh with the checks that have to pass before a PR, including the tests in [folder]. Look at our CI and README for the commands.
+It runs on Ubuntu, in cloud sessions and in CI, from a fresh clone. So install dependencies and start services, but only when that's needed. Run every check, end with a short list of what failed, and exit with an error if anything did.
+It runs often, so leave out what takes more than [two minutes] and tell me what you left for CI.</pre>
+      </div>
+      <p class="t">בהורדה הקובץ נקרא <code>on-stop-cloud.sh</code>, ולכן משנים את שמו ל-<code>on-stop.sh</code>, ובנוסף מוסיפים לרשימת ה-<code>deny</code> גם את השורה הזאת:<code class="cb">Edit(/scripts/check.sh)</code></p>
+      <div class="panel">
+        <div class="ph"><span class="fn">.claude/hooks/on-stop.sh</span>
+          <div class="acts"><button class="btn copy" type="button" data-copy="p-onstopcloud">העתקה</button><a class="btn dl" href="files/on-stop-cloud.sh" download="on-stop-cloud.sh">הורדה</a></div></div>
+<pre id="p-onstopcloud">#!/bin/bash
+# .claude/hooks/on-stop.sh
+
+# Only do this in a cloud session
+[ "$CLAUDE_CODE_REMOTE" = "true" ] || exit 0
+cd "$CLAUDE_PROJECT_DIR" || exit 2
+
+# Your checks pass, so Claude can stop
+bash scripts/check.sh &gt;&amp;2 &amp;&amp; exit 0
+
+# They don't, so send Claude back
+echo "Checks failed"
+exit 2</pre>
+      </div>
+      <p class="t"><b>היא רצה רק בסשן ענן.</b> סשן ענן דורש תוכנית <bdi>Pro</bdi>, <bdi>Max</bdi>, <bdi>Ultra</bdi>, <bdi>Team</bdi> או <bdi>Enterprise</bdi>, ומי שעובד רק עם מפתח <bdi>API</bdi> לא יכול להשתמש בו. על המחשב שלכם הסקריפט יוצא מיד עם 0 ושום בדיקה לא רצה. זה מכוון: ה-hooks רצים מחוץ ל-<bdi>sandbox</bdi>, ושם הבדיקות שלכם היו יכולות לגעת בהכול. גרסת <code>npm test</code> שלמעלה כן רצה על המחשב, ולכן יש בה את הסיכון הזה.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 3 REVIEW ============ -->
+<section id="review">
+  <div class="num">03</div>
+  <h2>סשן חדש בודק את מה שסשן אחר כתב</h2>
+  <p class="why">הסוכן שכתב את הקוד לא בודק ולא מאשר את עצמו. הבודק לא יודע מה חשוב אצלכם, אז אומרים לו בקובץ <bdi>REVIEW.md</bdi>, ומי שאחראי על הקוד כותב אותו. הקובץ לא חייב להיות ארוך.</p>
+
+  <div class="step">שומרים בשם <code>REVIEW.md</code></div>
+  <div class="panel">
+    <div class="ph"><span class="fn">REVIEW.md</span>
+      <div class="acts"><button class="btn copy" type="button" data-copy="p-review">העתקה</button><a class="btn dl" href="files/REVIEW.md" download="REVIEW.md">הורדה</a></div></div>
+<pre id="p-review"># Review instructions
+
+Failure in this repo means [the worst thing a bug can cause here,
+like "someone sees another user's data"]. That's always Important.
+
+- A claim about behavior needs a file and a line as evidence.
+- If a bug is part of a pattern, say so, so every case gets fixed.
+- When [this part] changes, check [what broke there last time].
+- Skip lockfiles, generated code, and anything CI already checks.
+- Style and naming are a Nit. Report five of those at most.</pre>
+  </div>
+  <p class="t">הסוגריים המרובעים הם המקומות שאתם ממלאים: הדבר הכי גרוע שבאג יכול לגרום אצלכם, ומה נשבר בפעם האחרונה בחלק מסוים של הקוד.</p>
+
+  <div class="note"><b class="k">את השורה האחרונה משאירים.</b> להתעלם מ-<bdi>nit</bdi> קל, אבל <bdi>Claude</bdi> ילך לתקן אותו, וזה עוד <bdi>commit</bdi> ועוד סבב ביקורת, וחוזר חלילה.</div>
+
+  <p class="t">ממזגים את הקובץ לענף הראשי. <code>/code-review</code> וגם <bdi>Code Review</bdi> קוראים את הגרסה הממוזגת, כך ש-<bdi>PR</bdi> לא יכול לשנות את הכללים של עצמו.</p>
+  <div class="note warn"><b class="k">שלושה תנאים מהמאמר.</b> ה-<bdi>GitHub Action</bdi> לא קורא את <bdi>REVIEW.md</bdi> לבד, בניגוד ל-<code>/code-review</code> ול-<bdi>Code Review</bdi>, שקוראים אותו. את <bdi>Code Review</bdi> מפעיל <bdi>Owner</bdi> בתוכנית <bdi>Team</bdi> או <bdi>Enterprise</bdi>, והוא מחויב מקרדיטים של שימוש, ולכן כדאי להגדיר מגבלת הוצאה. ובנוסף, שורות שמקלות על הבודק, כמו הגבלת ה-nit, נספרות שם רק כשהענף הראשי מוגן.</div>
+  <p class="check">מריצים <code>/code-review</code> על הענף שאתם עובדים עליו עכשיו.</p>
+</section>
+
+<div data-signup-here></div>
+<footer>
+  <p><b>מה בדף:</b> הבלוקים העיקריים בשלושת החלקים הועתקו כמו שהם, מהמאמר של צוות <bdi>Claude Code</bdi>, והבלוקים שהם תוספת שלי מסומנים. ההסברים, הסדר והניסוח בעברית שלי, ולכן אם משהו שונה ממה שכתוב במאמר, המאמר קובע.</p>
+  <p style="margin-top:10px">עוד על <bdi>Claude Code</bdi> ו-<bdi>AI</bdi> בעברית: <bdi>@vaknin.ai</bdi></p>
+</footer>
+</main>
+<span class="sr" role="status" aria-live="polite" id="live"></span>
+<script>
+(function(){
+  var live=document.getElementById('live');
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.fontSize='16px';ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);
+    ta.select();ta.setSelectionRange(0,text.length);var ok=false;
+    try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    var fn=b.closest('.panel').querySelector('.fn').textContent;b.setAttribute('aria-label','העתקת '+fn);
+    b.addEventListener('click',function(){
+      var text=document.getElementById(b.getAttribute('data-copy')).textContent;
+      var orig=b.dataset.orig||(b.dataset.orig=b.textContent);
+      function ok(){b.textContent='הועתק';b.classList.add('done');live.textContent='הועתק';setTimeout(function(){b.textContent=orig;b.classList.remove('done');},1800);}
+      function fail(){b.textContent='לא הצליח, סמנו ידנית';setTimeout(function(){b.textContent=orig;},2500);}
+      if(fallbackCopy(text)){ok();}
+      else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fail);}
+      else{fail();}
+    });
+  });
+})();
+</script>
+<script src="../_shared/signup.js" defer></script>
+</body>
+</html>
