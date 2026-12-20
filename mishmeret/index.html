@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משמרת הלילה | vaknin.ai</title>
+<meta name="description" content="תבנית משמרת הלילה: הפרומפט, הגדרת המשימות ופורמט דוח הבוקר. להעתקה.">
+<meta name="theme-color" content="#0A1226">
+<meta property="og:type" content="website">
+<meta property="og:title" content="משמרת הלילה | vaknin.ai">
+<meta property="og:description" content="תבנית משמרת הלילה: הפרומפט, הגדרת המשימות ופורמט דוח הבוקר. להעתקה.">
+<meta property="og:image" content="https://galvakninai.github.io/magnets/mishmeret/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A1226'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23F2B84B'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+@font-face{font-family:"Suez";src:url("fonts/SuezOne-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Heebo";src:url("fonts/Heebo-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{
+  --night:#0A1226;--night2:#0C1530;--night3:#151B3A;
+  --ember:#8A4A2E;--dawn:#D98A3F;--sun:#F2B84B;--noon:#F6C670;
+  --card:#1C1A18;--card-line:#2E2A26;--well:#0F0E0D;
+  --moon:#EEF1F8;--moon-2:#B3BBD0;
+  --ink:#1A0F06;--ink-2:#4A2E12;--amber-ink:#8A4B00;
+  --disp:"Suez","Heebo",serif;--body:"Heebo","Noto Sans Hebrew",sans-serif;
+  --wrap:1200px;--pad:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--night);color:var(--moon);font:400 17px/1.7 var(--body);overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+bdi{unicode-bidi:isolate}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+
+/* ---------- the night-to-morning sky (each band hands its colour to the next) ---------- */
+main{position:relative}
+.band-hero{background:var(--night)}
+.band-night{background:linear-gradient(var(--night) 0%,var(--night2) 45%,var(--night3) 100%)}
+.band-dawn{background:
+  radial-gradient(1100px 460px at 50% 100%,rgba(255,196,110,.5),rgba(255,196,110,0) 70%),
+  linear-gradient(var(--night3) 0%,#1F2140 18%,#3A2A3A 38%,#6A3A30 56%,var(--ember) 68%,#B86A35 84%,var(--dawn) 100%)}
+.band-morning{background:radial-gradient(1100px 460px at 50% 0%,rgba(255,196,110,.5),rgba(255,196,110,0) 70%),linear-gradient(var(--dawn) 0%,#E9A447 22%,var(--sun) 55%,var(--noon) 100%);color:var(--ink)}
+
+/* ---------- the path (drawn by script over the whole page) ---------- */
+.route{position:absolute;inset:0 0 auto 0;pointer-events:none;z-index:1;overflow:visible}
+.route path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.route .halo{stroke:var(--sun);stroke-width:11;opacity:.13}
+.route .line{stroke:var(--sun);stroke-width:3}
+.route .opt{stroke-dasharray:1 10;opacity:.75}
+.leads-on .route .opt{stroke-dasharray:none;opacity:1}
+.route .halo.opt{opacity:0}
+.leads-on .route .halo.opt{opacity:.13}
+.route .tip{fill:#FFE3A6}
+.route .tip-ring{fill:none;stroke:var(--sun);stroke-width:2;opacity:.5}
+.raise{position:relative;z-index:2}
+
+/* ---------- node (the reel's dark circle with amber ring) ---------- */
+.node{--s:64px;width:var(--s);height:var(--s);flex:none;border-radius:50%;background:#121216;border:2.5px solid var(--sun);display:grid;place-items:center;color:#fff;position:relative;z-index:3}
+.node svg{width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.js .route-on .node.wait{border-color:rgba(242,184,75,.28);color:#7D8499}
+.node{transition:border-color .5s ease,color .5s ease,transform .5s cubic-bezier(.2,1.6,.4,1)}
+.node.pop{transform:scale(1.08)}
+.node.opt-node{border-style:dashed}
+.leads-on .node.opt-node{border-style:solid}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(28px,6vw,72px) clamp(40px,7vw,96px)}
+.hero-grid{display:grid;gap:clamp(28px,4vw,56px);align-items:end}
+.brand{font:600 16px/1 var(--body);color:var(--moon-2);letter-spacing:.02em;margin-bottom:clamp(40px,8vw,96px)}
+.brand bdi{color:var(--moon)}
+h1{font-family:var(--disp);font-size:clamp(70px,22vw,196px);line-height:.9;color:var(--moon);letter-spacing:-.01em}
+h1 .w{display:block}
+h1 .w2{color:var(--sun)}
+.lede{margin-top:clamp(22px,3vw,36px);font-size:clamp(18px,2.1vw,22px);line-height:1.6;color:var(--moon-2);max-width:34ch}
+.cta{margin-top:32px;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;min-height:56px;padding:0 24px;border-radius:14px;background:var(--sun);color:var(--ink);font:700 18px/1.2 var(--body);text-decoration:none;transition:background-color .15s ease,transform .15s ease}
+.cta:hover{background:#F7C868}
+.cta:active{transform:translateY(2px)}
+.cta svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cover{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#0B1022;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.anchor{display:block;height:1px;width:1px}
+.anchor-d{display:none}
+@media (min-width:900px){.anchor-d{display:block;margin:0 auto}.anchor-m{display:none}}
+@media (max-width:899px){.report-head{padding-inline-start:78px}}
+
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:repeat(12,1fr)}
+  .hero-text{grid-column:1/8;padding-bottom:8px}
+  .hero-art{grid-column:8/13}
+  .cover{aspect-ratio:4/5}
+}
+
+/* ---------- what you need ---------- */
+.need{padding-block:clamp(24px,4vw,40px) clamp(56px,8vw,120px)}
+.panel{background:var(--card);border:1px solid var(--card-line);border-radius:22px;padding:clamp(24px,3.4vw,40px)}
+.need h2{font-family:var(--disp);font-size:clamp(30px,3.4vw,40px);line-height:1.1;color:var(--sun);margin-bottom:16px}
+.need p{color:#DCD6CE;font-size:17px;line-height:1.8}
+@media (min-width:900px){
+  .need-grid{display:grid;grid-template-columns:repeat(12,1fr)}
+  .need .panel{grid-column:1/7}
+  .start-d{grid-column:8/13;justify-self:center;align-self:start}
+}
+
+/* ---------- the four tasks ---------- */
+.tasks{padding-block:0 clamp(80px,10vw,150px)}
+.h2{font-family:var(--disp);font-size:clamp(38px,6vw,76px);line-height:1.02}
+.tasks .h2{color:var(--moon);max-width:12ch}
+.task-list{list-style:none;margin:clamp(40px,6vw,72px) 0 0;padding:0;display:grid;gap:44px}
+.task{position:relative}
+.task-card{background:var(--card);border:1px solid var(--card-line);border-radius:22px;padding:24px 24px 26px}
+.task h3{font-family:var(--disp);font-size:clamp(25px,2.6vw,30px);line-height:1.15;color:var(--moon);margin-bottom:10px}
+.task h3 .opt-word{color:var(--moon-2);font-family:var(--body);font-weight:500;font-size:.62em;white-space:nowrap}
+.task p{color:#D6D0C8;font-size:17px;line-height:1.7}
+.task.is-opt .task-card{background:rgba(28,26,24,.55);border:1.5px dashed rgba(242,184,75,.55)}
+.leads-on .task.is-opt .task-card{background:var(--card);border-style:solid;border-color:rgba(242,184,75,.8)}
+.task .node{position:absolute;top:18px}
+/* mobile: lane on the inline-start edge */
+@media (max-width:899px){
+  .task{padding-inline-start:78px}
+  .task .node{inset-inline-start:2px}
+  html:not(.js) .task-list{position:relative}
+  html:not(.js) .task-list::before{content:"";position:absolute;top:30px;bottom:30px;inset-inline-start:33px;width:3px;border-radius:2px;background:var(--sun);opacity:.8}
+}
+@media (min-width:900px){
+  .tasks-head{display:grid;grid-template-columns:repeat(12,1fr)}
+  .tasks-head .h2{grid-column:1/7}
+  .task-list{gap:0}
+  .task{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+  .task-card{padding:30px 32px 32px}
+  .task:nth-child(odd) .task-card{grid-column:1/6}
+  .task:nth-child(even) .task-card{grid-column:8/13}
+  .task+.task{margin-top:64px}
+  .task:nth-child(odd) .node{inset-inline-start:calc((100% - 11*24px)/12*5 + 4*24px - 32px)}
+  .task:nth-child(even) .node{inset-inline-start:calc((100% - 11*24px)/12*7 + 7*24px - 32px)}
+}
+
+/* ---------- morning report ---------- */
+.report{padding-block:clamp(20px,4vw,40px) clamp(90px,12vw,170px)}
+.report-grid{display:grid;gap:28px}
+.report .h2{color:var(--moon)}
+.note{margin-top:16px;font-size:16px;color:var(--moon-2);max-width:30ch}
+.sheet{max-width:880px}
+.notif{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--card-line);border-radius:22px;padding:14px 18px 14px 22px;position:relative;z-index:3;box-shadow:0 24px 50px -28px rgba(0,0,0,.9)}
+.nicon{width:52px;height:52px;flex:none;border-radius:14px;background:var(--sun);color:var(--ink);display:grid;place-items:center}
+.nicon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ntext{flex:1;min-width:0}
+.ntitle{font:700 19px/1.2 var(--body);color:#F3EFE8}
+.nbars{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.nbars i{display:block;height:5px;border-radius:3px;background:#4A453F;width:72%}
+.nbars i+i{width:44%;background:#3A3631}
+.ntime{font:600 26px/1 var(--body);color:#F3EFE8;letter-spacing:.01em}
+.paper{background:#FFFFFF;color:#17130F;border-radius:0 0 22px 22px;margin:-14px 10px 0;padding:38px clamp(20px,3.4vw,40px) 32px;display:grid;gap:0}
+.js.motion .sheet .paper{transition:clip-path 1.1s cubic-bezier(.65,0,.2,1),-webkit-clip-path 1.1s cubic-bezier(.65,0,.2,1),transform 1.1s cubic-bezier(.65,0,.2,1),opacity .5s ease}
+.js.motion .sheet:not(.open) .paper{-webkit-clip-path:inset(0 0 100% 0);clip-path:inset(0 0 100% 0);transform:translateY(-36px);opacity:.4}
+.rsec{padding:20px 0;border-top:1px solid #ECE7E0;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start}
+.rsec:first-child{border-top:0;padding-top:0}
+.rsec h3{font:700 18px/1.35 var(--body);color:#17130F;margin-bottom:6px}
+.rsec p{font-size:16px;line-height:1.7;color:#3A332C}
+.ricon{width:36px;height:36px;border-radius:50%;background:#121216;border:2px solid var(--sun);color:#fff;display:grid;place-items:center;margin-top:-2px}
+.ricon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ricon.plain{background:#fff;border-color:#D9D2C8;color:#5A5048}
+.todo{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px}
+.todo li{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.6;color:#2A241E}
+.todo li::before{content:"";width:20px;height:20px;margin-top:3px;border:2px solid #C9BFB2;border-radius:6px}
+.todo li:first-child::before{border-color:var(--amber-ink)}
+.viz{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;max-width:320px}
+.viz span{font-size:15px;color:#5A5048}
+.viz i{display:block;height:10px;border-radius:5px;background:var(--sun)}
+.viz i.lo{width:46%;background:#D9D2C8}
+.scripts{margin-top:12px;display:flex;gap:10px}
+.scripts div{flex:1;max-width:110px;height:62px;border-radius:12px;border:1.5px solid #E2DBD1;padding:12px;display:flex;flex-direction:column;gap:6px}
+.scripts div i{display:block;height:5px;border-radius:3px;background:#E2DBD1}
+.scripts div i+i{width:60%}
+.scripts div:first-child{border:2px solid var(--sun);background:#FFF8E8}
+.scripts div:first-child i{background:#E5B455}
+.draft{margin-top:12px;border-radius:12px;background:#F4F1EC;padding:12px 14px;display:flex;flex-direction:column;gap:7px;max-width:360px}
+.draft i{display:block;height:6px;border-radius:3px;background:#D9D2C8}
+.draft i:nth-child(2){width:84%}
+.draft i:nth-child(3){width:52%}
+.match{display:inline-block;width:64px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--sun) 0 100%);margin-inline-start:8px;vertical-align:middle}
+.mark{font-weight:600;color:var(--amber-ink);text-decoration:underline dotted 2px;text-underline-offset:4px}
+.rsec.leads{border-radius:14px;transition:opacity .4s ease}
+.rsec.leads .ricon{border-style:dashed}
+html.js:not(.leads-on) .rsec.leads .draft{background:#fff;border:1.5px dashed #D9D2C8}
+html.js:not(.leads-on) .rsec.leads .match{background:repeating-linear-gradient(90deg,var(--sun) 0 6px,transparent 6px 10px)}
+.leads-on .rsec.leads .ricon{border-style:solid}
+@media (min-width:900px){
+  .report-grid{grid-template-columns:repeat(12,1fr);column-gap:24px}
+  .report-head{grid-column:1/5;position:sticky;top:40px;align-self:start}
+  .sheet{grid-column:5/13;justify-self:end;width:100%}
+  .paper{grid-template-columns:1fr 1fr;column-gap:40px}
+  .rsec.full{grid-column:1/-1}
+}
+
+/* ---------- assembler ---------- */
+.build{padding-block:clamp(70px,9vw,130px) clamp(70px,9vw,120px)}
+.build .h2{color:var(--ink)}
+.build-sub{margin-top:14px;font-size:clamp(17px,1.8vw,20px);color:var(--ink-2);max-width:40ch}
+.kit{margin-top:clamp(28px,4vw,44px);background:var(--card);border:1px solid #3A342E;border-radius:24px;padding:clamp(20px,3vw,36px);color:#F3EFE8;box-shadow:0 40px 80px -40px rgba(60,25,0,.55)}
+html:not(.js) .build{display:none}
+.fields{display:grid;gap:18px}
+.field label{display:block;font:600 17px/1.3 var(--body);color:#F3EFE8}
+.field .hint{display:block;font-size:15px;line-height:1.4;color:#ACA398;margin:4px 0 8px}
+.field input{width:100%;min-height:52px;border-radius:12px;border:1.5px solid #3D3731;background:var(--well);color:#F6F2EC;font:400 17px/1.3 var(--body);padding:12px 14px;transition:border-color .15s ease}
+.field input::placeholder{color:#7A726A}
+.field input:focus{outline:none;border-color:var(--sun)}
+.field.off{display:none}
+.field.off input{cursor:not-allowed}
+.ctrl{margin-top:28px;padding-top:24px;border-top:1px solid #34302B;display:grid;gap:20px}
+.switch-row{display:flex;align-items:center;gap:14px}
+.switch-row .node{--s:52px}
+.switch-row .node.opt-node{border-color:rgba(242,184,75,.55);color:#9A9389}
+.leads-on .switch-row .node.opt-node{border-color:var(--sun);color:#fff}
+.sw-text{flex:1;min-width:0}
+.sw-label{font:700 18px/1.3 var(--body)}
+.sw-help{font-size:15px;line-height:1.45;color:#ACA398;margin-top:2px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:60px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.switch .trk{width:56px;height:32px;border-radius:10px;background:#3D3731;position:relative;transition:background-color .2s ease}
+.switch .knb{position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:7px;background:#CFC7BC;transition:inset-inline-start .22s cubic-bezier(.3,1.4,.5,1),background-color .2s ease}
+.switch[aria-checked="true"] .trk{background:var(--sun)}
+.switch[aria-checked="true"] .knb{inset-inline-start:28px;background:#1A0F06}
+.count{font:600 17px/1.4 var(--body);color:#F3EFE8}
+.count bdi{color:var(--sun);font-weight:800}
+.count.zero{color:var(--sun)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{appearance:none;-webkit-appearance:none;cursor:pointer;min-height:56px;border-radius:14px;font:700 18px/1.2 var(--body);padding:0 24px;display:flex;align-items:center;justify-content:center;gap:10px;transition:background-color .15s ease,transform .12s ease,color .15s ease}
+.btn:active{transform:translateY(2px)}
+.btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn-main{background:var(--sun);color:var(--ink);border:0}
+.btn-main:hover{background:#F7C868}
+.btn-main.done{background:#F3EFE8}
+.btn-ghost{background:transparent;color:#F3EFE8;border:1.5px solid #4A433B;min-height:52px;font-size:17px}
+.btn-ghost:hover{border-color:#8A8075}
+.btn-ghost svg{transition:transform .25s ease}
+.btn-ghost[aria-expanded="true"] svg{transform:rotate(180deg)}
+.preview{margin-top:20px;max-height:440px;overflow:auto;background:var(--well);border:1px solid #34302B;border-radius:16px;padding:20px;white-space:pre-wrap;font:400 16px/1.75 var(--body);color:#DCD6CE;overscroll-behavior:contain}
+.preview[hidden]{display:none}
+.ph{color:var(--sun);font-weight:600}
+@media (min-width:700px){
+  .fields{grid-template-columns:1fr 1fr;column-gap:22px}
+}
+@media (min-width:900px){
+  .build-head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+  .build-head .h2{grid-column:1/7}
+  .build-sub{grid-column:7/13;margin:0 0 8px}
+  .fields{grid-template-columns:repeat(4,1fr)}
+  .field[data-f="does"]{grid-column:span 2}
+  .ctrl{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:32px}
+  .switch-row{max-width:560px}
+  .count{grid-column:1}
+  .actions{grid-column:2;grid-row:1/3;justify-content:flex-end}
+}
+
+/* ---------- morning: steps, rule, parts, footer ---------- */
+.steps{padding-block:clamp(40px,6vw,80px)}
+.steps .h2{color:var(--ink)}
+.step-list{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;gap:26px;counter-reset:s;position:relative}
+.step-list li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;font-size:18px;line-height:1.6;color:var(--ink)}
+.step-list li::before{content:counter(s);width:52px;height:52px;border-radius:50%;background:#121216;border:2.5px solid #121216;color:var(--sun);font:400 24px/47px var(--disp);text-align:center}
+.step-list li p{padding-top:10px}
+@media (max-width:899px){
+  .step-list::before{content:"";position:absolute;top:26px;bottom:26px;inset-inline-start:25px;width:2.5px;background:#121216;opacity:.85}
+  .step-list li{position:relative}
+}
+@media (min-width:900px){
+  .step-list{grid-template-columns:repeat(4,1fr);gap:28px}
+  .step-list::before{content:"";position:absolute;top:25px;inset-inline:26px calc(25% - 26px);height:2.5px;background:#121216}
+  .step-list li{grid-template-columns:1fr;position:relative}
+  .step-list li p{padding-top:0}
+}
+.rule{padding-block:clamp(60px,9vw,130px)}
+.rule-grid{display:grid;gap:22px}
+.rule h2{font-family:var(--disp);font-size:clamp(44px,7.4vw,104px);line-height:1;color:var(--ink);max-width:13ch}
+.rule p{font-size:clamp(18px,1.9vw,21px);line-height:1.75;color:var(--ink);max-width:40ch}
+@media (min-width:900px){
+  .rule-grid{grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+  .rule h2{grid-column:1/9}
+  .rule p{grid-column:9/13}
+}
+.parts{padding-block:0 clamp(60px,8vw,100px)}
+.parts details{border-top:2.5px solid #121216;border-bottom:2.5px solid #121216}
+.parts summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:24px 0;min-height:44px}
+.parts summary::-webkit-details-marker{display:none}
+.sum-title{font-family:var(--disp);font-size:clamp(28px,3.4vw,40px);line-height:1.1;color:var(--ink)}
+.sum-sub{display:block;font-family:var(--body);font-size:17px;line-height:1.5;color:var(--ink-2);margin-top:6px}
+.chev{width:48px;height:48px;border-radius:50%;background:#121216;display:grid;place-items:center;color:var(--sun);transition:transform .3s ease}
+.chev svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+details[open] .chev{transform:rotate(180deg)}
+.part{display:grid;gap:16px;padding:28px 0;border-top:1.5px solid rgba(18,18,22,.25)}
+.part:first-of-type{border-top:0;padding-top:8px}
+.part h3{font-family:var(--disp);font-size:clamp(24px,2.4vw,30px);line-height:1.15;color:var(--ink)}
+.part .psub{font-size:17px;line-height:1.65;color:var(--ink-2);margin-top:6px}
+.part h4{margin:0 0 10px;font:700 18px/1.3 var(--body);color:var(--ink)}
+.slip{background:var(--card);border-radius:18px;color:#E9E3DA}
+.slip+.slip,.slip-wrap+.slip-wrap{margin-top:18px}
+.slip-body{white-space:pre-wrap;padding:20px 22px;font:400 16px/1.75 var(--body);max-height:420px;overflow:auto;overscroll-behavior:contain}
+.slip-foot{border-top:1px solid #34302B;padding:12px 14px;display:flex}
+.copy{display:none;background:transparent;color:#F3EFE8;border:1.5px solid #4A433B;min-height:48px;font-size:17px}
+.js .copy{display:flex}
+.copy:hover{border-color:var(--sun)}
+.copy .ok{display:none}
+.copy.done{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.copy.done .cp{display:none}
+.copy.done .ok{display:block}
+@media (min-width:900px){
+  .part{grid-template-columns:repeat(12,1fr);column-gap:24px}
+  .part-head{grid-column:1/5}
+  .part-body{grid-column:5/13}
+}
+footer{padding-block:clamp(36px,5vw,60px) clamp(40px,6vw,70px);border-top:1.5px solid rgba(18,18,22,.25)}
+.foot{display:grid;gap:14px;font-size:17px;line-height:1.7;color:var(--ink)}
+.foot a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;display:inline-block;padding:8px 0;min-height:44px}
+@media (min-width:900px){.foot{grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center}.foot p{grid-column:1/9}.foot div{grid-column:10/13;justify-self:end}}
+
+/* ---------- opening (one orchestrated moment) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .brand{animation:rise .8s cubic-bezier(.2,.8,.2,1) both .1s}
+  h1 .w{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+  h1 .w1{animation-delay:.2s}
+  h1 .w2{animation-delay:.38s}
+  .lede{animation:rise .9s cubic-bezier(.2,.8,.2,1) both .62s}
+  .cta{animation:rise .9s cubic-bezier(.2,.8,.2,1) both .76s}
+  .cover{animation:dusk 1.8s ease both .3s}
+  .cover img{animation:settle 2.4s cubic-bezier(.2,.8,.2,1) both .3s}
+  .btn-main.done{animation:press .3s ease-out}
+}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes dusk{from{opacity:0;filter:brightness(.2)}to{opacity:1;filter:none}}
+@keyframes settle{from{transform:scale(1.07)}to{transform:none}}
+@keyframes press{0%{transform:scale(.97)}100%{transform:none}}
+
+/* shared signup strip, page-local recolor only (shared file untouched): night navy + amber */
+html body .vk-su .vk-in{background:linear-gradient(100deg,#0E1830,#16264A 60%,#1d3162)}
+html body .vk-su .vk-go{background:#F2B84B;color:#1a1204}
+html body .vk-su .vk-bg::after{background:radial-gradient(closest-side,rgba(242,184,75,.30),transparent)}
+/* review fixes: focus ring visible on amber, bigger consent text in the shared strip (page-local override) */
+.band-morning :focus-visible,footer :focus-visible{outline-color:#1a1204}
+.band-morning .kit :focus-visible{outline-color:var(--sun)}
+html body .vk-su .vk-ok{font-size:15px;line-height:1.5}
+html body .vk-su .vk-ok a{font-size:15px}
+html body .vk-su .vk-ok input[type=checkbox]{width:22px;height:22px}
+html body .vk-su input::placeholder{color:#5b5f68}
+</style>
+</head>
+<body>
+<main id="top">
+<svg class="route" id="route" aria-hidden="true" focusable="false">
+  <defs><mask id="reveal" maskUnits="userSpaceOnUse"><path id="mpath" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round"/></mask></defs>
+  <g mask="url(#reveal)">
+    <path class="halo" id="h1p"/><path class="halo opt" id="h2p"/><path class="halo" id="h3p"/>
+    <path class="line" id="s1"/><path class="line opt" id="s2"/><path class="line" id="s3"/>
+  </g>
+  <circle class="tip-ring" id="tipr" r="11" cx="-50" cy="-50"/>
+  <circle class="tip" id="tip" r="5" cx="-50" cy="-50"/>
+</svg>
+
+<div class="band-hero">
+  <header class="hero wrap raise">
+    <p class="brand"><bdi>vaknin.ai</bdi></p>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1><span class="w w1">משמרת</span> <span class="w w2">הלילה</span></h1>
+        <p class="lede">התבנית של משמרת הלילה: הפרומפט, הגדרת המשימות ופורמט דוח הבוקר. ממלאים כמה שדות, מעתיקים ומריצים.</p>
+        <a class="cta" href="#build">הרכיבו את המשמרת שלכם<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
+      <div class="hero-art">
+        <figure class="cover" style="margin:0"><img src="assets/cover-night-worker.jpg" width="1080" height="1920" alt="העובד החדש בלילה, מחזיק כרטיס נוכחות"></figure>
+        <span class="anchor anchor-d" id="a-start-d"></span>
+      </div>
+    </div>
+  </header>
+</div>
+
+<div class="band-night">
+  <section class="need wrap raise" aria-labelledby="need-h">
+    <div class="need-grid">
+      <div class="panel">
+        <h2 id="need-h">מה צריך</h2>
+        <p>סוכן AI שיכול לעבוד כמה דקות ברצף ולחפש ברשת, לא רק לענות הודעה אחת. אם יש בו תזמון, המשמרת תרוץ לבד בלילה. אין תזמון? מריצים אותה לפני השינה, והדוח מחכה לכם. לניתוח התוכן הסוכן צריך את הנתונים שלכם: אם הפלטפורמה מאפשרת ייצוא, מספיקה טבלה עם תאריך, פורמט וצפיות. אם לא, מדביקים את המספרים ידנית. התבנית לא תלויה בכלי מסוים. הסוכן יכול לטעות, ולכן הדוח מסמן מה לא אומת.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tasks wrap raise" aria-labelledby="tasks-h">
+    <div class="tasks-head"><h2 class="h2" id="tasks-h">מה הסוכן עושה בלילה</h2></div>
+    <span class="anchor anchor-m" id="a-start"></span>
+    <ol class="task-list" id="tasks">
+      <li class="task">
+        <div class="node" data-node="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>
+        <div class="task-card"><h3>מחקר מתחרים</h3><p>מה פרסמו, מה עבד להם, ופער אחד שאפשר לתפוס.</p></div>
+      </li>
+      <li class="task">
+        <div class="node" data-node="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17l6-6 4 4 7-7.5"/><path d="M15 7.5h5.5V13"/></svg></div>
+        <div class="task-card"><h3>ניתוח התוכן שלי</h3><p>חציון לכל פורמט, מה לפרסם יותר ומה פחות. לפי נתונים, לא לפי תחושה.</p></div>
+      </li>
+      <li class="task">
+        <div class="node" data-node="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></svg></div>
+        <div class="task-card"><h3>תסריטים</h3><p>תסריטים לתוכן הבא, עם הוק, מבנה ופעולה בסוף.</p></div>
+      </li>
+      <li class="task is-opt">
+        <div class="node opt-node" data-node="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12z"/></svg></div>
+        <div class="task-card"><h3>צייד לידים <span class="opt-word">(אופציונלי)</span></h3><p>עסקים שמתאימים לשירותים שלכם, הבעיה שלהם וטיוטת פנייה אישית.</p></div>
+      </li>
+    </ol>
+  </section>
+</div>
+
+<div class="band-dawn">
+  <section class="report wrap raise" aria-labelledby="report-h">
+    <div class="report-grid">
+      <div class="report-head">
+        <h2 class="h2" id="report-h">בבוקר מחכה לכם דוח אחד</h2>
+        <p class="note">הדוח מחכה בתשובה של הסוכן. התראה בשעה קבועה דורשת תזמון בכלי שלכם.</p>
+      </div>
+      <div class="sheet" id="sheet">
+        <div class="notif" aria-hidden="true">
+          <div class="nicon" id="a-end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+          <div class="ntext"><p class="ntitle">דוח בוקר</p><div class="nbars" aria-hidden="true"><i></i><i></i></div></div>
+          <p class="ntime" dir="ltr">6:30</p>
+        </div>
+        </div>
+    </div>
+  </section>
+</div>
+
+<div class="band-morning">
+  <section class="build wrap raise" id="build" aria-labelledby="build-h">
+    <div class="build-head">
+      <h2 class="h2" id="build-h">הרכיבו את המשמרת שלכם</h2>
+      <p class="build-sub">ממלאים מה שאתם יודעים. הסוגריים שנשארו משלימים אחרי ההדבקה.</p>
+    </div>
+    <div class="kit">
+      <div class="fields" id="fields"></div>
+      <div class="ctrl">
+        <div class="switch-row">
+          <div class="node opt-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12z"/></svg></div>
+          <div class="sw-text"><p class="sw-label" id="sw-l">צייד לידים</p><p class="sw-help" id="sw-h">אופציונלי. כבוי = משמרת בלי משימה 4 ובלי סעיף הלידים בדוח. לפני פנייה לעסקים, בדקו מה מותר לכם. הסוכן לא שולח כלום.</p></div>
+          <button type="button" class="switch" id="leads" role="switch" aria-checked="false" aria-labelledby="sw-l" aria-describedby="sw-h"><span class="trk"><span class="knb"></span></span></button>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="peek" aria-expanded="false" aria-controls="preview">לראות מה יועתק<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button type="button" class="btn btn-main" id="copyall"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span id="copyall-l">העתקת המשמרת המלאה</span></button>
+        </div>
+      </div>
+      <pre class="preview" id="preview" tabindex="0" aria-label="תצוגה מקדימה של הטקסט שיועתק" hidden></pre>
+    </div>
+  </section>
+
+  <section class="steps wrap" aria-labelledby="steps-h">
+    <h2 class="h2" id="steps-h">איך מתחילים</h2>
+    <ol class="step-list">
+      <li><p>ממלאים בטופס מה שאתם יודעים. הכל אופציונלי.</p></li>
+      <li><p>לוחצים על העתקת המשמרת המלאה ומדביקים בסוכן שלכם.</p></li>
+      <li><p>משלימים את הסוגריים שנשארו, ומריצים משמרת ניסיון אחת עכשיו, בלי לחכות ללילה.</p></li>
+      <li><p>קוראים את הדוח, מתקנים מה שלא עבד, ורק אז מתזמנים לשעת לילה.</p></li>
+    </ol>
+  </section>
+
+  <section class="rule wrap" aria-labelledby="rule-h">
+    <div class="rule-grid">
+      <h2 id="rule-h">עצמאות בביצוע, לא בקבלת החלטות</h2>
+      <p>הסוכן חוקר, מנתח ומכין. אתם מחליטים מה יוצא החוצה. לכן בפרומפט כתוב במפורש שהוא לא מפרסם, לא שולח ולא משלם. את השורות האלה לא מוחקים.</p>
+    </div>
+  </section>
+
+  <section class="parts wrap" aria-label="הרכיבים בנפרד">
+    <details>
+      <summary><span><span class="sum-title">הרכיבים בנפרד</span><span class="sum-sub">אותו תוכן, בחלקים, אם אתם רוצים להעתיק רק חלק. מעתיקים בנפרד? מחליפים את שתי השורות בסוגריים בסוף הפרומפט: הראשונה בהגדרת המשימות (ואם הפעלתם צייד לידים, גם בבלוק שלו), השנייה בפורמט הדוח.</span></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+
+      <div class="part">
+        <div class="part-head"><h3>הפרומפט</h3><p class="psub">זה מה שהסוכן יודע עליכם ועל הכללים שלו. כל מה שבסוגריים מרובעים הוא שלכם למלא.</p></div>
+        <div class="part-body"><div class="slip">
+          <div class="slip-body" data-copy="prompt" tabindex="0" role="region" aria-label="הפרומפט להעתקה">אתה סוכן המשמרת שלי. אתה עובד בלילה, בזמן שאני ישן, ומכין לי את הבוקר.
+
+מי אני: <span class="ph">[השם שלי]</span>, <span class="ph">[מה אני עושה, בשורה אחת]</span>.
+הערוץ שלי: <span class="ph">[הפלטפורמה ושם הערוץ]</span>.
+הקהל שלי: <span class="ph">[מי העוקבים שלי ומה מעניין אותם]</span>.
+השירותים שאני מוכר: <span class="ph"><bdi>[שירות 1]</bdi></span>, <span class="ph"><bdi>[שירות 2]</bdi></span>. (אין לי שירותים? מוחקים את השורה הזאת ואת משימה 4.)
+
+המשמרת: כל לילה בשעה <span class="ph">[שעת התחלה]</span> אתה עובד לפי רשימת המשימות שמצורפת למטה. אתה מסיים עד <span class="ph">[שעת סיום]</span>, ומניח לי דוח בוקר בפורמט שמצורף למטה. הדוח הוא התשובה שלך בסוף הריצה: אתה כותב אותו כאן, בשיחה, ולא שולח אותו לשום מקום.
+
+העצמאות שלך:
+- אתה חופשי לחקור, לחפש ברשת, לנתח ולנסח טיוטות.
+- אתה לא מקבל החלטות במקומי. אתה לא מפרסם, לא שולח הודעות או מיילים, לא נרשם לשום דבר, לא משלם ולא משנה דבר בחשבונות שלי.
+- כל מה שיוצא החוצה, אני מחליט עליו אחרי שקראתי את הדוח.
+
+כללי עבודה:
+1. אתה לא ממציא. כל מספר, שם או טענה חייבים להגיע ממקור שמצאת בפועל או מנתון שנתתי לך. אין מקור? אתה כותב "לא אומת".
+2. כל ממצא בא עם קישור, או עם שם הנתון שממנו הוא נלקח.
+3. אם משימה לא הצליחה (אתר חסום, נתונים חסרים), אתה כותב את זה בדוח. אתה לא מדלג בשקט ולא מחליף את הנתון בהשערה.
+4. אתה ממליץ, אני מחליט. בכל סעיף בדוח אתה מציע פעולה אחת ומסביר למה.
+5. עדיפות לדברים שמקדמים את <span class="ph">[המטרה שלי כרגע, למשל "להביא לקוחות" או "לבנות קהל"]</span>.
+
+המשימות:
+<span class="ph">[מחליפים את השורה הזאת בהגדרת המשימות]</span>
+
+הדוח:
+<span class="ph">[מחליפים את השורה הזאת בפורמט דוח הבוקר]</span></div>
+          <div class="slip-foot"><button type="button" class="btn copy" data-target="prompt"><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="copy-label">העתקת הפרומפט</span></button></div>
+        </div></div>
+      </div>
+
+      <div class="part">
+        <div class="part-head"><h3>הגדרת המשימות</h3><p class="psub">שלוש משימות תוכן, ומתחתיהן בלוק נפרד לצייד לידים. הוא אופציונלי: המשמרת עובדת גם בלעדיו.</p></div>
+        <div class="part-body">
+          <div class="slip-wrap"><h4>משימות התוכן</h4><div class="slip">
+            <div class="slip-body" data-copy="tasks-content" tabindex="0" role="region" aria-label="הגדרת המשימות להעתקה">משימה 1 - מחקר מתחרים
+חקור את <span class="ph"><bdi>[מתחרה 1]</bdi></span>, <span class="ph"><bdi>[מתחרה 2]</bdi></span>, <span class="ph"><bdi>[מתחרה 3]</bdi></span> ו-<span class="ph"><bdi>[מתחרה 4]</bdi></span>.
+מצא מה הם פרסמו ב-<span class="ph"><bdi>[7]</bdi></span> הימים האחרונים, אילו פוסטים נראים אצלם הכי חזקים לפי מה שאתה רואה בפועל (לייקים, תגובות, צפיות; נתון חסום או חסר? כתוב "לא אומת"), ובאיזה נושא או פורמט הם חוזרים שוב ושוב.
+החזר: 3 דברים שמתחרה עשה ונראה שעבדו לו, כל אחד עם הראיה, ופער אחד שהם לא מכסים ושאני יכול לתפוס.
+
+משימה 2 - ניתוח התוכן שלי
+קח את נתוני הפוסטים שלי מ-<span class="ph"><bdi>[90]</bdi></span> הימים האחרונים. הנתונים נמצאים ב-<span class="ph">[המקום שבו הנתונים או "מצורפים כאן"]</span>. אם הנתונים חסרים, כתוב בדוח "חסרים נתונים" ודלג על המשימה.
+חשב חציון (לא ממוצע) לכל פורמט, רק מהנתונים שיש לך בפועל. אם אי אפשר לחשב בצורה אמינה, כתוב "לא אומת" ואל תעריך. מצא את 3 הפוסטים החזקים ואת 3 החלשים, ומה משותף לכל קבוצה.
+החזר: מה לפרסם יותר, מה לפרסם פחות, ונימוק אחד לכל אחד מהם. הנימוק מבוסס על הנתונים, לא על תחושה.
+
+משימה 3 - תסריטים
+על בסיס משימות 1 ו-2, הכן <span class="ph"><bdi>[3]</bdi></span> תסריטים לתוכן הבא שלי.
+לכל תסריט: הוק של שורה אחת, מבנה קצר, ומה הצופה אמור לעשות בסוף.
+כתוב בקול שלי: <span class="ph">[תיאור קצר של הסגנון שלי, או דוגמה לפוסט שאהבתי]</span>.
+סמן איזה תסריט אתה ממליץ עליו קודם, ולמה.</div>
+            <div class="slip-foot"><button type="button" class="btn copy" data-target="tasks-content"><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="copy-label">העתקת המשימות</span></button></div>
+          </div></div>
+          <div class="slip-wrap"><h4>צייד לידים (אופציונלי)</h4><div class="slip">
+            <div class="slip-body" data-copy="tasks-leads" tabindex="0" role="region" aria-label="בלוק צייד הלידים להעתקה">משימה 4 - צייד לידים (אופציונלי, אפשר למחוק את כל הבלוק)
+חפש עסקים שמתאימים לשירותים שלי: <span class="ph">[סוג העסק]</span>, ב-<span class="ph">[אזור או שוק]</span>, <span class="ph">[גודל או שלב]</span>.
+לכל עסק שמצאת:
+- מי הם: שם, אתר, ומה הם מוכרים. רק מידע ציבורי. עסק בלי אתר נכנס רק אם יש לך מקור ציבורי אחר שמראה את הבעיה.
+- הבעיה: דבר אחד שאתה רואה ושאני יודע לפתור, יחד עם הראיה (קישור או ציטוט מהאתר שלהם).
+- ההתאמה: איזה שירות שלי מתאים, ולמה.
+- טיוטת פנייה: הודעה אישית וקצרה, בלי נוסחאות מוכנות, ונוסח חלופי אחד. דרכי יצירת קשר: רק אלה שהעסק פרסם בעצמו באתר או בעמוד שלו.
+דרג את העסקים מהמתאים ביותר לפחות מתאים, והסבר את הדירוג בשורה אחת.
+כללים: אתה לא יוצר קשר עם אף עסק ולא שולח כלום. את הפנייה אני שולח בעצמי, אחרי שבדקתי שמותר לי לפנות אליהם. אתה לא אוסף מידע פרטי על אנשים. עסק שאין לך ראיה אמיתית לבעיה שלו לא נכנס לרשימה.
+מגבלה: עד <span class="ph"><bdi>[10]</bdi></span> עסקים בלילה, כדי שאפשר יהיה לעבור על הכל בבוקר.</div>
+            <div class="slip-foot"><button type="button" class="btn copy" data-target="tasks-leads"><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="copy-label">העתקת צייד הלידים</span></button></div>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="part">
+        <div class="part-head"><h3>פורמט דוח הבוקר</h3><p class="psub">דוח אחד, עד שבעה סעיפים, קצר מספיק כדי לעבור עליו בבוקר. כל מה שמחכה להחלטה בא עם המלצה, וההחלטה אצלכם.</p></div>
+        <div class="part-body"><div class="slip">
+          <div class="slip-body" data-copy="report" tabindex="0" role="region" aria-label="פורמט דוח הבוקר להעתקה">דוח בוקר - <span class="ph">[התאריך, לפי שעון ישראל]</span>
+מוכן עד <span class="ph"><bdi>[שעת סיום המשמרת, למשל 06:30]</bdi></span>. קצר, כך שאפשר לעבור עליו בבוקר.
+
+1. לעשות היום
+3 דברים, לפי סדר עדיפות. לכל אחד: מה, למה דווקא עכשיו, וכמה זמן זה לוקח.
+
+2. מה חדש אצל המתחרים
+3 ממצאים, כל אחד עם קישור, ופער אחד שהם לא מכסים.
+
+3. מה הנתונים שלי אומרים
+מה לפרסם יותר, מה לפרסם פחות, ונימוק אחד לכל אחד מהם. מתחת: 3 הפוסטים החזקים ו-3 החלשים, ומה משותף לכל קבוצה.
+
+4. תסריטים מוכנים
+לכל תסריט: הוק, מבנה, ומה הצופה עושה בסוף. מסומן איזה מהם קודם.
+
+5. לידים (רק אם הוגדרה משימה 4. אם לא, מדלגים על הסעיף כולו)
+לכל עסק: הבעיה, השירות שמתאים, ורמת התאמה (גבוהה, בינונית או נמוכה). מתחת לכל עסק: טיוטת הפנייה ונוסח חלופי אחד.
+
+6. מה מחכה להחלטה שלי
+כל דבר שאתה מחכה שאאשר. לכל פריט: ההמלצה שלך בשורה אחת.
+
+7. מה לא הצליח
+משימות שנכשלו, נתונים חסרים, וכל דבר שסימנת "לא אומת".</div>
+          <div class="slip-foot"><button type="button" class="btn copy" data-target="report"><svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="copy-label">העתקת הפורמט</span></button></div>
+        </div></div>
+      </div>
+    </details>
+  </section>
+
+  <div class="wrap"><div data-signup-here></div></div>
+
+  <footer class="wrap">
+    <div class="foot">
+      <p>אני גל, מקים <bdi>vaknin.ai</bdi>. כל שבוע אני משתף כאן כלי AI, אוטומציה או שיטת עבודה שבניתי ובדקתי בעצמי.</p>
+      <div><a href="https://www.instagram.com/vaknin.ai/" dir="ltr">@vaknin.ai</a></div>
+    </div>
+  </footer>
+</div>
+</main>
+
+<script src="kit-data.js"></script>
+<script src="kit.js"></script>
+<script>
+(function(){
+  var doc=document.documentElement;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce) doc.classList.add('motion');
+  var K=window.ShiftKit;
+  var STORE='mishmeret-e-v2';
+
+  /* ---------- clipboard ---------- */
+  function copyText(text){
+    if(navigator.clipboard&&window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){return true;},function(){return legacy(text);});
+    }
+    return Promise.resolve(legacy(text));
+  }
+  function legacy(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);
+    ta.focus();ta.select();var ok=false;try{ta.setSelectionRange(0,text.length);ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function fail(label,idle){label.textContent='לא הועתק, סמנו ידנית';clearTimeout(label._t);label._t=setTimeout(function(){label.textContent=idle;},3500);}
+  function flash(btn,label,idle){
+    btn.classList.add('done');label.textContent='הועתק ✓';
+    clearTimeout(btn._t);btn._t=setTimeout(function(){btn.classList.remove('done');label.textContent=idle;},2000);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'),function(btn){
+    var el=document.querySelector('[data-copy="'+btn.getAttribute('data-target')+'"]');
+    var lab=btn.querySelector('.copy-label');var idle=lab.textContent;
+    btn.addEventListener('click',function(){copyText(el.textContent).then(function(ok){if(ok)flash(btn,lab,idle);else fail(lab,idle);});});
+  });
+
+  /* ---------- assembler ---------- */
+  var values={},leadsOn=false;
+  try{var saved=JSON.parse(localStorage.getItem(STORE)||'{}');values=saved.v||{};leadsOn=!!saved.l;}catch(e){}
+  function save(){try{localStorage.setItem(STORE,JSON.stringify({v:values,l:leadsOn}));}catch(e){}}
+  var fieldsEl=document.getElementById('fields'),inputs={};
+  if(K&&fieldsEl){
+    K.fields.forEach(function(f){
+      var w=document.createElement('div');w.className='field';w.setAttribute('data-f',f.id);
+      var id='f-'+f.id;
+      var l=document.createElement('label');l.setAttribute('for',id);l.textContent=f.label;
+      var h=document.createElement('span');h.className='hint';h.id=id+'-h';h.textContent=f.hint;
+      var i=document.createElement('input');i.type='text';i.id=id;i.setAttribute('aria-describedby',id+'-h');i.autocomplete='off';
+      i.value=values[f.id]||'';
+      i.addEventListener('input',function(){values[f.id]=i.value;save();render();});
+      w.appendChild(l);w.appendChild(h);w.appendChild(i);fieldsEl.appendChild(w);
+      inputs[f.id]={el:i,wrap:w,leadsOnly:!!f.leadsOnly};
+    });
+  }
+  var countEl=document.getElementById('count'),prev=document.getElementById('preview');
+  var sw=document.getElementById('leads'),peek=document.getElementById('peek');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function current(){
+    var v={};Object.keys(inputs).forEach(function(k){if(inputs[k].leadsOnly&&!leadsOn)return;v[k]=inputs[k].el.value;});
+    return K.assemble(v,leadsOn);
+  }
+  function render(){
+    if(!K)return;
+    doc.classList.toggle('leads-on',leadsOn);
+    sw.setAttribute('aria-checked',leadsOn?'true':'false');
+    Object.keys(inputs).forEach(function(k){var x=inputs[k];if(x.leadsOnly){x.el.disabled=!leadsOn;x.wrap.classList.toggle('off',!leadsOn);}});
+    var r=current();
+    if(r.remaining>0){countEl.innerHTML=r.remaining===1?'נשאר <bdi>1</bdi> סוגר אחד למלא אחרי ההדבקה':'נשארו <bdi>'+r.remaining+'</bdi> סוגריים למלא אחרי ההדבקה';countEl.classList.remove('zero');}
+    else{countEl.textContent='אין סוגריים פתוחים';countEl.classList.add('zero');}
+    if(!prev.hidden) prev.innerHTML=esc(r.text).replace(/\[[^\]]*\]/g,function(m){return '<span class="ph"><bdi>'+m+'</bdi></span>';});
+  }
+  if(sw) sw.addEventListener('click',function(){leadsOn=!leadsOn;save();render();});
+  if(peek) peek.addEventListener('click',function(){var open=prev.hidden;prev.hidden=!open;peek.setAttribute('aria-expanded',open?'true':'false');render();});
+  var ca=document.getElementById('copyall'),cal=document.getElementById('copyall-l');
+  if(ca) ca.addEventListener('click',function(){copyText(current().text).then(function(ok){if(ok)flash(ca,cal,'העתקת המשמרת המלאה');else fail(cal,'העתקת המשמרת המלאה');});});
+  render();
+  window.__shiftCurrent=current;
+
+  /* ---------- the amber route: built from real node positions, drawn by scroll ---------- */
+  var svg=document.getElementById('route'),main=document.getElementById('top');
+  var mpath=document.getElementById('mpath'),tip=document.getElementById('tip'),tipr=document.getElementById('tipr');
+  var segs=[['s1','h1p'],['s2','h2p'],['s3','h3p']].map(function(p){return [document.getElementById(p[0]),document.getElementById(p[1])];});
+  var nodes=Array.prototype.slice.call(document.querySelectorAll('.task .node'));
+  var sheet=document.getElementById('sheet');
+  var total=0,lut=[],nodeAt=[],ready=false;
+  function centre(el,base){var r=el.getBoundingClientRect();return {x:r.left+r.width/2-base.left,y:r.top+r.height/2-base.top};}
+  function curve(a,b,wiggle){
+    var dy=b.y-a.y,k=Math.max(40,dy*.5),w=wiggle||0;
+    return ' C '+(a.x+w).toFixed(1)+' '+(a.y+k).toFixed(1)+' '+(b.x-w).toFixed(1)+' '+(b.y-k).toFixed(1)+' '+b.x.toFixed(1)+' '+b.y.toFixed(1);
+  }
+  function build(){
+    var base=main.getBoundingClientRect();
+    svg.setAttribute('width',main.offsetWidth);svg.setAttribute('height',main.offsetHeight);
+    svg.setAttribute('viewBox','0 0 '+main.offsetWidth+' '+main.offsetHeight);
+    var wide=window.innerWidth>=900;
+    var sa=document.getElementById(wide?'a-start-d':'a-start');var st=centre(sa,base);
+    var pts=nodes.map(function(n){return centre(n,base);});
+    var end=centre(document.getElementById('a-end'),base);
+    var start=wide?{x:st.x,y:st.y+6}:{x:pts[0].x,y:st.y};
+    var w=wide?0:46;
+    var first=wide?(' C '+start.x.toFixed(1)+' '+(start.y+(pts[0].y-start.y)*.55).toFixed(1)+' '+(pts[0].x-(pts[0].x-start.x)*.75).toFixed(1)+' '+pts[0].y.toFixed(1)+' '+pts[0].x.toFixed(1)+' '+pts[0].y.toFixed(1)):curve(start,pts[0],0);
+    var d1='M '+start.x.toFixed(1)+' '+start.y.toFixed(1)+first+curve(pts[0],pts[1],w)+curve(pts[1],pts[2],-w);
+    var d2='M '+pts[2].x.toFixed(1)+' '+pts[2].y.toFixed(1)+curve(pts[2],pts[3],w);
+    var d3='M '+pts[3].x.toFixed(1)+' '+pts[3].y.toFixed(1)+curve(pts[3],end,0);
+    [d1,d2,d3].forEach(function(d,i){segs[i][0].setAttribute('d',d);segs[i][1].setAttribute('d',d);});
+    var full=d1+d2.replace(/^M [^C]+/,' ')+d3.replace(/^M [^C]+/,' ');
+    mpath.setAttribute('d',full);
+    total=mpath.getTotalLength();
+    mpath.style.strokeDasharray=total+' '+total;
+    // lookup: length -> y (made monotonic)
+    lut=[];var maxY=-1e9;
+    for(var L=0;L<=total;L+=6){var p=mpath.getPointAtLength(L);maxY=Math.max(maxY,p.y);lut.push([L,maxY]);}
+    nodeAt=pts.map(function(p){var best=0,bd=1e9;for(var i=0;i<lut.length;i++){var q=mpath.getPointAtLength(lut[i][0]);var dd=Math.abs(q.x-p.x)+Math.abs(q.y-p.y);if(dd<bd){bd=dd;best=lut[i][0];}}return best;});
+    ready=true;update();
+  }
+  var lit=[false,false,false,false],opened=false;
+  function update(){
+    if(!ready)return;
+    var L;
+    if(reduce){L=total;}
+    else{
+      var base=main.getBoundingClientRect();
+      var target=-base.top+window.innerHeight*.62;
+      L=0;
+      if(target>=lut[lut.length-1][1]) L=total;
+      else{for(var i=0;i<lut.length;i++){if(lut[i][1]>target)break;L=lut[i][0];}}
+    }
+    mpath.style.strokeDashoffset=(total-L);
+    if(L>2&&L<total-2){var p=mpath.getPointAtLength(L);tip.setAttribute('cx',p.x);tip.setAttribute('cy',p.y);tipr.setAttribute('cx',p.x);tipr.setAttribute('cy',p.y);}
+    else{tip.setAttribute('cx',-50);tipr.setAttribute('cx',-50);}
+    nodes.forEach(function(n,i){
+      var on=L>=nodeAt[i]-4;
+      if(on!==lit[i]){lit[i]=on;n.classList.toggle('wait',!on);if(on&&!reduce){n.classList.add('pop');setTimeout(function(){n.classList.remove('pop');},420);}}
+    });
+    if(!opened&&L>=total-4){opened=true;sheet.classList.add('open');}
+  }
+  if(svg&&main&&mpath.getTotalLength){
+    document.querySelector('.tasks').classList.add('route-on');
+    nodes.forEach(function(n){n.classList.add('wait');});
+    var raf=0;
+    window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;update();});},{passive:true});
+    var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,120);});
+    build();
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+    window.addEventListener('load',build);
+    // safety: if the report scrolls into view by any other route, open it
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.boundingClientRect.top<window.innerHeight*.55){sheet.classList.add('open');opened=true;}});},{threshold:[0,.25,.5]}).observe(sheet);
+    }
+  } else if(sheet){sheet.classList.add('open');}
+})();
+</script>
+<script src="../_shared/signup.js" defer></script>
+</body>
+</html>
