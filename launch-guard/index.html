@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ערכת גבולות לסוכן AI · vaknin.ai</title>
-<meta name="description" content="הסוכן שלכם יכול לתת הנחה, להחזיר כסף ולשלוח לכל הרשימה. הערכה מוצאת איפה זה קורה בקוד, וגורמת ל-Claude Code לבקש אישור שלכם לפני שזה רץ.">
+<meta name="description" content="הסוכן שלכם יכול לתת הנחה, להחזיר כסף ולשלוח לכל הרשימה. הערכה מוצאת איפה זה קורה בקוד, ונותנת תבנית שגורמת ל-Claude Code לבקש אישור שלכם לפני שזה רץ.">
 <meta name="theme-color" content="#F5F0E8">
 <meta property="og:title" content="ערכת גבולות לסוכן AI · vaknin.ai">
-<meta property="og:description" content="הסוכן שלכם יכול לתת הנחה, להחזיר כסף ולשלוח לכל הרשימה. הערכה מוצאת איפה זה קורה בקוד, וגורמת ל-Claude Code לבקש אישור שלכם לפני שזה רץ.">
+<meta property="og:description" content="הסוכן שלכם יכול לתת הנחה, להחזיר כסף ולשלוח לכל הרשימה. הערכה מוצאת איפה זה קורה בקוד, ונותנת תבנית שגורמת ל-Claude Code לבקש אישור שלכם לפני שזה רץ.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +45,7 @@ ol li{display:grid; grid-template-columns:auto 1fr; gap:13px; align-items:start;
   box-shadow:0 14px 28px -14px rgba(91,63,224,.55); transition:transform .18s var(--ease-out)}
 .dl:active{transform:scale(.98)}
 .hint{margin-top:12px; text-align:center; font-size:13px; color:var(--faint)}
+bdi{white-space:nowrap}
 footer{text-align:center; padding:22px 20px; font-size:12.5px; color:var(--faint)}
 </style>
 </head>
@@ -52,16 +53,16 @@ footer{text-align:center; padding:22px 20px; font-size:12.5px; color:var(--faint
 <div class="wrap">
   <p class="brand"><span dir="ltr">vaknin.ai</span></p>
   <h1>ערכת גבולות לסוכן AI</h1>
-  <p class="sub">הסוכן שלכם יכול לתת הנחה, להחזיר כסף ולשלוח לכל הרשימה. הערכה מוצאת איפה זה קורה בקוד, וגורמת ל-<bdi>Claude Code</bdi> לבקש אישור שלכם לפני שזה רץ.</p>
+  <p class="sub">הסוכן שלכם יכול לתת הנחה, להחזיר כסף ולשלוח לכל הרשימה. הערכה מוצאת איפה זה קורה בקוד, ונותנת תבנית שגורמת ל-<bdi>Claude Code</bdi> לבקש אישור שלכם לפני שזה רץ.</p>
 
   <div class="card">
     <h2>מה בפנים</h2>
     <ol>
       <li><span class="num">01</span><span>הסקיל <bdi>Launch Guard</bdi>: סורק את הפרויקט ומחזיר דוח בעברית, עם קובץ ושורה לכל פעולה</span></li>
       <li><span class="num">02</span><span>תבנית הרשאות ל-<bdi>Claude Code</bdi>: מה מצריך אישור שלכם ומה חסום לגמרי</span></li>
-      <li><span class="num">03</span><span>שכבה לפקודות טרמינל: שואלת לפני החזר, הנחה או שליחה המונית</span></li>
+      <li><span class="num">03</span><span>שכבה לפקודות טרמינל: שואלת אתכם לפני החזר, הנחה או שליחה המונית</span></li>
       <li><span class="num">04</span><span>תור אישור לסוכן שרץ מחוץ ל-<bdi>Claude Code</bdi>, כמו בוט או משימה מתוזמנת</span></li>
-      <li><span class="num">05</span><span>מדריך בעברית, עמוד אחד</span></li>
+      <li><span class="num">05</span><span>מדריך בעברית, מההתקנה ועד הבדיקה</span></li>
     </ol>
     <p class="note">הסריקה מוצאת פעולות כאלה בקוד <bdi>JS/TS</bdi>, <bdi>Python</bdi> והגדרות <bdi>MCP</bdi>, ומסמנת אותן לאישור. היא לא רואה הרשאות בענן ומה מותר למפתחות ה-<bdi>API</bdi> שלכם.</p>
   </div>
