@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>נייר: 6 אנימציות לסרטונים שלכם · vaknin.ai</title>
+<meta name="description" content="6 אנימציות נייר בעברית, וסקיל ל-Claude Code שמוציא אותן כסרטון או כשכבה לעריכה.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="נייר: 6 אנימציות לסרטונים שלכם">
+<meta name="theme-color" content="#d2cec4">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:url" content="https://galvakninai.github.io/magnets/neyar/">
+<meta property="og:image" content="https://galvakninai.github.io/magnets/neyar/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="כותבים טקסט, רואים אותו נקרע, נחתם ומתקפל. והסקיל להורדה.">
+<style>
+@font-face{font-family:"Frank Ruhl Libre";src:url(fonts/FrankRuhlLibre-var.ttf);font-weight:300 900;font-display:swap}
+@font-face{font-family:Heebo;src:url(fonts/Heebo-var.ttf);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0}body{background:#d2cec4;color:#2b2826;font:400 18px/1.6 Heebo,sans-serif;overflow-x:hidden}
+main{max-width:680px;margin:0 auto;padding:0 20px 90px}
+h1,h2,h3{font-family:"Frank Ruhl Libre",serif;font-weight:900;line-height:1.08}h1{font-size:clamp(40px,11vw,64px);padding-top:34px}h2{font-size:34px;margin:64px 0 12px}h3{font-size:29px}
+.mk{background:linear-gradient(#ddd23a,#ddd23a) 50% 62%/100% 74% no-repeat;padding:0 .14em}
+.lead{font-size:20px;margin:14px 0 22px}
+.st{position:relative;overflow:hidden;width:100%;background:#d2cec4;border-radius:4px;box-shadow:0 8px 22px rgba(40,30,15,.25)}.st>div{transform-origin:0 0}
+.btn{display:block;width:100%;min-height:58px;border:0;background:#b3211b;color:#f4f0e6;font:800 20px/1.2 Heebo;text-align:center;padding:18px;text-decoration:none;cursor:pointer;clip-path:polygon(0 4%,8% 0,22% 5%,41% 1%,63% 5%,80% 0,100% 4%,99% 50%,100% 95%,84% 100%,66% 96%,45% 100%,24% 95%,9% 100%,0 96%,1% 50%)}
+.btn.d{background:#39434f}.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2b2826;outline-offset:3px}
+.it{margin-top:46px}.it p{margin:4px 0 12px}label{display:block;font-weight:700;margin:14px 0 6px}
+input{width:100%;min-height:54px;font:600 19px Heebo;padding:12px 14px;border:2px solid #2b2826;background:#f4f0e6;color:#2b2826;border-radius:2px;margin-bottom:12px}
+ol{padding-right:24px}li{margin:10px 0}.box{background:#f4f0e6;padding:20px;border-radius:2px;box-shadow:0 5px 14px rgba(40,30,15,.18);margin-top:16px}
+code{direction:ltr;unicode-bidi:isolate;background:#e2dccb;padding:1px 6px;border-radius:3px;font-size:.9em;overflow-wrap:anywhere}
+details{border-bottom:2px solid rgba(43,40,38,.25);padding:14px 0}summary{font-weight:800;cursor:pointer;padding:8px 0}bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap}.s{font-size:16px;color:#4b4640;margin-top:12px}a{color:#8f1712}
+</style></head><body><main>
+<h1>6 אנימציות <span class="mk">נייר</span> לסרטונים שלכם</h1>
+<p class="lead">כתבו טקסט משלכם, ראו אותו נקרע, נחתם ומתקפל, והעתיקו את הבקשה ל-<bdi>Claude</bdi>. הסקיל מוציא סרטון מוכן או שכבה לעריכה.</p>
+<div class="st" id="hero"></div>
+<p style="margin-top:18px"><a class="btn" href="neyar.zip" download>להורדת הסקיל</a></p>
+<p class="s"><b>פתחתם מהטלפון?</b> ההורדה וההתקנה הן מהמחשב. העתיקו את הקישור ושלחו לעצמכם.</p>
+<button class="btn d" style="margin-top:12px" data-copy="https://galvakninai.github.io/magnets/neyar/">להעתקת הקישור לדף</button>
+<p class="s">ליצירת קובץ וידאו צריך <bdi>Claude Code</bdi>, שכלול במנוי <bdi>Pro</bdi> ומעלה ולא בחינמי. צריך גם שלוש תוכנות חינמיות במחשב: <bdi>Node 22</bdi> ומעלה, <bdi>Chrome</bdi> ו-<bdi>ffmpeg</bdi>. בקשת ההתקנה שלמטה אומרת ל-<bdi>Claude</bdi> לבדוק מה חסר. את האנימציות בדף הזה אפשר לנסות בלי כלום.</p>
+
+<h2>נסו עם הטקסט שלכם</h2>
+<div id="items"></div>
+
+<h2>איך מתקינים</h2>
+<div class="box"><ol>
+<li>מורידים את <code>neyar.zip</code>.</li>
+<li>פותחים <bdi>Claude Code</bdi> (באפליקציה: לשונית <bdi>Code</bdi>), בוחרים תיקייה כלשהי ומדביקים את הבקשה הזו. כשהוא מבקש אישור, קוראים ומאשרים.</li>
+<li>פותחים שיחה חדשה, ומדביקים בקשה מאחת האנימציות למעלה.</li></ol>
+<button class="btn d" data-copy="תתקין לי את הסקיל מהקובץ neyar.zip שבתיקיית ההורדות (אם הדפדפן כבר חילץ אותו, מהתיקייה neyar שם): להעביר אותו לתיקיית הסקילים האישית שלי, כך שיהיה ב-~/.claude/skills/neyar/SKILL.md. אחר כך תבדוק אם יש לי Node 22 ומעלה, Chrome ו-ffmpeg, ותגיד לי מה חסר לפני שאתה מתקין משהו.">להעתקת בקשת ההתקנה</button></div>
+
+<h2>איזה קובץ לבקש</h2>
+<div class="box"><p><b>סרטון שלם:</b> MP4 עם שולחן נייר וצלילים. מתאים לכל תוכנה, בלי להסיר כלום.</p>
+<p style="margin-top:10px"><b>שכבה עם רקע ירוק:</b> לתוכנות עם Chroma key, כמו <bdi>CapCut</bdi> ודומות לה.</p>
+<p style="margin-top:10px"><b>שכבה שקופה:</b> MOV ל-<bdi>Premiere</bdi>, <bdi>Final Cut</bdi> ו-<bdi>DaVinci</bdi>. קובץ גדול, בלי סאונד.</p></div>
+
+<h2>שלושה כללים שעושים את ההבדל</h2>
+<div class="box"><ol><li><b>דבר אחד נכנס בכל רגע.</b> חצי שנייה בין אנימציה לאנימציה.</li><li><b>מסמנים רק אחרי שקוראים.</b> העט והחותמת מגיעים כשהטקסט כבר על המסך.</li><li><b>חותמת אחת בסרטון.</b> שתיים מבטלות זו את זו.</li></ol></div>
+
+<h2>אם משהו לא עובד</h2>
+<details><summary>המרקר הצהוב נהיה כתום</summary><p>זה קורה אחרי הסרת הירוק. כבו בתוכנת העריכה את ניקוי הגוון (Despill).</p></details>
+<details><summary>יש ריבוע לבן סביב התמונה שלי</summary><p>לתמונה אין רקע שקוף. הסירו את הרקע, שמרו PNG ונסו שוב.</p></details>
+<details><summary><bdi>Claude</bdi> לא מזהה את הסקיל</summary><p>פתחו שיחה חדשה והתחילו את ההודעה ב-<code>/neyar</code> ואז את הבקשה.</p></details>
+<p class="s">נבדק על מק. על <bdi>Windows</bdi> ועל <bdi>CapCut</bdi> עצמה עוד לא בדקתי. נתקעתם? כתבו ל-<bdi>@vaknin.ai</bdi> באינסטגרם.</p>
+<p class="s">הסגנון בהשראת אנימציות הקולאז' של <bdi>@alexmediacrafts</bdi>. הקוד, הציורים והצלילים נכתבו מאפס. הפונטים: <bdi>Frank Ruhl Libre</bdi> ו-<bdi>Heebo</bdi>, ברישיון <bdi>OFL</bdi> החופשי.</p>
+</main>
+<script src="paper.js"></script>
+<script>
+const W=1080,clean=v=>v.replace(/[*<>]/g,'').trim().slice(0,40),split2=v=>{const w=v.split(/\s+/);if(w.length<3)return w.length<2?['*'+v+'*']:[w[0],'*'+w[1]+'*'];const k=Math.ceil(w.length/2);return[w.slice(0,k).join(' '),'*'+w.slice(k).join(' ')+'*']};
+const A=[
+ {n:'כותרת קרועה',d:'לרגע שפותח נושא, או משנה כיוון.',v:'שלוש טעויות יקרות',h:640,len:4.2,f:(s,v)=>s.title({text:split2(v),x:540,y:300,size:150,max:900,at:.2,until:3.3,exit:'tear'}),p:v=>`כותרת קרועה עם הטקסט "${v}", שנקרעת לשניים בסוף`},
+ {n:'מטוס גזור',d:'כל תמונה עם רקע שקוף: מוצר, אדם, לוגו שלכם. צרפו אותה להודעה לפני ששולחים.',v:'',h:640,len:3.6,f:s=>{s.sun({x:540,y:320,r:210,at:.1});s.cutout({x:540,y:320,w:660,at:.35,until:2.9,exitTo:'right'})},p:()=>'גזיר מעופף מהתמונה שאצרף (PNG עם רקע שקוף), נכנס משמאל ויוצא מימין'},
+ {n:'בועת נייר',d:'למה שמישהו אמר: לקוח, חבר, הבוט שלכם.',v:'כמה זה עולה?',h:560,len:3.6,f:(s,v)=>s.bubble({text:[v],x:540,y:250,size:130,max:900,at:.2,until:3}),p:v=>`בועת נייר עם הטקסט "${v}"`},
+ {n:'עט אדום',d:'לסמן את המילה שאסור לפספס.',v:'התשובה הגיעה מאוחר מדי',h:640,len:4,f:(s,v)=>{const t=s.title({text:split2(v).map(x=>x.replace(/\*/g,'')),strip:'cream',x:540,y:300,size:140,max:900,at:-.6}),n=t.text.words.length,k=Math.min(n,split2(v).at(-1).replace(/\*/g,'').split(' ').length);s.pen({on:t,word:Array.from({length:k},(_,i)=>n-k+i),at:.9,width:13})},p:v=>`פס נייר בצבע קרם עם הטקסט "${v}", ועט אדום שמקיף את המילים האחרונות`},
+ {n:'מכתב מתקפל',d:'להודעה, מייל או החלטה. כל שורה היא קיפול.',v:'שלום לכם, המחיר השתנה',h:760,len:4.4,f:(s,v)=>{const q=split2(v).map(x=>x.replace(/\*/g,''));s.letter({text:q,x:540,y:360,size:130,max:880,at:.2,until:3.7,exit:'fall'})},p:v=>`מכתב מתקפל עם הטקסט "${v}"`},
+ {n:'חותמת',d:'הרגע החזק של הסרטון. רק אחת.',v:'מאושר',h:560,len:3.4,f:(s,v)=>s.stamp({text:v,x:540,y:280,size:210,max:820,at:.5}),p:v=>`חותמת עם הטקסט "${v}"`}];
+const live=new Map();
+function mount(el,h,len,f){const old=live.get(el);el.innerHTML='';const r=document.createElement('div');el.append(r);const s=Paper.create(r,{w:W,h});s.desk({bands:[]});f(s);const fit=()=>{const k=el.clientWidth/W;r.style.transform=`scale(${k})`;el.style.height=h*k+'px'};fit();const o={s,len,fit,on:old?old.on:false,t0:performance.now(),ok:false};live.set(el,o);s.ready().then(()=>{o.ok=true;o.t0=performance.now();s.seek(still?len*.6:0)})}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const o=live.get(e.target);if(!o)return;if(e.isIntersecting&&!o.on)o.t0=performance.now();o.on=e.isIntersecting}),{threshold:.35});
+(function loop(n){if(!still)live.forEach(o=>{if(o.on&&o.ok)o.s.seek(Math.max(0,(n-o.t0)/1000)%o.len)});requestAnimationFrame(loop)})(performance.now());
+addEventListener('resize',()=>live.forEach(o=>o.fit()));
+const hero=document.getElementById('hero');mount(hero,860,6.2,s=>{const t=s.title({text:['הסרטון הבא','*מנייר*'],x:540,y:270,size:150,at:-.6,until:5.2,exit:'tear'});s.pen({on:t,word:2,at:.5,width:12});s.cutout({x:420,y:610,w:460,at:1.1,until:5.25,exitTo:'right'});s.stamp({text:'מוכן',x:810,y:640,size:140,at:2.3,until:5.3,exit:'fall'})});io.observe(hero);
+const copy=async(b,t)=>{const was=b.dataset.t||(b.dataset.t=b.textContent);try{await navigator.clipboard.writeText(t);b.textContent='הועתק'}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();b.textContent=document.execCommand('copy')?'הועתק':'לא הצלחתי להעתיק, סמנו ידנית';a.remove()}setTimeout(()=>b.textContent=was,1800)};
+A.forEach((a,i)=>{const d=document.createElement('section');d.className='it';d.innerHTML=`<h3>${i+1}. ${a.n}</h3><p>${a.d}</p><div class="st"></div>${a.v?`<label for="i${i}">הטקסט שלכם</label><input id="i${i}" maxlength="40" value="${a.v}">`:'<div style="height:14px"></div>'}<button class="btn d">להעתקת הבקשה ל-Claude</button>`;document.getElementById('items').append(d);const st=d.querySelector('.st'),inp=d.querySelector('input'),val=()=>clean(inp?inp.value:'')||a.v;const go=()=>mount(st,a.h,a.len,s=>a.f(s,val()));go();io.observe(st);let w;inp&&inp.addEventListener('input',()=>{clearTimeout(w);w=setTimeout(go,350)});d.querySelector('button').onclick=e=>copy(e.target,`/neyar תעשה לי ${a.p(val().replace(/"/g,"״"))}. סטורי, 1080x1920. תוציא גם סרטון שלם וגם שכבה לעריכה.`)});
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b,b.dataset.copy));
+</script>
+<script src="../_shared/signup.js" defer></script>
+</body></html>
